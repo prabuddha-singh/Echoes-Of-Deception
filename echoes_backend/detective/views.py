@@ -188,8 +188,12 @@ Use exactly this structure:
 }
 
 Requirements:
-- Exactly 3 suspects with unique IDs.
-- Exactly 5 clues with unique IDs.
+- Generate exactly 3 complete suspect objects.
+- Generate exactly 5 complete clue objects.
+- Every object must contain all specified fields.
+- Do not stop generation until the entire JSON object is complete.
+- Ensure all arrays, objects and strings are properly closed.
+- Do not truncate the response.
 - Exactly one culprit, selected from the 3 suspects.
 - All evidence IDs in the solution must refer to existing clues.
 - Make the clues, alibis, and solution logically consistent.
@@ -202,14 +206,35 @@ Requirements:
         llm = ChatGoogleGenerativeAI(
             model="gemini-3.6-flash",
             google_api_key=api_key,
-            temperature=0.7,
+            temperature=0.2,
             timeout=60,
             max_retries=2,
             max_output_tokens=4096,
+            response_mime_type = "application/json",
         )
 
         response = llm.invoke(prompt)
         content = extract_response_text(response)
+        
+        logger.info(
+            "Gemini finish reason: %s",
+            response.response_metadata.get("finish_reason")
+        )
+        
+        logger.info(
+            "Gemini usage metadata: %s",
+            response.usage_metadata
+        )
+        
+        logger.info(
+            "Gemini response length: %s",
+            len(content)
+        )
+        
+        logger.info(
+            "Gemini response ending: %r",
+            content[-600:]
+        )
 
         if not content:
             logger.error("Gemini returned no usable text.")
@@ -257,8 +282,21 @@ Requirements:
             status=201,
         )
 
-    except json.JSONDecodeError:
-        logger.exception("Gemini returned invalid JSON.")
+    except json.JSONDecodeError as error:
+        logger.error(
+            "Gemini returned invalid JSON."
+            "Line: %s, Column: %s, Position: %s",
+            error.lineno,
+            error.colno,
+            error.pos
+        )
+        logger.error(
+           "Malformed response near error: %r",
+           content[max(0, error.pos - 200):error.pos + 200] 
+        )
+        
+        logger.error("Total response length: %s", len(content))
+        
         return JsonResponse(
             {"error": "Gemini returned invalid JSON. Try again."},
             status=502,
