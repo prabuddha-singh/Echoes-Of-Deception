@@ -1,0 +1,806 @@
+fileFormatVersion: 2
+guid: e11aeebc027fbcf47a64201a3cfcad6b
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 9208715080272408583
+    second: NextButton_0
+  - first:
+      213: -7045320980046531939
+    second: NextButton_1
+  - first:
+      213: -5962322903807077219
+    second: NextButton_2
+  - first:
+      213: 5593000725617176124
+    second: NextButton_3
+  - first:
+      213: -2364944802829292843
+    second: NextButton_4
+  - first:
+      213: 5415899529013209438
+    second: NextButton_5
+  - first:
+      213: -6177684017403687935
+    second: NextButton_6
+  - first:
+      213: -7005200503545159297
+    second: NextButton_7
+  - first:
+      213: -6161525754954801565
+    second: NextButton_8
+  - first:
+      213: -1261530913473357366
+    second: NextButton_9
+  - first:
+      213: -2077456179474719644
+    second: NextButton_10
+  - first:
+      213: 1186499008398552923
+    second: NextButton_11
+  - first:
+      213: -5698025302896986916
+    second: NextButton_12
+  - first:
+      213: -6000156694369715949
+    second: NextButton_13
+  - first:
+      213: 6916537592793918926
+    second: NextButton_14
+  - first:
+      213: 6962600664984663304
+    second: NextButton_15
+  - first:
+      213: 5003505981629343330
+    second: NextButton_16
+  - first:
+      213: 234734811031373038
+    second: NextButton_17
+  - first:
+      213: -6807581297304579378
+    second: NextButton_18
+  - first:
+      213: -8207340161084041599
+    second: NextButton_19
+  - first:
+      213: 2915073302670091569
+    second: NextButton_20
+  - first:
+      213: -7144053777291529234
+    second: NextButton_21
+  - first:
+      213: -7346291152420301830
+    second: NextButton_22
+  - first:
+      213: 1067141384351242000
+    second: NextButton_23
+  - first:
+      213: -1168323834119638632
+    second: NextButton_24
+  - first:
+      213: -6683205937588108165
+    second: NextButton_25
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: NextButton_0
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 25
+        width: 1371
+        height: 971
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7007b6d539debcf70800000000000000
+      internalID: 9208715080272408583
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NextButton_1
+      rect:
+        serializedVersion: 2
+        x: 344
+        y: 822
+        width: 135
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9238b775edf93e90800000000000000
+      internalID: -7045320980046531939
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NextButton_2
+      rect:
+        serializedVersion: 2
+        x: 472
+        y: 865
+        width: 15
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d945762a8e2914da0800000000000000
+      internalID: -5962322903807077219
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NextButton_3
+      rect:
+        serializedVersion: 2
+        x: 488
+        y: 823
+        width: 167
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3ee9e6e6845e9d40800000000000000
+      internalID: 5593000725617176124
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NextButton_4
+      rect:
+        serializedVersion: 2
+        x: 710
+        y: 871
+        width: 9
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5da24f95b370e2fd0800000000000000
+      internalID: -2364944802829292843
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NextButton_5
+      rect:
+        serializedVersion: 2
+        x: 924
+        y: 845
+        width: 43
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e59a90e4de3292b40800000000000000
+      internalID: 5415899529013209438
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NextButton_6
+      rect:
+        serializedVersion: 2
+        x: 1035
+        y: 821
+        width: 144
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10c8b00fd15744aa0800000000000000
+      internalID: -6177684017403687935
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NextButton_7
+      rect:
+        serializedVersion: 2
+        x: 1364
+        y: 691
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f71adc5d14788ce90800000000000000
+      internalID: -7005200503545159297
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NextButton_8
+      rect:
+        serializedVersion: 2
+        x: 1366
+        y: 689
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36e9f7598fcdd7aa0800000000000000
+      internalID: -6161525754954801565
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NextButton_9
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 621
+        width: 175
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac91f3d61542e7ee0800000000000000
+      internalID: -1261530913473357366
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NextButton_10
+      rect:
+        serializedVersion: 2
+        x: 1346
+        y: 645
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46c18f19c946b23e0800000000000000
+      internalID: -2077456179474719644
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NextButton_11
+      rect:
+        serializedVersion: 2
+        x: 134
+        y: 521
+        width: 41
+        height: 102
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5fe2f1df8a477010800000000000000
+      internalID: 1186499008398552923
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NextButton_12
+      rect:
+        serializedVersion: 2
+        x: 146
+        y: 607
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd433ab2d2c8ce0b0800000000000000
+      internalID: -5698025302896986916
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NextButton_13
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 611
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3193963d6492bbca0800000000000000
+      internalID: -6000156694369715949
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NextButton_14
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 475
+        width: 39
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ecded169b4a7cff50800000000000000
+      internalID: 6916537592793918926
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NextButton_15
+      rect:
+        serializedVersion: 2
+        x: 158
+        y: 518
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8053f455a6020a060800000000000000
+      internalID: 6962600664984663304
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NextButton_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 439
+        width: 149
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2662f8a3e26007540800000000000000
+      internalID: 5003505981629343330
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NextButton_17
+      rect:
+        serializedVersion: 2
+        x: 155
+        y: 433
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee481f32112f14300800000000000000
+      internalID: 234734811031373038
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NextButton_18
+      rect:
+        serializedVersion: 2
+        x: 134
+        y: 388
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec25192d0ec9681a0800000000000000
+      internalID: -6807581297304579378
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NextButton_19
+      rect:
+        serializedVersion: 2
+        x: 138
+        y: 327
+        width: 34
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 186d9cb9b9ba91e80800000000000000
+      internalID: -8207340161084041599
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NextButton_20
+      rect:
+        serializedVersion: 2
+        x: 1362
+        y: 323
+        width: 21
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13520eb59bb647820800000000000000
+      internalID: 2915073302670091569
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NextButton_21
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 313
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee3304cb0f83bdc90800000000000000
+      internalID: -7144053777291529234
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NextButton_22
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 305
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af394638e1bbc0a90800000000000000
+      internalID: -7346291152420301830
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NextButton_23
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 313
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 017df536f6f3fce00800000000000000
+      internalID: 1067141384351242000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NextButton_24
+      rect:
+        serializedVersion: 2
+        x: 280
+        y: 141
+        width: 111
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8913da4b9a749cfe0800000000000000
+      internalID: -1168323834119638632
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NextButton_25
+      rect:
+        serializedVersion: 2
+        x: 552
+        y: 133
+        width: 288
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b748741eb9b7043a0800000000000000
+      internalID: -6683205937588108165
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      NextButton_0: 9208715080272408583
+      NextButton_1: -7045320980046531939
+      NextButton_10: -2077456179474719644
+      NextButton_11: 1186499008398552923
+      NextButton_12: -5698025302896986916
+      NextButton_13: -6000156694369715949
+      NextButton_14: 6916537592793918926
+      NextButton_15: 6962600664984663304
+      NextButton_16: 5003505981629343330
+      NextButton_17: 234734811031373038
+      NextButton_18: -6807581297304579378
+      NextButton_19: -8207340161084041599
+      NextButton_2: -5962322903807077219
+      NextButton_20: 2915073302670091569
+      NextButton_21: -7144053777291529234
+      NextButton_22: -7346291152420301830
+      NextButton_23: 1067141384351242000
+      NextButton_24: -1168323834119638632
+      NextButton_25: -6683205937588108165
+      NextButton_3: 5593000725617176124
+      NextButton_4: -2364944802829292843
+      NextButton_5: 5415899529013209438
+      NextButton_6: -6177684017403687935
+      NextButton_7: -7005200503545159297
+      NextButton_8: -6161525754954801565
+      NextButton_9: -1261530913473357366
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,728 @@
+fileFormatVersion: 2
+guid: 45f2a681c7f9d0a4bba0fe7d921ebfef
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 4042616746124472979
+    second: PolaroidBG_0
+  - first:
+      213: -4931101873255908655
+    second: PolaroidBG_1
+  - first:
+      213: -874517359987364754
+    second: PolaroidBG_2
+  - first:
+      213: 1910667697274081058
+    second: PolaroidBG_3
+  - first:
+      213: 3085330787052917087
+    second: PolaroidBG_4
+  - first:
+      213: 2596943164198003635
+    second: PolaroidBG_5
+  - first:
+      213: 4306127869289604411
+    second: PolaroidBG_6
+  - first:
+      213: -5186947703366592163
+    second: PolaroidBG_7
+  - first:
+      213: -2378032231252102659
+    second: PolaroidBG_8
+  - first:
+      213: 1589777474486251973
+    second: PolaroidBG_9
+  - first:
+      213: 8391034666415302377
+    second: PolaroidBG_10
+  - first:
+      213: 5368348818454174172
+    second: PolaroidBG_11
+  - first:
+      213: -7181943916512341445
+    second: PolaroidBG_12
+  - first:
+      213: 8619816495667328305
+    second: PolaroidBG_13
+  - first:
+      213: -4101055586934025937
+    second: PolaroidBG_14
+  - first:
+      213: -4484145733789646798
+    second: PolaroidBG_15
+  - first:
+      213: -8067407249270465175
+    second: PolaroidBG_16
+  - first:
+      213: 900422320669917573
+    second: PolaroidBG_17
+  - first:
+      213: -2434698140238965621
+    second: PolaroidBG_18
+  - first:
+      213: -3133023004374194531
+    second: PolaroidBG_19
+  - first:
+      213: -6927416011729408335
+    second: PolaroidBG_20
+  - first:
+      213: -4982327081604106672
+    second: PolaroidBG_21
+  - first:
+      213: 3856047912442415669
+    second: PolaroidBG_22
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: PolaroidBG_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1250
+        height: 1246
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3927bcb03824a1830800000000000000
+      internalID: 4042616746124472979
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PolaroidBG_1
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 1056
+        width: 20
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1da715de8f4319bb0800000000000000
+      internalID: -4931101873255908655
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PolaroidBG_2
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 1065
+        width: 22
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6c6a0038171dd3f0800000000000000
+      internalID: -874517359987364754
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PolaroidBG_3
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 978
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22fc5d3c52e048a10800000000000000
+      internalID: 1910667697274081058
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PolaroidBG_4
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 940
+        width: 6
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f519dd8010c41da20800000000000000
+      internalID: 3085330787052917087
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PolaroidBG_5
+      rect:
+        serializedVersion: 2
+        x: 45
+        y: 940
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b3a6e37c023a0420800000000000000
+      internalID: 2596943164198003635
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PolaroidBG_6
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 755
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b35aa667b7072cb30800000000000000
+      internalID: 4306127869289604411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PolaroidBG_7
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 718
+        width: 5
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d595e40ab824408b0800000000000000
+      internalID: -5186947703366592163
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PolaroidBG_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 555
+        width: 5
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df1f9c7f8488ffed0800000000000000
+      internalID: -2378032231252102659
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PolaroidBG_9
+      rect:
+        serializedVersion: 2
+        x: 1222
+        y: 541
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c1bba6a036001610800000000000000
+      internalID: 1589777474486251973
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PolaroidBG_10
+      rect:
+        serializedVersion: 2
+        x: 1218
+        y: 480
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e62cad4291f27470800000000000000
+      internalID: 8391034666415302377
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PolaroidBG_11
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 375
+        width: 26
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd95952cec4308a40800000000000000
+      internalID: 5368348818454174172
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PolaroidBG_12
+      rect:
+        serializedVersion: 2
+        x: 1220
+        y: 377
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b32118b3f0c945c90800000000000000
+      internalID: -7181943916512341445
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PolaroidBG_13
+      rect:
+        serializedVersion: 2
+        x: 1212
+        y: 338
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 135bd4dde6dbf9770800000000000000
+      internalID: 8619816495667328305
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PolaroidBG_14
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 300
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f219aa80caf1617c0800000000000000
+      internalID: -4101055586934025937
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PolaroidBG_15
+      rect:
+        serializedVersion: 2
+        x: 1214
+        y: 242
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2308260963d15c1c0800000000000000
+      internalID: -4484145733789646798
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PolaroidBG_16
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 214
+        width: 14
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96d92d889dfca0090800000000000000
+      internalID: -8067407249270465175
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PolaroidBG_17
+      rect:
+        serializedVersion: 2
+        x: 1212
+        y: 131
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5810d5b7451fe7c00800000000000000
+      internalID: 900422320669917573
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PolaroidBG_18
+      rect:
+        serializedVersion: 2
+        x: 1220
+        y: 135
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8490c7e0f6363ed0800000000000000
+      internalID: -2434698140238965621
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PolaroidBG_19
+      rect:
+        serializedVersion: 2
+        x: 554
+        y: 0
+        width: 216
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d96262f4d244584d0800000000000000
+      internalID: -3133023004374194531
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PolaroidBG_20
+      rect:
+        serializedVersion: 2
+        x: 775
+        y: 0
+        width: 62
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1bee38127dfdcdf90800000000000000
+      internalID: -6927416011729408335
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PolaroidBG_21
+      rect:
+        serializedVersion: 2
+        x: 886
+        y: 0
+        width: 46
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 056bd22bae73bdab0800000000000000
+      internalID: -4982327081604106672
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PolaroidBG_22
+      rect:
+        serializedVersion: 2
+        x: 939
+        y: 0
+        width: 80
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53a440a652f638530800000000000000
+      internalID: 3856047912442415669
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      PolaroidBG_0: 4042616746124472979
+      PolaroidBG_1: -4931101873255908655
+      PolaroidBG_10: 8391034666415302377
+      PolaroidBG_11: 5368348818454174172
+      PolaroidBG_12: -7181943916512341445
+      PolaroidBG_13: 8619816495667328305
+      PolaroidBG_14: -4101055586934025937
+      PolaroidBG_15: -4484145733789646798
+      PolaroidBG_16: -8067407249270465175
+      PolaroidBG_17: 900422320669917573
+      PolaroidBG_18: -2434698140238965621
+      PolaroidBG_19: -3133023004374194531
+      PolaroidBG_2: -874517359987364754
+      PolaroidBG_20: -6927416011729408335
+      PolaroidBG_21: -4982327081604106672
+      PolaroidBG_22: 3856047912442415669
+      PolaroidBG_3: 1910667697274081058
+      PolaroidBG_4: 3085330787052917087
+      PolaroidBG_5: 2596943164198003635
+      PolaroidBG_6: 4306127869289604411
+      PolaroidBG_7: -5186947703366592163
+      PolaroidBG_8: -2378032231252102659
+      PolaroidBG_9: 1589777474486251973
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

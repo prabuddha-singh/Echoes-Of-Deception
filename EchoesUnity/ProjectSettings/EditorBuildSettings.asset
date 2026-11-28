@@ -6,11 +6,11 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/TestScene1.unity
-    guid: 3f7ada54cd8ad5549b8cb8a52899e0d4
+    path: Assets/Scenes/MainMenu.unity
+    guid: 85883ede5889c8e47b3fd71c5f64cce9
   - enabled: 1
-    path: Assets/Scenes/CasePersistanceTest.unity
-    guid: 53672b80bfc067a449c8f6e576149190
+    path: Assets/Scenes/CaseIntroduction.unity
+    guid: d3c6763e797e7684c84b15b86e4eebc3
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0

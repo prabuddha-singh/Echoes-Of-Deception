@@ -1,0 +1,364 @@
+fileFormatVersion: 2
+guid: 2f4faa512d4e3c24cbe9a65063d7f43b
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -353724352333905935
+    second: Victorian Gentleman_ Three Expressive Portraits_0
+  - first:
+      213: -7382605718861406646
+    second: Victorian Gentleman_ Three Expressive Portraits_1
+  - first:
+      213: -6196233926624909673
+    second: Victorian Gentleman_ Three Expressive Portraits_2
+  - first:
+      213: -1254424085495281634
+    second: Victorian Gentleman_ Three Expressive Portraits_3
+  - first:
+      213: 892580195519736393
+    second: Victorian Gentleman_ Three Expressive Portraits_4
+  - first:
+      213: -8019740282437283088
+    second: Victorian Gentleman_ Three Expressive Portraits_5
+  - first:
+      213: -6880989382070594133
+    second: Victorian Gentleman_ Three Expressive Portraits_6
+  - first:
+      213: 937317806620764740
+    second: Victorian Gentleman_ Three Expressive Portraits_7
+  - first:
+      213: 8776238717713982826
+    second: Victorian Gentleman_ Three Expressive Portraits_8
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Victorian Gentleman_ Three Expressive Portraits_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 665
+        height: 724
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ff7bbe5391571bf0800000000000000
+      internalID: -353724352333905935
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Victorian Gentleman_ Three Expressive Portraits_1
+      rect:
+        serializedVersion: 2
+        x: 669
+        y: 0
+        width: 724
+        height: 724
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4e9f72a637bb8990800000000000000
+      internalID: -7382605718861406646
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Victorian Gentleman_ Three Expressive Portraits_2
+      rect:
+        serializedVersion: 2
+        x: 1382
+        y: 449
+        width: 13
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7966c42a21e820aa0800000000000000
+      internalID: -6196233926624909673
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Victorian Gentleman_ Three Expressive Portraits_3
+      rect:
+        serializedVersion: 2
+        x: 1388
+        y: 465
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e180c52c0f3679ee0800000000000000
+      internalID: -1254424085495281634
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Victorian Gentleman_ Three Expressive Portraits_4
+      rect:
+        serializedVersion: 2
+        x: 1392
+        y: 0
+        width: 767
+        height: 724
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94aa08f65f4136c00800000000000000
+      internalID: 892580195519736393
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Victorian Gentleman_ Three Expressive Portraits_5
+      rect:
+        serializedVersion: 2
+        x: 1373
+        y: 408
+        width: 12
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f25f6a14b824b090800000000000000
+      internalID: -8019740282437283088
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Victorian Gentleman_ Three Expressive Portraits_6
+      rect:
+        serializedVersion: 2
+        x: 1378
+        y: 427
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba592723d90d180a0800000000000000
+      internalID: -6880989382070594133
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Victorian Gentleman_ Three Expressive Portraits_7
+      rect:
+        serializedVersion: 2
+        x: 1378
+        y: 383
+        width: 27
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44a67493495020d00800000000000000
+      internalID: 937317806620764740
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Victorian Gentleman_ Three Expressive Portraits_8
+      rect:
+        serializedVersion: 2
+        x: 2130
+        y: 273
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a652f518d967bc970800000000000000
+      internalID: 8776238717713982826
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Victorian Gentleman_ Three Expressive Portraits_0: -353724352333905935
+      Victorian Gentleman_ Three Expressive Portraits_1: -7382605718861406646
+      Victorian Gentleman_ Three Expressive Portraits_2: -6196233926624909673
+      Victorian Gentleman_ Three Expressive Portraits_3: -1254424085495281634
+      Victorian Gentleman_ Three Expressive Portraits_4: 892580195519736393
+      Victorian Gentleman_ Three Expressive Portraits_5: -8019740282437283088
+      Victorian Gentleman_ Three Expressive Portraits_6: -6880989382070594133
+      Victorian Gentleman_ Three Expressive Portraits_7: 937317806620764740
+      Victorian Gentleman_ Three Expressive Portraits_8: 8776238717713982826
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
