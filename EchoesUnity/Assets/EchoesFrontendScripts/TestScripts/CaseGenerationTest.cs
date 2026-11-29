@@ -43,7 +43,7 @@ public class CaseGenerationTest : MonoBehaviour
                 Debug.Log("Suspect Count: " + currentCase.suspects.Length);
                 Debug.Log("Clue Count: " + currentCase.clues.Length);
 
-                SceneManager.LoadScene("CasePersistanceTest");
+                SceneManager.LoadScene("CaseIntroduction");
 
                 foreach (SuspectData suspects in generatedCase.suspects)
                 {
