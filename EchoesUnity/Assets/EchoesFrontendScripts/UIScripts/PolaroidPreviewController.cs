@@ -8,11 +8,13 @@ public class PolaroidPreviewController : MonoBehaviour
     [SerializeField] private Button victimButton;
     [SerializeField] private Button evidenceButton;
     [SerializeField] private Button suspectButton;
+    [SerializeField] private Button EvidenceButton;
 
     [Header("Polaroid Photos")]
     [SerializeField] private Image victimPhoto;
     [SerializeField] private Image evidencePhoto;
     [SerializeField] private Image suspectPhoto;
+    [SerializeField] private Image EvidencePhoto;
 
     [Header("Preview")]
     [SerializeField] private GameObject previewPanel;
@@ -26,6 +28,7 @@ public class PolaroidPreviewController : MonoBehaviour
         victimButton.onClick.AddListener(() => ShowPhoto(victimPhoto));
         evidenceButton.onClick.AddListener(() => ShowPhoto(evidencePhoto));
         suspectButton.onClick.AddListener(() => ShowPhoto(suspectPhoto));
+        EvidenceButton.onClick.AddListener(() => ShowPhoto(evidencePhoto));
 
         closeButton.onClick.AddListener(ClosePreview);
         Debug.Log("Listeners assigned");
