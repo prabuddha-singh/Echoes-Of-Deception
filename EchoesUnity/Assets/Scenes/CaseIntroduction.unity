@@ -1390,6 +1390,7 @@ GameObject:
   - component: {fileID: 719377300}
   - component: {fileID: 719377301}
   - component: {fileID: 719377302}
+  - component: {fileID: 719377303}
   m_Layer: 5
   m_Name: CaseFileRoot
   m_TagString: Untagged
@@ -1459,6 +1460,7 @@ MonoBehaviour:
   prevButton: {fileID: 612230925}
   continueInvestigationButton: {fileID: 665469521}
   evidenceController: {fileID: 719377302}
+  suspectController: {fileID: 719377303}
 --- !u!114 &719377300
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1551,6 +1553,39 @@ MonoBehaviour:
   evidenceDescription: {fileID: 1003618606}
   evidenceObservation: {fileID: 1351661384}
   evidenceRelevance: {fileID: 485332461}
+--- !u!114 &719377303
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 719377296}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca64f88674d42ff48b9e661ec0b21528, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SuspectDisplayController
+  suspects:
+  - id: 1
+    name: John
+    alibi: 'Alibi data here '
+    profile: 'John profile here '
+    image: {fileID: -6128358384567828117, guid: 7a271fde289e37943abf885563a5e490, type: 3}
+  - id: 2
+    name: Jack
+    alibi: 'Jack alibi here '
+    profile: Jack profile here
+    image: {fileID: -416702819, guid: 37e2c59f2d6cf3740ab89013835578e6, type: 3}
+  - id: 3
+    name: Hank
+    alibi: Hank alibi here
+    profile: Hank profil here
+    image: {fileID: 2246521242714467870, guid: 2d0104d359e494643942c22cc3345ab4, type: 3}
+  suspectPhoto: {fileID: 2064212535}
+  suspectName: {fileID: 806098045}
+  suspectProfile: {fileID: 866383078}
+  suspectAlibi: {fileID: 122028490}
+  suspectAdditionalDetails: {fileID: 1259245053}
 --- !u!1 &749692786
 GameObject:
   m_ObjectHideFlags: 0

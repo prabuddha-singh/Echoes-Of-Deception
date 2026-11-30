@@ -53,6 +53,7 @@
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\EnvMapAnimator.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TMP_TextSelector_A.cs" />
     <Compile Include="Assets\EchoesFrontendScripts\DataModels\CaseData.cs" />
+    <Compile Include="Assets\EchoesFrontendScripts\UIScripts\SuspectDisplayController.cs" />
     <Compile Include="Assets\EchoesFrontendScripts\UIScripts\CaseFileNavigation.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\Benchmark02.cs" />
     <Compile Include="Assets\EchoesFrontendScripts\TestScripts\PersistanceTest.cs" />

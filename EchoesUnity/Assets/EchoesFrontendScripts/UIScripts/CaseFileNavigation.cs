@@ -1,4 +1,3 @@
-
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -14,14 +13,16 @@ public class CaseFileNavigation : MonoBehaviour
     [SerializeField] private Button prevButton;
     [SerializeField] private Button continueInvestigationButton;
 
-    [Header("Controllers")]
+    [Header("Display Controllers")]
     [SerializeField] private EvidenceDisplayController evidenceController;
+    [SerializeField] private SuspectDisplayController suspectController;
 
-    private int currentPage = 0;
+    private int currentPage;
 
     private int EvidenceCount => evidenceController.EvidenceCount;
+    private int SuspectCount => suspectController.SuspectCount;
 
-    private int TotalPages => 1 + EvidenceCount + 1;
+    private int TotalPages => 1 + EvidenceCount + SuspectCount;
 
     private void Start()
     {
@@ -45,9 +46,12 @@ public class CaseFileNavigation : MonoBehaviour
         currentPage = page;
 
         bool isOverview = currentPage == 0;
+
         bool isEvidence = currentPage >= 1 &&
                           currentPage <= EvidenceCount;
-        bool isSuspect = currentPage > EvidenceCount;
+
+        bool isSuspect = currentPage > EvidenceCount &&
+                         currentPage < TotalPages;
 
         SetPanel(overViewPanel, isOverview);
         SetPanel(evidencePanel, isEvidence);
@@ -57,6 +61,12 @@ public class CaseFileNavigation : MonoBehaviour
         {
             int evidenceIndex = currentPage - 1;
             evidenceController.DisplayEvidence(evidenceIndex);
+        }
+
+        if (isSuspect)
+        {
+            int suspectIndex = currentPage - 1 - EvidenceCount;
+            suspectController.DisplaySuspect(suspectIndex);
         }
 
         prevButton.gameObject.SetActive(currentPage > 0);

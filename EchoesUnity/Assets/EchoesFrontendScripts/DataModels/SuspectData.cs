@@ -7,5 +7,7 @@ public class SuspectData
    public string id;
    public string name;
    public string alibi;
-   public string profile;    
+   public string profile;
+
+   public Sprite image;
 }
