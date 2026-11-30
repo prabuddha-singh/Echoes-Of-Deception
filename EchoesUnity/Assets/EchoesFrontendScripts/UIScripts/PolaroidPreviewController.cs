@@ -1,4 +1,5 @@
 
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -6,15 +7,17 @@ public class PolaroidPreviewController : MonoBehaviour
 {
     [Header("Polaroid Buttons")]
     [SerializeField] private Button victimButton;
-    [SerializeField] private Button evidenceButton;
-    [SerializeField] private Button suspectButton;
+    [SerializeField] private Button evidenceOverviewButton;
+    [SerializeField] private Button suspectOverviewButton;
     [SerializeField] private Button EvidenceButton;
+    [SerializeField] private Button SuspectButton;
 
     [Header("Polaroid Photos")]
     [SerializeField] private Image victimPhoto;
-    [SerializeField] private Image evidencePhoto;
-    [SerializeField] private Image suspectPhoto;
+    [SerializeField] private Image evidenceOverviewPhoto;
+    [SerializeField] private Image suspectOverviewPhoto;
     [SerializeField] private Image EvidencePhoto;
+    [SerializeField] private Image SuspectPhoto;
 
     [Header("Preview")]
     [SerializeField] private GameObject previewPanel;
@@ -22,13 +25,17 @@ public class PolaroidPreviewController : MonoBehaviour
     [SerializeField] private Image enlargedPhoto;
     [SerializeField] private Button closeButton;
 
+    [Header("Reference")]
+    [SerializeField] private EvidenceDisplayController evidenceController;
+
     private void Start()
     {
         Debug.Log("Started");
         victimButton.onClick.AddListener(() => ShowPhoto(victimPhoto));
-        evidenceButton.onClick.AddListener(() => ShowPhoto(evidencePhoto));
-        suspectButton.onClick.AddListener(() => ShowPhoto(suspectPhoto));
-        EvidenceButton.onClick.AddListener(() => ShowPhoto(evidencePhoto));
+        evidenceOverviewButton.onClick.AddListener(() => ShowPhoto(evidenceOverviewPhoto));
+        suspectOverviewButton.onClick.AddListener(() => ShowPhoto(suspectOverviewPhoto));
+        EvidenceButton.onClick.AddListener(() => ShowPhoto(EvidencePhoto));
+        SuspectButton.onClick.AddListener(() => ShowPhoto(SuspectPhoto));
 
         closeButton.onClick.AddListener(ClosePreview);
         Debug.Log("Listeners assigned");
@@ -38,12 +45,24 @@ public class PolaroidPreviewController : MonoBehaviour
 
     private void ShowPhoto(Image source)
     {
-        Debug.Log("Clicked");
-        if (source == null || source.sprite == null)
+        if (source == null)
             return;
 
-        enlargedPhoto.sprite = source.sprite;
+        Sprite selectedSprite;
 
+        if (source == EvidencePhoto)
+        {
+            selectedSprite = evidenceController.CurrentEvidenceImage;
+        }
+        else
+        {
+            selectedSprite = source.sprite;
+        }
+
+        if (selectedSprite == null)
+            return;
+
+        enlargedPhoto.sprite = selectedSprite;
         previewPanel.SetActive(true);
 
         previewCanvasGroup.alpha = 1;
