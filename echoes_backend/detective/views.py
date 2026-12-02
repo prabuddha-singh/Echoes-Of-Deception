@@ -12,6 +12,14 @@ from langchain_google_genai import ChatGoogleGenerativeAI
 from uuid import UUID
 
 from .models import Case
+from .caseConstraints import(
+    MIN_SUSPECTS,
+    MAX_SUSPECTS,
+    EVIDENCE_COUNT,
+    EVIDENCE_IMAGE_IDS,
+    SUSPECT_IMAGE_IDS,
+    VICTIM_IMAGE_IDS
+)
 
 load_dotenv()
 

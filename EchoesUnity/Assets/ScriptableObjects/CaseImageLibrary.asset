@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e5fffc8449634654e9ab4567c5d70239, type: 3}
+  m_Name: CaseImageLibrary
+  m_EditorClassIdentifier: Assembly-CSharp::CaseImageLibrary
+  victimImages:
+  - image_id: 'Male Old man '
+    image: {fileID: -6128358384567828117, guid: 7a271fde289e37943abf885563a5e490, type: 3}
+  suspectImages:
+  - image_id: Middle aged farmer
+    image: {fileID: 2246521242714467870, guid: 2d0104d359e494643942c22cc3345ab4, type: 3}
+  - image_id: Male middle aged worker
+    image: {fileID: 493165891385322633, guid: e68d2630978802b4f943f7ac4ffda51a, type: 3}
+  evidenceImages:
+  - image_id: evidence 1
+    image: {fileID: 3095648225022645599, guid: 431a442b8c6fb7f47af4ace009e223bf, type: 3}
+  - image_id: evidence 2
+    image: {fileID: -2191668444884831948, guid: eed62be8c94799442a855a5908173e62, type: 3}
+  fallbackImages: {fileID: -8251505574100086631, guid: 76d3a8434eed8154ab367c1a7e92eb89, type: 3}
