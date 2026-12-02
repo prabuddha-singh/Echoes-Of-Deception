@@ -55,99 +55,196 @@ def extract_response_text(response):
 
     return ""
 
+def validate_text_fields(data, fields, context):
+    for field in fields:
+        value = data.get(field)
+
+        if not isinstance(value, str) or not value.strip():
+            raise ValueError(
+                f"{context} is missing a valid {field}."
+            )
 
 def validate_case(data):
     """Validate the generated case before saving it."""
+
+    if not isinstance(data, dict):
+        raise ValueError(
+            "The generated case must be a JSON object."
+        )
 
     required_fields = {
         "title",
         "introduction",
         "crime_scene_description",
+        "victim",
         "suspects",
         "clues",
         "solution",
     }
 
-    if not isinstance(data, dict):
-        raise ValueError("The generated case must be a JSON object.")
-
     if not required_fields.issubset(data):
-        raise ValueError("The generated case is missing required fields.")
+        raise ValueError(
+            "The generated case is missing required fields."
+        )
 
-    for field in (
-        "title",
-        "introduction",
-        "crime_scene_description",
-    ):
-        if not isinstance(data[field], str) or not data[field].strip():
-            raise ValueError(f"Invalid or empty field: {field}")
+    # General case information
 
+    validate_text_fields(
+        data,
+        ("title", "introduction", "crime_scene_description"),
+        "Case"
+    )
+
+    if len(data["title"]) > 255:
+        raise ValueError("Case title exceeds 255 characters.")
+
+    victim = data["victim"]
     suspects = data["suspects"]
     clues = data["clues"]
     solution = data["solution"]
 
-    if not isinstance(suspects, list) or len(suspects) != 3:
-        raise ValueError("The case must contain exactly 3 suspects.")
+    # Victim validation
 
-    if not isinstance(clues, list) or len(clues) != 5:
-        raise ValueError("The case must contain exactly 5 clues.")
+    if not isinstance(victim, dict):
+        raise ValueError("Invalid victim data.")
 
-    if not isinstance(solution, dict):
-        raise ValueError("The solution must be a JSON object.")
+    validate_text_fields(
+        victim,
+        ("name", "profile", "image_id"),
+        "Victim"
+    )
+
+    if victim["image_id"] not in VICTIM_IMAGE_IDS:
+        raise ValueError("Invalid victim image ID.")
+
+    # Suspect count validation
+
+    if (
+        not isinstance(suspects, list)
+        or not MIN_SUSPECTS <= len(suspects) <= MAX_SUSPECTS
+    ):
+        raise ValueError(
+            f"The case must contain between "
+            f"{MIN_SUSPECTS} and {MAX_SUSPECTS} suspects."
+        )
+
+    # Evidence count validation
+
+    if (
+        not isinstance(clues, list)
+        or len(clues) != EVIDENCE_COUNT
+    ):
+        raise ValueError(
+            f"The case must contain exactly "
+            f"{EVIDENCE_COUNT} clues."
+        )
+
+    # Suspect validation
 
     suspect_ids = set()
+    suspect_image_ids = set()
 
     for suspect in suspects:
+
         if not isinstance(suspect, dict):
             raise ValueError("Invalid suspect entry.")
 
-        for field in ("id", "name", "profile", "alibi"):
-            if not isinstance(suspect.get(field), str) or not suspect[field].strip():
-                raise ValueError(f"Suspect is missing a valid {field}.")
+        validate_text_fields(
+            suspect,
+            ("id", "name", "profile", "alibi", "image_id"),
+            "Suspect"
+        )
+
+        if suspect["id"] in suspect_ids:
+            raise ValueError("Suspect IDs must be unique.")
 
         suspect_ids.add(suspect["id"])
 
-    if len(suspect_ids) != len(suspects):
-        raise ValueError("Suspect IDs must be unique.")
+        image_id = suspect["image_id"]
+
+        if image_id not in SUSPECT_IMAGE_IDS:
+            raise ValueError("Invalid suspect image ID.")
+
+        if image_id in suspect_image_ids:
+            raise ValueError(
+                "Suspect portraits must be unique."
+            )
+
+        suspect_image_ids.add(image_id)
+
+    # Evidence validation
 
     clue_ids = set()
 
     for clue in clues:
+
         if not isinstance(clue, dict):
             raise ValueError("Invalid clue entry.")
 
-        for field in ("id", "name", "description", "location"):
-            if not isinstance(clue.get(field), str) or not clue[field].strip():
-                raise ValueError(f"Clue is missing a valid {field}.")
+        validate_text_fields(
+            clue,
+            (
+                "id",
+                "name",
+                "description",
+                "location",
+                "observation",
+                "relevance",
+                "image_id",
+            ),
+            "Clue"
+        )
+
+        if clue["id"] in clue_ids:
+            raise ValueError("Clue IDs must be unique.")
 
         clue_ids.add(clue["id"])
 
-    if len(clue_ids) != len(clues):
-        raise ValueError("Clue IDs must be unique.")
+        if clue["image_id"] not in EVIDENCE_IMAGE_IDS:
+            raise ValueError("Invalid evidence image ID.")
 
-    culprit_id = solution.get("culprit_id")
+    # Private solution validation
+
+    if not isinstance(solution, dict):
+        raise ValueError(
+            "The solution must be a JSON object."
+        )
+
+    validate_text_fields(
+        solution,
+        ("culprit_id", "explanation"),
+        "Solution"
+    )
+
+    culprit_id = solution["culprit_id"]
 
     if culprit_id not in suspect_ids:
-        raise ValueError("The solution references an unknown culprit.")
-
-    explanation = solution.get("explanation")
-
-    if not isinstance(explanation, str) or not explanation.strip():
-        raise ValueError("The solution needs an explanation.")
+        raise ValueError(
+            "The solution references an unknown culprit."
+        )
 
     evidence_ids = solution.get("evidence_ids")
 
     if not isinstance(evidence_ids, list) or not evidence_ids:
-        raise ValueError("The solution needs supporting evidence IDs.")
+        raise ValueError(
+            "The solution needs supporting evidence IDs."
+        )
 
     if not all(
-        isinstance(evidence_id, str) and evidence_id in clue_ids
+        isinstance(evidence_id, str)
+        and evidence_id in clue_ids
         for evidence_id in evidence_ids
     ):
-        raise ValueError("The solution references an unknown clue.")
+        raise ValueError(
+            "The solution references an unknown clue."
+        )
+
+    if len(set(evidence_ids)) != len(evidence_ids):
+        raise ValueError(
+            "Supporting evidence IDs must be unique."
+        )
 
     return data
-
 
 @csrf_exempt
 @require_POST
@@ -162,52 +259,149 @@ def generate_case(request):
             status=500,
         )
 
-    prompt = """
-Create one original, fictional detective investigation case.
+    prompt = prompt = f"""
+You are a mystery writer designing an interactive detective
+investigation game called Echoes of Deception.
 
-Return ONLY valid JSON. Do not use Markdown code fences or add commentary.
+Create one original, fictional murder investigation set
+during the 1940s.
 
-Use exactly this structure:
-{
-  "title": "Case title",
-  "introduction": "Short introduction for the player",
-  "crime_scene_description": "Description of the crime scene",
-  "suspects": [
-    {
-      "id": "suspect_1",
-      "name": "Name",
-      "profile": "Background and relationship to the victim",
-      "alibi": "Claimed alibi"
-    }
-  ],
-  "clues": [
-    {
-      "id": "clue_1",
-      "name": "Clue name",
-      "description": "What the player discovers",
-      "location": "Where it is found"
-    }
-  ],
-  "solution": {
-    "culprit_id": "suspect_1",
-    "explanation": "Actual sequence of events and reasoning",
-    "evidence_ids": ["clue_1"]
-  }
-}
+Return ONLY valid JSON.
+Do not include Markdown, code fences or commentary.
 
-Requirements:
-- Generate exactly 3 complete suspect objects.
-- Generate exactly 5 complete clue objects.
-- Every object must contain all specified fields.
-- Do not stop generation until the entire JSON object is complete.
-- Ensure all arrays, objects and strings are properly closed.
-- Do not truncate the response.
-- Exactly one culprit, selected from the 3 suspects.
-- All evidence IDs in the solution must refer to existing clues.
-- Make the clues, alibis, and solution logically consistent.
-- Give the player enough evidence to deduce the culprit.
-- Keep all information self-contained and fictional.
-- Do not include any fields outside the specified structure.
+Use exactly the following JSON structure:
+
+{{
+    "title": "Case title",
+    "introduction": "Brief introduction to the investigation",
+    "crime_scene_description": "Description of the crime scene",
+
+    "victim": {{
+        "name": "Victim name",
+        "profile": "Victim background and relevant relationships",
+        "image_id": "Approved victim image identifier"
+    }},
+
+    "suspects": [
+        {{
+            "id": "suspect_1",
+            "name": "Suspect name",
+            "profile": "Background and relationship to the victim",
+            "alibi": "Claimed whereabouts during the crime",
+            "image_id": "Approved suspect image identifier"
+        }}
+    ],
+
+    "clues": [
+        {{
+            "id": "clue_1",
+            "name": "Evidence name",
+            "location": "Where the evidence was discovered",
+            "description": "Physical description of the evidence",
+            "observation": "An important observable detail",
+            "relevance": "Possible investigative significance",
+            "image_id": "Approved evidence image identifier"
+        }}
+    ],
+
+    "solution": {{
+        "culprit_id": "suspect_1",
+        "explanation": "Complete explanation of the crime",
+        "evidence_ids": ["clue_1"]
+    }}
+}}
+
+CASE REQUIREMENTS:
+
+- Generate exactly one victim.
+- Generate between {MIN_SUSPECTS} and {MAX_SUSPECTS} suspects.
+- Generate exactly {EVIDENCE_COUNT} evidence items.
+- Exactly one suspect must be the culprit.
+- Every suspect must have a unique ID.
+- Every clue must have a unique ID.
+- Every suspect must have a unique portrait identifier.
+- Every required field must be present and non-empty.
+- The culprit ID must reference an existing suspect.
+- Supporting evidence IDs must reference existing clues.
+
+APPROVED EVIDENCE IMAGE IDENTIFIERS:
+
+{", ".join(EVIDENCE_IMAGE_IDS)}
+
+APPROVED SUSPECT IMAGE IDENTIFIERS:
+
+{", ".join(SUSPECT_IMAGE_IDS)}
+
+APPROVED VICTIM IMAGE IDENTIFIERS:
+
+{", ".join(VICTIM_IMAGE_IDS)}
+
+IMAGE REQUIREMENTS:
+
+- Use only the approved image identifiers.
+- Evidence descriptions must match their selected illustrations.
+- Suspect portraits must match their approximate age and gender.
+- Victim illustrations must match the victim.
+- Never invent additional image identifiers.
+
+HISTORICAL REQUIREMENTS:
+
+- All events must take place between 1940 and 1949.
+- Use historically appropriate technology, occupations,
+  transportation, communication and forensic methods.
+- Do not include mobile phones, computers, digital records,
+  DNA profiling, GPS, modern surveillance systems or internet.
+- Maintain a grounded, atmospheric detective-noir tone.
+- All characters and events must be fictional.
+
+MYSTERY DESIGN REQUIREMENTS:
+
+- Establish a clear motive, opportunity and means for the culprit.
+- Construct a consistent timeline of events.
+- Give innocent suspects plausible motives or suspicious
+  circumstances without making them equally guilty.
+- Include meaningful connections between evidence items.
+- Include contradictions that reward careful investigation.
+- Red herrings must have reasonable innocent explanations.
+- The culprit must be uniquely identifiable through reasoning.
+- The solution must explain how the supporting evidence
+  establishes the culprit's guilt.
+- Do not introduce decisive evidence exclusively inside
+  the private solution.
+- Do not rely on coincidence or unsupported assumptions.
+- Do not directly reveal the culprit in any public field.
+- Suspect alibis represent claims, not verified facts.
+- Evidence relevance must suggest investigative possibilities
+  without explicitly revealing the final solution.
+
+TEXT LENGTH REQUIREMENTS:
+
+- Title: maximum 8 words.
+- Introduction: maximum 70 words.
+- Crime scene description: maximum 70 words.
+- Victim profile: maximum 45 words.
+- Suspect profile: maximum 45 words.
+- Suspect alibi: maximum 35 words.
+- Evidence name: maximum 6 words.
+- Evidence location: maximum 10 words.
+- Evidence description: maximum 25 words.
+- Evidence observation: maximum 25 words.
+- Evidence relevance: maximum 25 words.
+- Solution explanation: maximum 250 words.
+
+Before returning the JSON, internally verify that:
+
+1. All required fields are present.
+2. All object counts are correct.
+3. All image identifiers are approved.
+4. All references point to existing IDs.
+5. The timeline is logically consistent.
+6. Only one suspect fits the complete solution.
+7. The public information does not reveal the solution directly.
+
+Return the complete JSON object.
+Do not include your internal reasoning.
+Do not truncate the response.
 """
 
     try:
