@@ -45,3 +45,30 @@ VICTIM_IMAGE_IDS = (
     "victim_male",
     "victim_female",
 )
+
+PUBLIC_VICTIM_FIELDS = (
+    "name",
+    "profile",
+    "image_id",
+)
+
+PUBLIC_SUSPECT_FIELDS = (
+    "id",
+    "name",
+    "profile",
+    "alibi",
+    "image_id",
+)
+
+PUBLIC_CLUE_FIELDS = (
+    "id",
+    "name",
+    "description",
+    "location",
+    "observation",
+    "relevance",
+    "image_id",
+)
+
+GEMINI_MODEL = "gemini-3.5-flash"
+GROQ_MODEL = "openai/gpt-oss-120b"

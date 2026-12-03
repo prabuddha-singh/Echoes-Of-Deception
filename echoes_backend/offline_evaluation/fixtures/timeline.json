@@ -1,0 +1,91 @@
+{
+  "title": "The Last Matinee",
+  "introduction": "York, 1948. The curtain fell early at the Lyric. Accounts clerk Nell Reed was found dead in the pay office. Only the three named staff members and Nell were inside the theatre during the closed rehearsal. Police verified that nobody entered or left.",
+  "crime_scene_description": "From a window across the courtyard, the caretaker saw a figure push Nell over the pay office stair rail during the uninterrupted final chorus. He could not see a face. Nell died in the fall. The stage and orchestra pit are separate from the pay office.",
+  "victim": {
+    "name": "Nell Reed",
+    "profile": "Nell reconciled the wages each Friday. She planned to take the original receipts to the theatre trustees immediately after rehearsal.",
+    "image_id": "victim_female"
+  },
+  "suspects": [
+    {
+      "id": "suspect_1",
+      "name": "Ada Moss",
+      "profile": "The pianist had argued with Nell over a missing week's wages.",
+      "alibi": "I played the entire final chorus in the pit.",
+      "image_id": "female_01"
+    },
+    {
+      "id": "suspect_2",
+      "name": "Ben Wood",
+      "profile": "The treasurer alone signed cash withdrawals. Nell had asked him to account for the choir fund.",
+      "alibi": "I was beside Rose on stage throughout the final chorus.",
+      "image_id": "male_01"
+    },
+    {
+      "id": "suspect_3",
+      "name": "Rose Bell",
+      "profile": "The singer had threatened to walk out when Nell cut her fee.",
+      "alibi": "I sang the entire final chorus on stage.",
+      "image_id": "female_02"
+    }
+  ],
+  "clues": [
+    {
+      "id": "clue_1",
+      "name": "Pay office key",
+      "location": "Ada's handbag",
+      "description": "A brass key bearing a paper tag.",
+      "observation": "The tag reads ‘Spare, issued to Ada, Friday’.",
+      "relevance": "Check whether holding a key was necessary to reach the rail.",
+      "image_id": "key"
+    },
+    {
+      "id": "clue_2",
+      "name": "Door repair slip",
+      "location": "Stage manager's desk",
+      "description": "A signed maintenance note on yellow paper.",
+      "observation": "The carpenter records removing the office door before rehearsal. Police found it still off its hinges.",
+      "relevance": "Anyone inside could reach the rail regardless of who carried a key.",
+      "image_id": "letter"
+    },
+    {
+      "id": "clue_3",
+      "name": "Chorus photograph",
+      "location": "Caretaker's envelope",
+      "description": "A wide print showing the stage and pit.",
+      "observation": "A verified photograph taken after Nell's fatal fall shows Nell alive beside Ada and Rose at the same rehearsal.",
+      "relevance": "Compare the photograph's timing with the report of the fall.",
+      "image_id": "photograph"
+    },
+    {
+      "id": "clue_4",
+      "name": "Balcony account",
+      "location": "Police folder",
+      "description": "A signed sheet with a sketch of the sightlines.",
+      "observation": "An independent balcony observer across the courtyard watched Ada and Rose continuously throughout the final chorus, alone in pit and onstage respectively.",
+      "relevance": "Compare the two visible performers with the claimed company on stage and the timing of the fall.",
+      "image_id": "letter"
+    },
+    {
+      "id": "clue_5",
+      "name": "Choir cash receipt",
+      "location": "Nell's open ledger",
+      "description": "A signed withdrawal receipt pinned to a statement.",
+      "observation": "Ben signed for thirty pounds. The choir's attached acknowledgement records receiving only ten.",
+      "relevance": "The discrepancy may explain why the trustees' imminent review mattered.",
+      "image_id": "financial_document"
+    }
+  ],
+  "solution": {
+    "culprit_id": "suspect_2",
+    "explanation": "Ben pushed Nell during the chorus to prevent scrutiny of the missing money. The receipt and planned review support that motive. The photograph locates both performers before the chorus. The independent observer keeps both in view throughout the push and contradicts Ben's claim to be on stage. The closed building leaves only Ben able to reach Nell. Ada's key was unnecessary because the door was off. Her pay dispute and Rose's fee dispute cannot overcome their verified locations.",
+    "evidence_ids": [
+      "clue_1",
+      "clue_2",
+      "clue_3",
+      "clue_4",
+      "clue_5"
+    ]
+  }
+}

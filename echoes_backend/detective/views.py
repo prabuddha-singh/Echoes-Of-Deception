@@ -1,14 +1,12 @@
 
 import json
 import logging
-import os
 
 from django.http import JsonResponse
 from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_POST
 from django.views.decorators.http import require_GET
 from dotenv import load_dotenv
-from langchain_google_genai import ChatGoogleGenerativeAI
 from uuid import UUID
 
 from .models import Case
@@ -18,7 +16,16 @@ from .caseConstraints import(
     EVIDENCE_COUNT,
     EVIDENCE_IMAGE_IDS,
     SUSPECT_IMAGE_IDS,
-    VICTIM_IMAGE_IDS
+    VICTIM_IMAGE_IDS,
+    PUBLIC_VICTIM_FIELDS,
+    PUBLIC_SUSPECT_FIELDS,
+    PUBLIC_CLUE_FIELDS,
+)
+
+from .ai_provider import (
+    get_provider_name,
+    create_llm,
+    ProviderConfigurationError,
 )
 
 load_dotenv()
@@ -51,7 +58,7 @@ def extract_response_text(response):
                 ):
                     text_parts.append(block["text"])
 
-        return "\n".join(text_parts).strip()
+        return "".join(text_parts).strip()
 
     return ""
 
@@ -246,28 +253,146 @@ def validate_case(data):
 
     return data
 
+def filter_public_fields(data, allowed_fields):
+    """Return only approved public string fields."""
+
+    if not isinstance(data, dict):
+        return {}
+
+    return {
+        field: data[field]
+        for field in allowed_fields
+        if field in data
+        and isinstance(data[field], str)
+    }
+    
+def build_public_data(data):
+    """Construct a safe public case payload."""
+
+    if not isinstance(data, dict):
+        data = {}
+
+    victim = data.get("victim")
+    suspects = data.get("suspects", [])
+    clues = data.get("clues", [])
+
+    return {
+        "victim": (
+            filter_public_fields(
+                victim,
+                PUBLIC_VICTIM_FIELDS
+            )
+            if isinstance(victim, dict)
+            else None
+        ),
+
+        "suspects": [
+            filter_public_fields(
+                suspect,
+                PUBLIC_SUSPECT_FIELDS
+            )
+            for suspect in suspects
+            if isinstance(suspect, dict)
+        ] if isinstance(suspects, list) else [],
+
+        "clues": [
+            filter_public_fields(
+                clue,
+                PUBLIC_CLUE_FIELDS
+            )
+            for clue in clues
+            if isinstance(clue, dict)
+        ] if isinstance(clues, list) else [],
+    }
+
+def serialize_public_case(case):
+    """Return only information accessible to the player."""
+
+    public_data = build_public_data(case.public_data)
+
+    return {
+        "id": str(case.id),
+        "title": case.title,
+        "introduction": case.introduction,
+        "crime_scene_description": case.crime_scene_description,
+        **public_data,
+    }
+
 @csrf_exempt
 @require_POST
 def generate_case(request):
     """Generate a detective case, save it, and return public information."""
 
-    api_key = os.getenv("GOOGLE_API_KEY")
+    try:
+      provider = get_provider_name()
+      llm = create_llm(provider)
+      
+      logger.info("Active AI provider: %s", provider)
 
-    if not api_key:
-        return JsonResponse(
-            {"error": "Gemini API key is not configured."},
-            status=500,
-        )
+    except ProviderConfigurationError:
+      logger.error("AI provider configuration is invalid.")
 
-    prompt = prompt = f"""
+      return JsonResponse(
+        {"error": "AI provider is not configured correctly."},
+        status=500,
+      )
+
+    except Exception as error:
+      logger.error(
+        "AI client initialization failed: %s",
+        type(error).__name__
+      )
+
+      return JsonResponse(
+        {"error": "AI provider initialization failed."},
+        status=500,
+     )
+
+    prompt = f"""
 You are a mystery writer designing an interactive detective
 investigation game called Echoes of Deception.
 
 Create one original, fictional murder investigation set
-during the 1940s.
+between 1940 and 1949.
+
+The investigation must be logically consistent, engaging,
+historically plausible and fairly solvable through reasoning.
 
 Return ONLY valid JSON.
 Do not include Markdown, code fences or commentary.
+
+MYSTERY CONSTRUCTION PROCESS:
+
+Construct the mystery backwards from the actual crime.
+Complete these planning stages internally:
+
+1. Establish the crime:
+   Determine the culprit, motive, method, location, time,
+   access to the victim, opportunity, concealment and mistakes.
+
+2. Establish the true timeline:
+   Determine the chronological sequence of events, actual
+   whereabouts of every suspect and relevant witnessed events.
+   Ensure travel times and actions are physically plausible.
+
+3. Construct the suspects:
+   Establish relationships, motivations, knowledge, claimed
+   alibis, concealed information and innocent explanations.
+
+4. Derive the evidence:
+   Create evidence from established events. Each item must
+   contribute meaningfully to the investigation.
+
+5. Construct the public narrative:
+   Present the established facts and claimed alibis without
+   directly revealing the culprit.
+
+6. Verify the solution:
+   Reason using only the public information. Confirm that
+   exactly one suspect fits the complete evidence and that
+   competing explanations can be reasonably excluded.
+
+Do not output these planning stages or internal reasoning.
 
 Use exactly the following JSON structure:
 
@@ -317,12 +442,14 @@ CASE REQUIREMENTS:
 - Generate between {MIN_SUSPECTS} and {MAX_SUSPECTS} suspects.
 - Generate exactly {EVIDENCE_COUNT} evidence items.
 - Exactly one suspect must be the culprit.
-- Every suspect must have a unique ID.
-- Every clue must have a unique ID.
+- Suspect IDs and clue IDs must be unique within their
+  respective collections.
 - Every suspect must have a unique portrait identifier.
 - Every required field must be present and non-empty.
 - The culprit ID must reference an existing suspect.
-- Supporting evidence IDs must reference existing clues.
+- Supporting evidence IDs must be unique and reference
+  existing clues.
+- Do not introduce additional JSON fields.
 
 APPROVED EVIDENCE IMAGE IDENTIFIERS:
 
@@ -338,41 +465,140 @@ APPROVED VICTIM IMAGE IDENTIFIERS:
 
 IMAGE REQUIREMENTS:
 
-- Use only the approved image identifiers.
+- Use only approved image identifiers.
 - Evidence descriptions must match their selected illustrations.
-- Suspect portraits must match their approximate age and gender.
+- Suspect portraits must match approximate age and gender.
 - Victim illustrations must match the victim.
-- Never invent additional image identifiers.
 
-HISTORICAL REQUIREMENTS:
+HISTORICAL AND NARRATIVE REQUIREMENTS:
 
-- All events must take place between 1940 and 1949.
+- Establish the specific year and geographical setting
+  within the introduction.
 - Use historically appropriate technology, occupations,
-  transportation, communication and forensic methods.
-- Do not include mobile phones, computers, digital records,
-  DNA profiling, GPS, modern surveillance systems or internet.
+  transportation, communication, language and institutions.
+- Ensure forensic methods are plausible for the chosen
+  period and location.
+- Do not include mobile phones, modern computers, digital
+  records, DNA profiling, GPS, modern surveillance or internet.
+- All characters and criminal events must be fictional.
 - Maintain a grounded, atmospheric detective-noir tone.
-- All characters and events must be fictional.
+- Avoid unsupported historical claims.
+- Consider diverse settings, occupations, relationships,
+  motives, murder methods and investigative structures.
+- Avoid defaulting to wealthy industrialists, inheritance
+  disputes and isolated mansions.
+- Do not default to a particular culprit demographic
+  or position in the suspect list.
+- Prioritize logical consistency over novelty.
+- Keep the narrative manageable within the available
+  evidence and text limits.
 
-MYSTERY DESIGN REQUIREMENTS:
+TIMELINE AND SUSPECT REQUIREMENTS:
 
-- Establish a clear motive, opportunity and means for the culprit.
-- Construct a consistent timeline of events.
-- Give innocent suspects plausible motives or suspicious
-  circumstances without making them equally guilty.
-- Include meaningful connections between evidence items.
-- Include contradictions that reward careful investigation.
-- Red herrings must have reasonable innocent explanations.
-- The culprit must be uniquely identifiable through reasoning.
-- The solution must explain how the supporting evidence
-  establishes the culprit's guilt.
-- Do not introduce decisive evidence exclusively inside
-  the private solution.
-- Do not rely on coincidence or unsupported assumptions.
-- Do not directly reveal the culprit in any public field.
-- Suspect alibis represent claims, not verified facts.
-- Evidence relevance must suggest investigative possibilities
-  without explicitly revealing the final solution.
+- Establish a plausible time of death or estimated
+  time-of-death window.
+- Distinguish confirmed times, estimated times and
+  times claimed by suspects.
+- Precise timestamps require a credible source.
+- Ensure events, travel times, physical evidence and
+  opportunities remain chronologically consistent.
+- Establish the culprit's motive, means and opportunity.
+- Give every suspect a distinct relationship to the victim
+  and a meaningful reason to be investigated.
+- Construct specific, believable alibis covering the
+  relevant crime window.
+- Distinguish claimed whereabouts from verified facts.
+- Do not make every suspect deliberately dishonest.
+- Innocent suspects may conceal unrelated information
+  for believable personal reasons.
+- Every significant contradiction or suspicious action
+  must have a logical explanation.
+- Avoid stereotypes, coincidences and arbitrary behaviour
+  as substitutes for investigative reasoning.
+
+EVIDENCE REASONING REQUIREMENTS:
+
+Each evidence item must distinguish physical description,
+factual observation and investigative relevance.
+
+DESCRIPTION:
+
+- Describe the physical appearance and condition.
+- Do not include deductions, accusations or speculation.
+
+OBSERVATION:
+
+- State a meaningful observable detail or established fact.
+- Distinguish facts from assumptions.
+- For forensic results, witness accounts or comparisons,
+  establish the result and its credible source in the
+  public information.
+- Do not treat a possible future investigation as a
+  completed investigation.
+- Do not infer exact events or times from physical
+  objects without sufficient supporting information.
+
+RELEVANCE:
+
+- Explain why the observation matters.
+- Suggest specific investigative implications without
+  presenting suspicion as proof.
+- Distinguish possible interpretations from established facts.
+- Do not directly identify the culprit.
+
+EVIDENCE CONNECTIONS:
+
+- Every evidence item must serve an investigative purpose.
+- Derive evidence from the established crime and timeline.
+- Decisive deductions must combine independent pieces
+  of corroborating information.
+- Motive, physical contact or a false alibi alone must
+  not establish guilt.
+- Consider reasonable alternative explanations for
+  incriminating evidence.
+- Evidence may serve overlapping functions, including
+  timeline reconstruction, motive, physical connections,
+  alibi contradictions and misleading leads.
+- Do not force a fixed evidence order or formula.
+
+RED HERRINGS AND FAIR SOLVABILITY:
+
+- Include at least one meaningful misleading lead
+  involving an innocent suspect.
+- Derive misleading leads from established events,
+  relationships or suspicious circumstances.
+- Every significant red herring must have a believable
+  innocent explanation supported by public information.
+- Initially present multiple plausible suspects.
+- Do not directly reveal the culprit through a public
+  accusation or a single obvious clue.
+- The complete public case must support exactly one
+  defensible solution through combined reasoning.
+- All decisive facts, forensic results, comparisons and
+  facts required to exclude alternative culprits must
+  appear explicitly within the public fields.
+- A fact established internally during planning is not
+  discoverable unless included in the public information.
+- Do not require hypothetical future interrogation,
+  unavailable records or unperformed forensic tests
+  to establish guilt.
+- Never require the investigator to guess.
+
+PRIVATE SOLUTION REQUIREMENTS:
+
+- Identify the actual culprit using culprit_id.
+- Explain the motive, means, opportunity and relevant
+  sequence of events.
+- Explain how the supporting public evidence establishes
+  guilt through corroborating deductions.
+- Explain why reasonable competing suspects or
+  interpretations do not fit the complete evidence.
+- Resolve significant red herrings and contradictions.
+- Reference relevant supporting clue IDs.
+- Do not introduce new decisive facts or unsupported
+  conclusions in the private solution.
+- Prioritize the proof of guilt and resolution of
+  competing explanations within the word limit.
 
 TEXT LENGTH REQUIREMENTS:
 
@@ -389,161 +615,172 @@ TEXT LENGTH REQUIREMENTS:
 - Evidence relevance: maximum 25 words.
 - Solution explanation: maximum 250 words.
 
-Before returning the JSON, internally verify that:
+FINAL INTERNAL VERIFICATION:
 
-1. All required fields are present.
-2. All object counts are correct.
-3. All image identifiers are approved.
-4. All references point to existing IDs.
-5. The timeline is logically consistent.
-6. Only one suspect fits the complete solution.
-7. The public information does not reveal the solution directly.
+Before returning the JSON, verify that:
+
+1. All required fields, counts and data types are correct.
+2. All IDs, references and image identifiers are valid.
+3. All text length requirements are satisfied.
+4. The crime and suspect timelines are logically consistent.
+5. Observations distinguish established facts from assumptions.
+6. Every decisive deduction is supported by public information.
+7. Reasonable alternative culprits can be excluded.
+8. Significant red herrings have supported explanations.
+9. Exactly one culprit fits the complete public evidence.
+10. No public field directly reveals the final solution.
+11. The investigation is historically plausible.
+
+If any requirement fails, revise the case internally
+before returning it.
 
 Return the complete JSON object.
-Do not include your internal reasoning.
+Do not include internal reasoning or additional fields.
 Do not truncate the response.
 """
 
     try:
-        llm = ChatGoogleGenerativeAI(
-            model="gemini-3.6-flash",
-            google_api_key=api_key,
-            temperature=0.2,
-            timeout=60,
-            max_retries=2,
-            max_output_tokens=4096,
-            response_mime_type = "application/json",
-        )
-
         response = llm.invoke(prompt)
         content = extract_response_text(response)
         
         logger.info(
-            "Gemini finish reason: %s",
-            response.response_metadata.get("finish_reason")
+            "%s finish reason: %s",
+            provider,response.response_metadata.get("finish_reason")
+        )
+
+        logger.info(
+          "%s usage metadata: %s",
+          provider,
+          response.usage_metadata
+        )
+
+        logger.info(
+         "%s response length: %s",
+         provider,
+         len(content)
+      )
+        
+    except Exception as error:
+        logger.error(
+            "AI invocation failed: %s",
+            type(error).__name__
         )
         
-        logger.info(
-            "Gemini usage metadata: %s",
-            response.usage_metadata
-        )
-        
-        logger.info(
-            "Gemini response length: %s",
-            len(content)
-        )
-        
-        logger.info(
-            "Gemini response ending: %r",
-            content[-600:]
-        )
-
-        if not content:
-            logger.error("Gemini returned no usable text.")
-            return JsonResponse(
-                {"error": "Gemini returned no usable text."},
-                status=502,
-            )
-
-        # Handle JSON wrapped in Markdown fences, if returned.
-        if content.startswith("```"):
-            lines = content.splitlines()
-
-            if lines and lines[0].startswith("```"):
-                lines = lines[1:]
-
-            if lines and lines[-1].strip() == "```":
-                lines = lines[:-1]
-
-            content = "\n".join(lines).strip()
-
-        case_data = json.loads(content)
-        validate_case(case_data)
-
-        saved_case = Case.objects.create(
-            title=case_data["title"],
-            introduction=case_data["introduction"],
-            crime_scene_description=case_data["crime_scene_description"],
-            public_data={
-                "suspects": case_data["suspects"],
-                "clues": case_data["clues"],
-            },
-            solution=case_data["solution"],
-        )
-
-        # Deliberately exclude the solution from the public response.
         return JsonResponse(
-            {
-                "id": str(saved_case.id),
-                "title": saved_case.title,
-                "introduction": saved_case.introduction,
-                "crime_scene_description": saved_case.crime_scene_description,
-                "suspects": saved_case.public_data["suspects"],
-                "clues": saved_case.public_data["clues"],
-            },
-            status=201,
+            {"error": "AI invocation failed. Check the Django terminal."},
+            status=502,
         )
+        
+    if not content:
+        logger.error("AI returned no usable text.")
+        return JsonResponse(
+            {"error": "AI returned no usable text."},
+            status=502,
+        )
+
+    # Handle JSON wrapped in Markdown fences, if returned.
+    if content.startswith("```"):
+      lines = content.splitlines()
+
+      if lines and lines[0].startswith("```"):
+        lines = lines[1:]
+
+      if lines and lines[-1].strip() == "```":
+        lines = lines[:-1]
+
+      content = "\n".join(lines).strip()
+
+    # Stage 2: Parse generated JSON
+
+    try:
+        case_data = json.loads(content)
 
     except json.JSONDecodeError as error:
         logger.error(
-            "Gemini returned invalid JSON."
+            "AI returned invalid JSON. "
             "Line: %s, Column: %s, Position: %s",
             error.lineno,
             error.colno,
             error.pos
         )
+
         logger.error(
-           "Malformed response near error: %r",
-           content[max(0, error.pos - 200):error.pos + 200] 
+            "Total response length: %s",
+            len(content)
         )
-        
-        logger.error("Total response length: %s", len(content))
-        
+
         return JsonResponse(
-            {"error": "Gemini returned invalid JSON. Try again."},
+            {"error": "AI returned invalid JSON. Try again."},
             status=502,
         )
+
+    # Stage 3: Validate generated case
+
+    try:
+        validate_case(case_data)
 
     except ValueError as error:
-        logger.warning("Generated case failed validation: %s", error)
+        logger.warning(
+            "Generated case failed validation: %s",
+            error
+        )
+
         return JsonResponse(
-            {"error": str(error)},
+            {"error": "Generated case failed validation. Try again."},
             status=502,
         )
 
-    except Exception:
-        logger.exception("Case generation failed.")
-        return JsonResponse(
-            {"error": "Case generation failed. Check the Django terminal."},
-            status=502,
+    # Stage 4: Save validated case
+
+    try:
+        saved_case = Case.objects.create(
+            title=case_data["title"],
+            introduction=case_data["introduction"],
+            crime_scene_description=case_data[
+                "crime_scene_description"
+            ],
+            public_data=build_public_data(case_data),
+            solution=case_data["solution"],
         )
+
+    except Exception as error:
+        logger.error(
+            "Case persistence failed. Error type: %s",
+            type(error).__name__
+        )
+
+        return JsonResponse(
+            {"error": "Unable to save the generated case."},
+            status=500,
+        )
+
+    return JsonResponse(
+        serialize_public_case(saved_case),
+        status=201,
+    )
 @require_GET
-def get_case(request,case_id):
-    """Return public information for a saved detective case"""
+def get_case(request, case_id):
+    """Return public information for a saved detective case."""
 
     try:
         parsed_id = UUID(str(case_id))
+
     except (TypeError, ValueError, AttributeError):
         return JsonResponse(
-            {"error" : "Invalid case id"},
-            status = 400,
+            {"error": "Invalid case id"},
+            status=400,
         )
 
     try:
         case = Case.objects.get(id=parsed_id)
+
     except Case.DoesNotExist:
         return JsonResponse(
-            {"error" : "Case not found"},
-            status = 404,
+            {"error": "Case not found"},
+            status=404,
         )
 
     return JsonResponse(
-        {
-        "id": str(case.id),
-        "title": case.title,
-        "introduction": case.introduction,
-        "crime_scene_description": case.crime_scene_description,
-        "suspects": case.public_data.get("suspects", []),
-        "clues": case.public_data.get("clues", []),
-        }
+        serialize_public_case(case),
+        status=200,
     )

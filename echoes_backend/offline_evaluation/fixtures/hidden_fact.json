@@ -1,0 +1,91 @@
+{
+  "title": "The Last Matinee",
+  "introduction": "York, 1948. The curtain fell early at the Lyric. Accounts clerk Nell Reed was found dead in the pay office. Only the three named staff members and Nell were inside the theatre during the closed rehearsal. Police verified that nobody entered or left.",
+  "crime_scene_description": "From a window across the courtyard, the caretaker saw a figure push Nell over the pay office stair rail during the uninterrupted final chorus. He could not see a face. Nell died in the fall. The stage and orchestra pit are separate from the pay office.",
+  "victim": {
+    "name": "Nell Reed",
+    "profile": "Nell reconciled the wages each Friday. She planned to take the original receipts to the theatre trustees immediately after rehearsal.",
+    "image_id": "victim_female"
+  },
+  "suspects": [
+    {
+      "id": "suspect_1",
+      "name": "Ada Moss",
+      "profile": "The pianist had argued with Nell over a missing week's wages.",
+      "alibi": "I played the entire final chorus in the pit.",
+      "image_id": "female_01"
+    },
+    {
+      "id": "suspect_2",
+      "name": "Ben Wood",
+      "profile": "The treasurer alone signed cash withdrawals. Nell had asked him to account for the choir fund.",
+      "alibi": "I was beside Rose on stage throughout the final chorus.",
+      "image_id": "male_01"
+    },
+    {
+      "id": "suspect_3",
+      "name": "Rose Bell",
+      "profile": "The singer had threatened to walk out when Nell cut her fee.",
+      "alibi": "I sang the entire final chorus on stage.",
+      "image_id": "female_02"
+    }
+  ],
+  "clues": [
+    {
+      "id": "clue_1",
+      "name": "Pay office key",
+      "location": "Ada's handbag",
+      "description": "A brass key bearing a paper tag.",
+      "observation": "The tag reads ‘Spare, issued to Ada, Friday’.",
+      "relevance": "Check whether holding a key was necessary to reach the rail.",
+      "image_id": "key"
+    },
+    {
+      "id": "clue_2",
+      "name": "Door repair slip",
+      "location": "Stage manager's desk",
+      "description": "A signed maintenance note on yellow paper.",
+      "observation": "The carpenter records removing the office door before rehearsal. Police found it still off its hinges.",
+      "relevance": "Anyone inside could reach the rail regardless of who carried a key.",
+      "image_id": "letter"
+    },
+    {
+      "id": "clue_3",
+      "name": "Chorus photograph",
+      "location": "Caretaker's envelope",
+      "description": "A wide print showing the stage and pit.",
+      "observation": "The caretaker identifies Ada at the piano and Rose on stage in his photograph taken just before the final chorus.",
+      "relevance": "Compare these starting positions with the account covering the whole chorus.",
+      "image_id": "photograph"
+    },
+    {
+      "id": "clue_4",
+      "name": "Balcony account",
+      "location": "Police folder",
+      "description": "A signed sheet with a sketch of the sightlines.",
+      "observation": "The balcony observer watched Rose alone on stage throughout the final chorus. The pit was hidden behind a parapet.",
+      "relevance": "Check who could have left the pit after the photograph.",
+      "image_id": "letter"
+    },
+    {
+      "id": "clue_5",
+      "name": "Choir cash receipt",
+      "location": "Nell's open ledger",
+      "description": "A signed withdrawal receipt pinned to a statement.",
+      "observation": "Ben signed for thirty pounds. The choir's attached acknowledgement records receiving only ten.",
+      "relevance": "The discrepancy may explain why the trustees' imminent review mattered.",
+      "image_id": "financial_document"
+    }
+  ],
+  "solution": {
+    "culprit_id": "suspect_2",
+    "explanation": "Ben wanted to prevent scrutiny of the missing money. Rose was visible throughout. Ben lied about being with Rose, so he must have pushed Nell. Ada's spare key was unnecessary. Only the conductor's sworn statement that Ada played continuously in the pit rules her out.",
+    "evidence_ids": [
+      "clue_1",
+      "clue_2",
+      "clue_3",
+      "clue_4",
+      "clue_5"
+    ]
+  }
+}
