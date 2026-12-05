@@ -23,15 +23,15 @@ public class CaseImageLibrary : ScriptableObject
     [Header("Fallback Images")]
     [SerializeField] private Sprite fallbackImages;
 
-    private Sprite GetVictimImage(string imageId)
+    public Sprite GetVictimImage(string imageId)
     {
         return FindImage(victimImages, imageId);
     }
-    private Sprite GetSuspectImage(string imageId)
+    public Sprite GetSuspectImage(string imageId)
     {
         return FindImage(suspectImages, imageId);
     }
-    private Sprite GetEvidenceImage(string imageId)
+    public Sprite GetEvidenceImage(string imageId)
     {
         return FindImage(evidenceImages, imageId);
     }

@@ -11,6 +11,7 @@ public class CaseFileOpeningController : MonoBehaviour
     [SerializeField] private CanvasGroup closedFile;
     [SerializeField] private CanvasGroup openFile;
     [SerializeField] private CanvasGroup overviewPanel;
+    [SerializeField] private CaseFileNavigation caseFileNavigation;
 
     private bool isOpening;
 
@@ -45,5 +46,7 @@ public class CaseFileOpeningController : MonoBehaviour
         overviewPanel.alpha = 1;
         overviewPanel.interactable = true;
         overviewPanel.blocksRaycasts = true;
+
+        caseFileNavigation.EnableNavigation();
     }
 }

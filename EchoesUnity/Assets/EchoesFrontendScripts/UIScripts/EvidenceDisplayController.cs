@@ -18,8 +18,10 @@ public class EvidenceEntry
 
 public class EvidenceDisplayController : MonoBehaviour
 {
-    [Header("Temporary Evidence Data")]
-    [SerializeField] private EvidenceEntry[] evidenceItems;
+    [Header("Image Library")]
+    [SerializeField] private CaseImageLibrary imageLibrary;
+
+    private ClueData[] evidenceItems => CaseManager.Instance?.CurrentCase?.clues;
 
     [Header("Evidence UI")]
     [SerializeField] private Image evidencePhoto;
@@ -31,32 +33,33 @@ public class EvidenceDisplayController : MonoBehaviour
 
     private int currentEvidenceIndex;
 
-    public int EvidenceCount => evidenceItems.Length;
-    public Sprite CurrentEvidenceImage => evidenceItems[currentEvidenceIndex].image;
+    public int EvidenceCount => evidenceItems?.Length ?? 0;
+    public Sprite CurrentEvidenceImage => evidencePhoto.sprite;
     private void Start()
     {
-        if (evidenceItems == null || evidenceItems.Length == 0)
-            return;
-
-        DisplayEvidence(0);
+        if (EvidenceCount > 0)
+        {
+            DisplayEvidence(0);
+        }
     }
 
     public void DisplayEvidence(int index)
-    {
-        if (index < 0 || index >= evidenceItems.Length)
-            return;
+{
+    if (index < 0 || index >= EvidenceCount)
+        return;
 
-        currentEvidenceIndex = index;
+    currentEvidenceIndex = index;
 
-        EvidenceEntry item = evidenceItems[index];
+    ClueData item = evidenceItems[index];
 
-        evidencePhoto.sprite = item.image;
-        evidenceTitle.text = item.name;
-        evidenceLocation.text = "Location: " + item.location;
-        evidenceDescription.text = item.description;
-        evidenceObservation.text = item.observation;
-        evidenceRelevance.text = item.relevance;
-    }
+    evidencePhoto.sprite = imageLibrary.GetEvidenceImage(item.image_id);
+
+    evidenceTitle.text = item.name;
+    evidenceLocation.text = "Location: " + item.location;
+    evidenceDescription.text = item.description;
+    evidenceObservation.text = item.observation;
+    evidenceRelevance.text = item.relevance;
+}
 
     public void NextEvidence()
     {

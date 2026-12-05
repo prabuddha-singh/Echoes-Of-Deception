@@ -600,7 +600,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &396206577
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1236,7 +1236,7 @@ CanvasGroup:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 633953179}
   m_Enabled: 1
-  m_Alpha: 0
+  m_Alpha: 1
   m_Interactable: 0
   m_BlocksRaycasts: 0
   m_IgnoreParentGroups: 0
@@ -1255,6 +1255,10 @@ MonoBehaviour:
   caseTitle: {fileID: 823271970}
   caseIntroduction: {fileID: 870965533}
   crimeSceneDescription: {fileID: 1751841503}
+  imageLibrary: {fileID: 11400000, guid: b1bc27d8ee0d22a45bfc18de8e347649, type: 2}
+  VictimPhoto: {fileID: 749692788}
+  suspectPhoto: {fileID: 140463007}
+  evidencePhoto: {fileID: 1664011394}
 --- !u!1 &665469519
 GameObject:
   m_ObjectHideFlags: 0
@@ -1505,6 +1509,7 @@ MonoBehaviour:
   closedFile: {fileID: 2102703979}
   openFile: {fileID: 1116572065}
   overviewPanel: {fileID: 633953181}
+  caseFileNavigation: {fileID: 719377299}
 --- !u!114 &719377302
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1517,36 +1522,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 847ea468bdbd50c4282c4c250662b99d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EvidenceDisplayController
-  evidenceItems:
-  - id: 123
-    name: Evidence1
-    location: Living room
-    description: 'description 1
-
-      this is a test description'
-    observation: "observation 1 \nthis is a test observation"
-    relevance: 'relevence 1
-
-      this is a test relevence'
-    image: {fileID: 3095648225022645599, guid: 431a442b8c6fb7f47af4ace009e223bf, type: 3}
-  - id: 111
-    name: evidence 2
-    location: common room
-    description: "desciption2 \nbhang bhosda"
-    observation: 'observation 2
-
-      bhang bhosda firse'
-    relevance: 'relevence 3
-
-      bhang nagada this time'
-    image: {fileID: -2191668444884831948, guid: eed62be8c94799442a855a5908173e62, type: 3}
-  - id: 121
-    name: evidence 3
-    location: teri bua ka kamra
-    description: description bhi trti bua degi
-    observation: observe to mai teri bua ko karunga
-    relevance: relevent to tu hai nahi
-    image: {fileID: -8251505574100086631, guid: 76d3a8434eed8154ab367c1a7e92eb89, type: 3}
+  imageLibrary: {fileID: 11400000, guid: b1bc27d8ee0d22a45bfc18de8e347649, type: 2}
   evidencePhoto: {fileID: 2026851199}
   evidenceTitle: {fileID: 1856879513}
   evidenceLocation: {fileID: 1024136045}
@@ -1565,22 +1541,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ca64f88674d42ff48b9e661ec0b21528, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SuspectDisplayController
-  suspects:
-  - id: 1
-    name: John
-    alibi: 'Alibi data here '
-    profile: 'John profile here '
-    image: {fileID: -6128358384567828117, guid: 7a271fde289e37943abf885563a5e490, type: 3}
-  - id: 2
-    name: Jack
-    alibi: 'Jack alibi here '
-    profile: Jack profile here
-    image: {fileID: -416702819, guid: 37e2c59f2d6cf3740ab89013835578e6, type: 3}
-  - id: 3
-    name: Hank
-    alibi: Hank alibi here
-    profile: Hank profil here
-    image: {fileID: 2246521242714467870, guid: 2d0104d359e494643942c22cc3345ab4, type: 3}
+  imageLibrary: {fileID: 0}
   suspectPhoto: {fileID: 2064212535}
   suspectName: {fileID: 806098045}
   suspectProfile: {fileID: 866383078}
@@ -2834,7 +2795,7 @@ CanvasGroup:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1116572061}
   m_Enabled: 1
-  m_Alpha: 1
+  m_Alpha: 0
   m_Interactable: 1
   m_BlocksRaycasts: 1
   m_IgnoreParentGroups: 0
@@ -3765,7 +3726,7 @@ CanvasGroup:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1299831092}
   m_Enabled: 1
-  m_Alpha: 1
+  m_Alpha: 0
   m_Interactable: 0
   m_BlocksRaycasts: 0
   m_IgnoreParentGroups: 0
@@ -5448,7 +5409,7 @@ CanvasGroup:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2102703975}
   m_Enabled: 1
-  m_Alpha: 0
+  m_Alpha: 1
   m_Interactable: 0
   m_BlocksRaycasts: 0
   m_IgnoreParentGroups: 0

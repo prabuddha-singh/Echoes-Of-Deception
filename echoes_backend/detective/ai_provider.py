@@ -54,8 +54,8 @@ def create_llm(provider):
             temperature=0.2,
             timeout=180,
             max_retries=0,
-            max_tokens=4096,
-            reasoning_effort="medium",
+            max_tokens=5500,
+            reasoning_effort="low",
             model_kwargs={
                 "response_format": {
                     "type": "json_object"

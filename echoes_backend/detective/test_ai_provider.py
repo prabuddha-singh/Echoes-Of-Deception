@@ -66,8 +66,8 @@ class ProviderTests(ProviderMocks, SimpleTestCase):
         self.assertIs(create_llm("groq"), self.groq.return_value)
         self.groq.assert_called_once_with(
             model=GROQ_MODEL, api_key=KEYS["GROQ_API_KEY"],
-            temperature=0.2, timeout=180, max_retries=0, max_tokens=4096,
-            reasoning_effort="medium", model_kwargs={"response_format": {"type": "json_object"}},
+            temperature=0.2, timeout=180, max_retries=0, max_tokens=5500,
+            reasoning_effort="low", model_kwargs={"response_format": {"type": "json_object"}},
         )
         self.groq.return_value.invoke.assert_not_called()
         self.gemini.assert_not_called()
@@ -114,7 +114,7 @@ class ProviderEndpointTests(ProviderMocks, TestCase):
             result.usage_metadata = {"total_tokens": 123}
 
     def post(self, status):
-        with self.assertLogs("detective", level="DEBUG") as captured:
+        with self.assertLogs("detective.views", level="DEBUG") as captured:
             response = self.client.post(reverse("generate_case"))
         logs = "\n".join(captured.output)
         for marker in (*KEYS.values(), PRIVATE):

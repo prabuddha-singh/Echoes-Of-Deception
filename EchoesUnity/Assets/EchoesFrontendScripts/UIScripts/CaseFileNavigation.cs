@@ -18,7 +18,7 @@ public class CaseFileNavigation : MonoBehaviour
     [SerializeField] private SuspectDisplayController suspectController;
 
     private int currentPage;
-
+    private bool navEnabled = false;
     private int EvidenceCount => evidenceController.EvidenceCount;
     private int SuspectCount => suspectController.SuspectCount;
 
@@ -28,15 +28,22 @@ public class CaseFileNavigation : MonoBehaviour
     {
         SetPage(0);
     }
-
+    public void EnableNavigation()
+    {
+        navEnabled = true;
+        SetPage(0);
+    }
     public void Next()
     {
+        if(!navEnabled) return;
+
         if (currentPage < TotalPages - 1)
             SetPage(currentPage + 1);
     }
 
     public void Previous()
     {
+        if(!navEnabled) return;
         if (currentPage > 0)
             SetPage(currentPage - 1);
     }
@@ -69,13 +76,15 @@ public class CaseFileNavigation : MonoBehaviour
             suspectController.DisplaySuspect(suspectIndex);
         }
 
-        prevButton.gameObject.SetActive(currentPage > 0);
+        prevButton.gameObject.SetActive(navEnabled &&currentPage > 0);
 
         nextButton.gameObject.SetActive(
+            navEnabled &&
             currentPage < TotalPages - 1
         );
 
         continueInvestigationButton.gameObject.SetActive(
+            navEnabled &&
             isSuspect && currentPage == TotalPages - 1
         );
     }

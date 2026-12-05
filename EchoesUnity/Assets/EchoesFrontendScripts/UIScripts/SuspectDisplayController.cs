@@ -4,8 +4,8 @@ using TMPro;
 
 public class SuspectDisplayController : MonoBehaviour
 {
-    [Header("Temporary Suspect Data")]
-    [SerializeField] private SuspectData[] suspects;
+    [Header("Case Image Library")]
+    [SerializeField] private CaseImageLibrary imageLibrary;
 
     [Header("Suspect UI")]
     [SerializeField] private Image suspectPhoto;
@@ -14,11 +14,13 @@ public class SuspectDisplayController : MonoBehaviour
     [SerializeField] private TMP_Text suspectAlibi;
     [SerializeField] private TMP_Text suspectAdditionalDetails;
 
+    private SuspectData[] suspects => CaseManager.Instance?.CurrentCase?.suspects;
+
     private int currentSuspectIndex;
 
-    public int SuspectCount => suspects == null ? 0 : suspects.Length;
+    public int SuspectCount => suspects?.Length ?? 0;
 
-    public Sprite CurrentSuspectImage => suspects[currentSuspectIndex].image;
+    public Sprite CurrentSuspectImage => suspectPhoto.sprite;
 
     private void Start()
     {

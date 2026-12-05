@@ -88,10 +88,11 @@ def validate_case(data):
         "clues",
         "solution",
     }
-
+    missing_fields = required_fields - data.keys()
     if not required_fields.issubset(data):
+        
         raise ValueError(
-            "The generated case is missing required fields."
+            "The generated case is missing required fields: "+" ,".join(sorted(missing_fields))
         )
 
     # General case information
