@@ -25,7 +25,13 @@ public class CaseImageLibrary : ScriptableObject
 
     public Sprite GetVictimImage(string imageId)
     {
-        return FindImage(victimImages, imageId);
+        if (victimImages != null && victimImages.Length > 0)
+        {
+            if (victimImages[0] != null && victimImages[0].image != null)
+                return victimImages[0].image;
+        }
+
+        return fallbackImages;
     }
     public Sprite GetSuspectImage(string imageId)
     {
@@ -38,11 +44,11 @@ public class CaseImageLibrary : ScriptableObject
 
     private Sprite FindImage(ImageEntry[] entries, string imageId)
     {
-        if(entries != null && !string.IsNullOrWhiteSpace(imageId))
+        if (entries != null && !string.IsNullOrWhiteSpace(imageId))
         {
-            foreach(ImageEntry entry in entries)
+            foreach (ImageEntry entry in entries)
             {
-                if(entry!=null && entry.image_id == imageId && entry.image != null)
+                if (entry != null && entry.image_id == imageId && entry.image != null)
                 {
                     return entry.image;
                 }

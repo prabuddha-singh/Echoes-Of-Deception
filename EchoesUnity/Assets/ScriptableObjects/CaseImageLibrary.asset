@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: CaseImageLibrary
   m_EditorClassIdentifier: Assembly-CSharp::CaseImageLibrary
   victimImages:
-  - image_id: 'Male Old man '
-    image: {fileID: -6128358384567828117, guid: 7a271fde289e37943abf885563a5e490, type: 3}
+  - image_id: VictimImage
+    image: {fileID: 8513202638634362610, guid: 4e9a9a2bd2eeeb0478250d59f8ff3b56, type: 3}
   suspectImages:
   - image_id: male_young_01
     image: {fileID: 421943985, guid: 3e135b905e9865747a9e388579ea8742, type: 3}
@@ -57,8 +57,144 @@ MonoBehaviour:
   - image_id: female_middle_06
     image: {fileID: 2102551141, guid: 3e135b905e9865747a9e388579ea8742, type: 3}
   evidenceImages:
-  - image_id: 
-    image: {fileID: 0}
-  - image_id: 
-    image: {fileID: 0}
+  - image_id: knife_01
+    image: {fileID: 6764707825347140516, guid: a462d894cd58fd44f8f6d9df772189a5, type: 3}
+  - image_id: knife_02
+    image: {fileID: -1678239276, guid: a462d894cd58fd44f8f6d9df772189a5, type: 3}
+  - image_id: knife_03
+    image: {fileID: -437011298, guid: a462d894cd58fd44f8f6d9df772189a5, type: 3}
+  - image_id: knife_04
+    image: {fileID: -229721972, guid: a462d894cd58fd44f8f6d9df772189a5, type: 3}
+  - image_id: knife_05
+    image: {fileID: 2106379098, guid: a462d894cd58fd44f8f6d9df772189a5, type: 3}
+  - image_id: BloodStains_01
+    image: {fileID: -3002530736122542146, guid: 0ba4edc923c8bb44a849bcf3a5eabcb6, type: 3}
+  - image_id: BloodStains_02
+    image: {fileID: -597026410, guid: 0ba4edc923c8bb44a849bcf3a5eabcb6, type: 3}
+  - image_id: BloodStains_03
+    image: {fileID: -1273767306, guid: 0ba4edc923c8bb44a849bcf3a5eabcb6, type: 3}
+  - image_id: BloodStains_04
+    image: {fileID: 1407731047, guid: 0ba4edc923c8bb44a849bcf3a5eabcb6, type: 3}
+  - image_id: BloodStains_05
+    image: {fileID: 470329130, guid: 0ba4edc923c8bb44a849bcf3a5eabcb6, type: 3}
+  - image_id: BrokenGlass_01
+    image: {fileID: 7750577489596753733, guid: 2b7bc8d17844fcd48ae337d2a3da009c, type: 3}
+  - image_id: BrokenGlass_02
+    image: {fileID: 410147136, guid: 2b7bc8d17844fcd48ae337d2a3da009c, type: 3}
+  - image_id: BrokenGlass_03
+    image: {fileID: 1667965687, guid: 2b7bc8d17844fcd48ae337d2a3da009c, type: 3}
+  - image_id: BrokenGlass_04
+    image: {fileID: -200932510, guid: 2b7bc8d17844fcd48ae337d2a3da009c, type: 3}
+  - image_id: BrokenGlass_05
+    image: {fileID: 1332333983, guid: 2b7bc8d17844fcd48ae337d2a3da009c, type: 3}
+  - image_id: cigarette_01
+    image: {fileID: 4561163574497762800, guid: f1ed302921998a34d8c24788ae1a894b, type: 3}
+  - image_id: cigarette_02
+    image: {fileID: -678201740, guid: f1ed302921998a34d8c24788ae1a894b, type: 3}
+  - image_id: cigarette_03
+    image: {fileID: -256801759, guid: f1ed302921998a34d8c24788ae1a894b, type: 3}
+  - image_id: cigarette_04
+    image: {fileID: 1701787533, guid: f1ed302921998a34d8c24788ae1a894b, type: 3}
+  - image_id: cigarette_05
+    image: {fileID: -1377609820, guid: f1ed302921998a34d8c24788ae1a894b, type: 3}
+  - image_id: Fabric_01
+    image: {fileID: 6694518414585226301, guid: 506b6a2eb30193d469cde53a9cf2ec8b, type: 3}
+  - image_id: Fabric_02
+    image: {fileID: 1466931867, guid: 506b6a2eb30193d469cde53a9cf2ec8b, type: 3}
+  - image_id: Fabric_03
+    image: {fileID: 1450969321, guid: 506b6a2eb30193d469cde53a9cf2ec8b, type: 3}
+  - image_id: Fabric_04
+    image: {fileID: -1501253652, guid: 506b6a2eb30193d469cde53a9cf2ec8b, type: 3}
+  - image_id: Fabric_05
+    image: {fileID: 491657335, guid: 506b6a2eb30193d469cde53a9cf2ec8b, type: 3}
+  - image_id: Fingerprint_01
+    image: {fileID: 4077378319712504015, guid: c2103f248766cac409892480e817e396, type: 3}
+  - image_id: Fingerprint_02
+    image: {fileID: 47166054, guid: c2103f248766cac409892480e817e396, type: 3}
+  - image_id: Fingerprint_03
+    image: {fileID: 237846537, guid: c2103f248766cac409892480e817e396, type: 3}
+  - image_id: Fingerprint_04
+    image: {fileID: 285975648, guid: c2103f248766cac409892480e817e396, type: 3}
+  - image_id: Fingerprint_05
+    image: {fileID: 1953620634, guid: c2103f248766cac409892480e817e396, type: 3}
+  - image_id: Footprint_01
+    image: {fileID: -7443380520115222446, guid: a51ceb05fe2f1ce4a8f7d7bd29780d97, type: 3}
+  - image_id: Footprint_02
+    image: {fileID: 617933671, guid: a51ceb05fe2f1ce4a8f7d7bd29780d97, type: 3}
+  - image_id: Footprint_03
+    image: {fileID: 1507453020, guid: a51ceb05fe2f1ce4a8f7d7bd29780d97, type: 3}
+  - image_id: Footprint_04
+    image: {fileID: 2111499754, guid: a51ceb05fe2f1ce4a8f7d7bd29780d97, type: 3}
+  - image_id: Footprint_05
+    image: {fileID: -1026671106, guid: a51ceb05fe2f1ce4a8f7d7bd29780d97, type: 3}
+  - image_id: Glasses_01
+    image: {fileID: 9217498575569213311, guid: 633fdf2836585874eb9cc1f42c0e704d, type: 3}
+  - image_id: Glasses_02
+    image: {fileID: 1055712663, guid: 633fdf2836585874eb9cc1f42c0e704d, type: 3}
+  - image_id: Glasses_03
+    image: {fileID: 676965406, guid: 633fdf2836585874eb9cc1f42c0e704d, type: 3}
+  - image_id: Glasses_04
+    image: {fileID: -317921438, guid: 633fdf2836585874eb9cc1f42c0e704d, type: 3}
+  - image_id: Glasses_05
+    image: {fileID: -40807234, guid: 633fdf2836585874eb9cc1f42c0e704d, type: 3}
+  - image_id: Guns_01
+    image: {fileID: -4254059877319897387, guid: e86baa1bccc4cc54b84d81fe560605da, type: 3}
+  - image_id: Guns_02
+    image: {fileID: -1770437658, guid: e86baa1bccc4cc54b84d81fe560605da, type: 3}
+  - image_id: Guns_03
+    image: {fileID: -677582484, guid: e86baa1bccc4cc54b84d81fe560605da, type: 3}
+  - image_id: Guns_04
+    image: {fileID: -188037579, guid: e86baa1bccc4cc54b84d81fe560605da, type: 3}
+  - image_id: Guns_05
+    image: {fileID: 1507017574, guid: e86baa1bccc4cc54b84d81fe560605da, type: 3}
+  - image_id: jewellery_01
+    image: {fileID: -1134907240212786633, guid: a81ec4983753e0b44882ccf83ec04083, type: 3}
+  - image_id: jewellery_02
+    image: {fileID: 2100632379, guid: a81ec4983753e0b44882ccf83ec04083, type: 3}
+  - image_id: jewellery_03
+    image: {fileID: 367242915, guid: a81ec4983753e0b44882ccf83ec04083, type: 3}
+  - image_id: jewellery_04
+    image: {fileID: -1003848308, guid: a81ec4983753e0b44882ccf83ec04083, type: 3}
+  - image_id: jewellery_05
+    image: {fileID: 2070840476, guid: a81ec4983753e0b44882ccf83ec04083, type: 3}
+  - image_id: key_01
+    image: {fileID: 1095141833252711340, guid: 89e5958fa4dec6045bb920f26abcc695, type: 3}
+  - image_id: key_02
+    image: {fileID: -1845950005, guid: 89e5958fa4dec6045bb920f26abcc695, type: 3}
+  - image_id: key_03
+    image: {fileID: -417935302, guid: 89e5958fa4dec6045bb920f26abcc695, type: 3}
+  - image_id: key_04
+    image: {fileID: -1678111286, guid: 89e5958fa4dec6045bb920f26abcc695, type: 3}
+  - image_id: key_05
+    image: {fileID: -418352936, guid: 89e5958fa4dec6045bb920f26abcc695, type: 3}
+  - image_id: Letter_01
+    image: {fileID: -4181906289457810447, guid: a2e4785cd34ac75498d4f971011d26a5, type: 3}
+  - image_id: Letter_02
+    image: {fileID: 1776156821, guid: a2e4785cd34ac75498d4f971011d26a5, type: 3}
+  - image_id: Letter_03
+    image: {fileID: -1729143120, guid: a2e4785cd34ac75498d4f971011d26a5, type: 3}
+  - image_id: Letter_04
+    image: {fileID: -869493515, guid: a2e4785cd34ac75498d4f971011d26a5, type: 3}
+  - image_id: Letter_05
+    image: {fileID: 1374098897, guid: a2e4785cd34ac75498d4f971011d26a5, type: 3}
+  - image_id: Medicine_01
+    image: {fileID: -954668776948508918, guid: 4259f0cb98159d34b97396eb73c1f55d, type: 3}
+  - image_id: Medicine_02
+    image: {fileID: 1257077375, guid: 4259f0cb98159d34b97396eb73c1f55d, type: 3}
+  - image_id: Medicine_03
+    image: {fileID: -1459691073, guid: 4259f0cb98159d34b97396eb73c1f55d, type: 3}
+  - image_id: Medicine_04
+    image: {fileID: 1892697759, guid: 4259f0cb98159d34b97396eb73c1f55d, type: 3}
+  - image_id: Medicine_05
+    image: {fileID: -1036477715, guid: 4259f0cb98159d34b97396eb73c1f55d, type: 3}
+  - image_id: PocketWatch_01
+    image: {fileID: 8463360345394094220, guid: d3a8241ad6bcd214891b02d096fb4ece, type: 3}
+  - image_id: PocketWatch_02
+    image: {fileID: -1654944002, guid: d3a8241ad6bcd214891b02d096fb4ece, type: 3}
+  - image_id: PocketWatch_03
+    image: {fileID: 1687545669, guid: d3a8241ad6bcd214891b02d096fb4ece, type: 3}
+  - image_id: PocketWatch_04
+    image: {fileID: 1200754539, guid: d3a8241ad6bcd214891b02d096fb4ece, type: 3}
+  - image_id: PocketWatch_05
+    image: {fileID: -841709715, guid: d3a8241ad6bcd214891b02d096fb4ece, type: 3}
   fallbackImages: {fileID: -8251505574100086631, guid: 76d3a8434eed8154ab367c1a7e92eb89, type: 3}
