@@ -16,13 +16,49 @@ MonoBehaviour:
   - image_id: 'Male Old man '
     image: {fileID: -6128358384567828117, guid: 7a271fde289e37943abf885563a5e490, type: 3}
   suspectImages:
-  - image_id: Middle aged farmer
-    image: {fileID: 2246521242714467870, guid: 2d0104d359e494643942c22cc3345ab4, type: 3}
-  - image_id: Male middle aged worker
-    image: {fileID: 493165891385322633, guid: e68d2630978802b4f943f7ac4ffda51a, type: 3}
+  - image_id: male_young_01
+    image: {fileID: 421943985, guid: 3e135b905e9865747a9e388579ea8742, type: 3}
+  - image_id: male_young_02
+    image: {fileID: 740199368, guid: 3e135b905e9865747a9e388579ea8742, type: 3}
+  - image_id: male_young_03
+    image: {fileID: -226313499, guid: 3e135b905e9865747a9e388579ea8742, type: 3}
+  - image_id: male_middle_01
+    image: {fileID: -1644236047, guid: 3e135b905e9865747a9e388579ea8742, type: 3}
+  - image_id: male_middle_02
+    image: {fileID: -302210631, guid: 3e135b905e9865747a9e388579ea8742, type: 3}
+  - image_id: male_middle_03
+    image: {fileID: 861861685, guid: 3e135b905e9865747a9e388579ea8742, type: 3}
+  - image_id: male_middle_04
+    image: {fileID: 1327832690, guid: 3e135b905e9865747a9e388579ea8742, type: 3}
+  - image_id: male_old_01
+    image: {fileID: -377609527, guid: 3e135b905e9865747a9e388579ea8742, type: 3}
+  - image_id: male_old_02
+    image: {fileID: -834488730, guid: 3e135b905e9865747a9e388579ea8742, type: 3}
+  - image_id: male_old_03
+    image: {fileID: -152906196, guid: 3e135b905e9865747a9e388579ea8742, type: 3}
+  - image_id: female_young_01
+    image: {fileID: 834583988, guid: 3e135b905e9865747a9e388579ea8742, type: 3}
+  - image_id: female_young_02
+    image: {fileID: 1065216966, guid: 3e135b905e9865747a9e388579ea8742, type: 3}
+  - image_id: female_young_03
+    image: {fileID: -1936701136, guid: 3e135b905e9865747a9e388579ea8742, type: 3}
+  - image_id: female_young_04
+    image: {fileID: 624364707, guid: 3e135b905e9865747a9e388579ea8742, type: 3}
+  - image_id: female_middle_01
+    image: {fileID: 8126030028840792254, guid: 3e135b905e9865747a9e388579ea8742, type: 3}
+  - image_id: female_middle_02
+    image: {fileID: 110835200, guid: 3e135b905e9865747a9e388579ea8742, type: 3}
+  - image_id: female_middle_03
+    image: {fileID: 311608235, guid: 3e135b905e9865747a9e388579ea8742, type: 3}
+  - image_id: female_middle_04
+    image: {fileID: 754096554, guid: 3e135b905e9865747a9e388579ea8742, type: 3}
+  - image_id: female_middle_05
+    image: {fileID: -246711077, guid: 3e135b905e9865747a9e388579ea8742, type: 3}
+  - image_id: female_middle_06
+    image: {fileID: 2102551141, guid: 3e135b905e9865747a9e388579ea8742, type: 3}
   evidenceImages:
-  - image_id: evidence 1
-    image: {fileID: 3095648225022645599, guid: 431a442b8c6fb7f47af4ace009e223bf, type: 3}
-  - image_id: evidence 2
-    image: {fileID: -2191668444884831948, guid: eed62be8c94799442a855a5908173e62, type: 3}
+  - image_id: 
+    image: {fileID: 0}
+  - image_id: 
+    image: {fileID: 0}
   fallbackImages: {fileID: -8251505574100086631, guid: 76d3a8434eed8154ab367c1a7e92eb89, type: 3}

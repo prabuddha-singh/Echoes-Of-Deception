@@ -1541,7 +1541,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ca64f88674d42ff48b9e661ec0b21528, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SuspectDisplayController
-  imageLibrary: {fileID: 0}
+  imageLibrary: {fileID: 11400000, guid: b1bc27d8ee0d22a45bfc18de8e347649, type: 2}
   suspectPhoto: {fileID: 2064212535}
   suspectName: {fileID: 806098045}
   suspectProfile: {fileID: 866383078}
