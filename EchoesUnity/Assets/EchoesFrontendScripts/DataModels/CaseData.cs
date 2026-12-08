@@ -9,7 +9,7 @@ public class CaseData
     public string introduction;
     public string crime_scene_description;
 
-    public VictimData victimData;
+    public VictimData victim;
 
     public ClueData[] clues;
     public SuspectData[] suspects;

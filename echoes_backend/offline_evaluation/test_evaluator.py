@@ -40,6 +40,7 @@ class OfflineEvaluationTests(SimpleTestCase):
         self.data = load("invalid")
         with self.assertRaises(ValueError):
             validate_case(self.data)
+        self.assertEqual(len(evaluate(self.data)["findings"]), 5)
         self.assert_error("missing", "$.victim.profile")
         self.assert_error("count", "$.clues")
         self.assert_error("reference", "$.solution.culprit_id")
@@ -107,9 +108,37 @@ class OfflineEvaluationTests(SimpleTestCase):
                 obj[key] += "extra"
                 self.assert_error("words", f"{prefix}.{key}")
 
+    def test_repeated_image_is_independent_of_clue_id_and_prose(self):
+        clues = self.data["clues"]
+        clues[1]["image_id"] = clues[0]["image_id"]
+        self.assert_error("duplicate", "$.clues[1].image_id")
+        self.assertEqual(len(evaluate(self.data)["findings"]), 1)
+        with self.assertRaisesRegex(ValueError, "Evidence image must be unique"):
+            validate_case(self.data)
+
+    def test_distinct_variants_pass_and_bad_suffixes_fail(self):
+        for i, clue in enumerate(self.data["clues"], 1):
+            clue["image_id"] = f"letter_{i:02}"
+        validate_case(self.data)
+        self.assertEqual(evaluate(self.data)["structural_status"], "pass")
+        for value in ("letter", "letter_00", "letter_06", "letter_1", "photograph"):
+            with self.subTest(value=value):
+                self.data["clues"][0]["image_id"] = value
+                self.assert_error("image", "$.clues[0].image_id")
+                with self.assertRaisesRegex(ValueError, "Invalid evidence image ID"):
+                    validate_case(self.data)
+
+    def test_hidden_fact_only_changes_private_solution(self):
+        ambiguous = load("ambiguous")
+        hidden = load("hidden_fact")
+        self.assertEqual(blind_input(ambiguous), blind_input(hidden))
+        self.assertNotIn("conductor", json.dumps(blind_input(hidden)))
+        self.assertIn("conductor", hidden["solution"]["explanation"])
+        self.assertNotIn("conductor", ambiguous["solution"]["explanation"])
+
     def test_duplicate_evidence_ignores_identifiers(self):
         clues = self.data["clues"]
-        clues[1] = dict(clues[0], id="clue_2", image_id="letter")
+        clues[1] = dict(clues[0], id="clue_2", image_id="letter_05")
         self.assert_error("duplicate_content", "$.clues[1]")
 
     def test_modern_language_only_warns(self):

@@ -1,3 +1,5 @@
+import ast
+import inspect
 import json
 import uuid
 from unittest.mock import patch, MagicMock
@@ -5,6 +7,7 @@ from unittest.mock import patch, MagicMock
 from django.test import TestCase, SimpleTestCase
 from django.urls import reverse
 
+from . import caseConstraints as rules, imageCatalogue as catalogue
 from .models import Case
 from .views import validate_case
 
@@ -25,7 +28,7 @@ def create_test_case_data():
         "victim": {
             "name": "Edward Miller",
             "profile": "A wealthy businessman.",
-            "image_id": "victim_male"
+            "image_id": "VictimImage"
         },
 
         "suspects": [
@@ -34,21 +37,21 @@ def create_test_case_data():
                 "name": "Alice",
                 "profile": "The victim's assistant.",
                 "alibi": "Claims she was working.",
-                "image_id": "female_01"
+                "image_id": "female_young_01"
             },
             {
                 "id": "suspect_2",
                 "name": "Bob",
                 "profile": "The victim's friend.",
                 "alibi": "Claims he was sleeping.",
-                "image_id": "male_01"
+                "image_id": "male_middle_01"
             },
             {
                 "id": "suspect_3",
                 "name": "Charlie",
                 "profile": "The victim's business partner.",
                 "alibi": "Claims he was travelling.",
-                "image_id": "male_02"
+                "image_id": "male_young_02"
             }
         ],
 
@@ -64,11 +67,11 @@ def create_test_case_data():
             }
             for i, image_id in enumerate(
                 [
-                    "pocket_watch",
-                    "letter",
-                    "fingerprint",
-                    "key",
-                    "financial_document"
+                    "pocket_watch_01",
+                    "letter_02",
+                    "fingerprint_03",
+                    "key_02",
+                    "jewellery_01"
                 ],
                 start=1
             )
@@ -289,7 +292,34 @@ class CaseValidationTests(SimpleTestCase):
 
         self.data = create_test_case_data()
 
+    def test_duplicate_evidence_image_with_distinct_clue_ids(self):
+        clues = self.data["clues"]
+        self.assertNotEqual(clues[0]["id"], clues[1]["id"])
+        clues[1]["image_id"] = clues[0]["image_id"]
+        with self.assertRaisesRegex(ValueError, r"^Evidence image must be unique\.$"):
+            validate_case(self.data)
+
+    def test_five_variants_of_one_category(self):
+        for i, clue in enumerate(self.data["clues"], 1):
+            clue["image_id"] = f"pocket_watch_{i:02}"
+        self.assertEqual(validate_case(self.data), self.data)
+
+    def test_deprecated_and_malformed_images(self):
+        for row, label, values in (
+            (self.data["victim"], "victim", ("victim_male", "victim_female")),
+            (self.data["suspects"][0], "suspect", ("male_01", "female_02", "female_old_01")),
+            (self.data["clues"][0], "evidence", (
+                "key", "photograph", "financial_document", "rope", "handgun",
+                "key_00", "key_06", "key_1", "key_01x", "missing_01",
+            )),
+        ):
+            for value in values:
+                with self.subTest(value=value), patch.dict(row, image_id=value):
+                    with self.assertRaisesRegex(ValueError, rf"^Invalid {label} image ID\.$"):
+                        validate_case(self.data)
+
     def test_valid_case(self):
+        self.assertEqual(len({c["image_id"] for c in self.data["clues"]}), 5)
 
         self.assertEqual(
             validate_case(self.data),
@@ -307,21 +337,21 @@ class CaseValidationTests(SimpleTestCase):
 
         self.data["victim"]["image_id"] = "unknown"
 
-        with self.assertRaises(ValueError):
+        with self.assertRaisesRegex(ValueError, r"^Invalid victim image ID\.$"):
             validate_case(self.data)
 
     def test_invalid_suspect_image(self):
 
         self.data["suspects"][0]["image_id"] = "unknown"
 
-        with self.assertRaises(ValueError):
+        with self.assertRaisesRegex(ValueError, r"^Invalid suspect image ID\.$"):
             validate_case(self.data)
 
     def test_invalid_evidence_image(self):
 
         self.data["clues"][0]["image_id"] = "mobile_phone"
 
-        with self.assertRaises(ValueError):
+        with self.assertRaisesRegex(ValueError, r"^Invalid evidence image ID\.$"):
             validate_case(self.data)
 
     def test_duplicate_suspect_portraits(self):
@@ -330,7 +360,7 @@ class CaseValidationTests(SimpleTestCase):
             self.data["suspects"][0]["image_id"]
         )
 
-        with self.assertRaises(ValueError):
+        with self.assertRaisesRegex(ValueError, r"^Suspect portraits must be unique\.$"):
             validate_case(self.data)
 
     def test_duplicate_suspect_ids(self):
@@ -339,7 +369,7 @@ class CaseValidationTests(SimpleTestCase):
             self.data["suspects"][0]["id"]
         )
 
-        with self.assertRaises(ValueError):
+        with self.assertRaisesRegex(ValueError, r"^Suspect IDs must be unique\.$"):
             validate_case(self.data)
 
     def test_duplicate_clue_ids(self):
@@ -348,7 +378,7 @@ class CaseValidationTests(SimpleTestCase):
             self.data["clues"][0]["id"]
         )
 
-        with self.assertRaises(ValueError):
+        with self.assertRaisesRegex(ValueError, r"^Clue IDs must be unique\.$"):
             validate_case(self.data)
 
     def test_insufficient_suspects(self):
@@ -361,8 +391,8 @@ class CaseValidationTests(SimpleTestCase):
     def test_five_suspects_allowed(self):
 
         for i, image_id in [
-            (4, "male_03"),
-            (5, "female_02")
+            (4, "male_old_02"),
+            (5, "female_middle_02")
         ]:
 
             self.data["suspects"].append({
@@ -410,7 +440,7 @@ class CaseValidationTests(SimpleTestCase):
 
         self.data["solution"]["culprit_id"] = "unknown"
 
-        with self.assertRaises(ValueError):
+        with self.assertRaisesRegex(ValueError, r"^The solution references an unknown culprit\.$"):
             validate_case(self.data)
 
     def test_invalid_solution_evidence(self):
@@ -419,7 +449,7 @@ class CaseValidationTests(SimpleTestCase):
             "unknown_clue"
         ]
 
-        with self.assertRaises(ValueError):
+        with self.assertRaisesRegex(ValueError, r"^The solution references an unknown clue\.$"):
             validate_case(self.data)
 
     def test_duplicate_solution_evidence(self):
@@ -429,5 +459,48 @@ class CaseValidationTests(SimpleTestCase):
             "clue_1"
         ]
 
-        with self.assertRaises(ValueError):
+        with self.assertRaisesRegex(ValueError, r"^Supporting evidence IDs must be unique\.$"):
             validate_case(self.data)
+
+
+class ArtworkCatalogueTests(SimpleTestCase):
+    def test_evidence_variants_and_content(self):
+        evidence = catalogue.EVIDENCE_IMAGE_CATALOGUE
+        categories = {
+            "knife", "firearm", "broken_glass", "bloodstain", "footprint",
+            "fingerprint", "letter", "cigarette", "medicine_bottle", "jewellery",
+            "key", "pocket_watch", "drink", "fabric_piece",
+        }
+        self.assertEqual(len(evidence), 70)
+        self.assertEqual(len({key.rsplit("_", 1)[0] for key in evidence}), 14)
+        self.assertEqual(set(evidence), {
+            f"{category}_{n:02}" for category in categories for n in range(1, 6)
+        })
+        for key, entry in evidence.items():
+            with self.subTest(key=key):
+                for field in ("description", "environment"):
+                    self.assertIsInstance(entry[field], str)
+                    self.assertTrue(entry[field].strip())
+
+    def test_portrait_age_and_content(self):
+        portraits = catalogue.SUSPECT_IMAGE_CATALOGUE
+        self.assertEqual(len(portraits), 20)
+        for key, entry in portraits.items():
+            with self.subTest(key=key):
+                self.assertRegex(key, r"^(male|female)_(young|middle|old)_[0-9]{2}$")
+                self.assertEqual(entry["age_group"], key.split("_")[1])
+                self.assertIsInstance(entry["description"], str)
+                self.assertTrue(entry["description"].strip())
+
+    def test_derived_constraints_and_victim(self):
+        self.assertEqual(rules.EVIDENCE_IMAGE_IDS, tuple(catalogue.EVIDENCE_IMAGE_CATALOGUE))
+        self.assertEqual(rules.SUSPECT_IMAGE_IDS, tuple(catalogue.SUSPECT_IMAGE_CATALOGUE))
+        self.assertEqual(catalogue.VICTIM_IMAGE_ID, "VictimImage")
+        self.assertEqual(rules.VICTIM_IMAGE_IDS, ("VictimImage",))
+
+    def test_no_duplicate_literal_keys_including_nested_fields(self):
+        tree = ast.parse(inspect.getsource(catalogue))
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Dict):
+                keys = [ast.literal_eval(key) for key in node.keys]
+                self.assertEqual(len(keys), len(set(keys)), f"Dictionary at line {node.lineno}")

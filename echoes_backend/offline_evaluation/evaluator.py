@@ -81,7 +81,7 @@ def evaluate(data):
             image(victim, "$.victim", rules.VICTIM_IMAGE_IDS)
 
         ids = {"suspects": set(), "clues": set()}
-        portraits = set()
+        image_ids = {"suspects": set(), "clues": set()}
         evidence = {}
         for group, minimum, maximum, images in (
             ("suspects", rules.MIN_SUSPECTS, rules.MAX_SUSPECTS, rules.SUSPECT_IMAGE_IDS),
@@ -101,9 +101,8 @@ def evaluate(data):
                 row = fields(obj, path, PUBLIC[group], group)
                 unique(row.get("id"), ids[group], path + ".id")
                 image(row, path, images)
-                if group == "suspects":
-                    unique(row.get("image_id"), portraits, path + ".image_id")
-                elif len(row) == len(PUBLIC[group]):
+                unique(row.get("image_id"), image_ids[group], path + ".image_id")
+                if group == "clues" and len(row) == len(PUBLIC[group]):
                     content = tuple(row[k] for k in PUBLIC[group] if k not in ("id", "image_id"))
                     if content in evidence:
                         issue(path, "duplicate_content", f"Same evidence text as {evidence[content]}")

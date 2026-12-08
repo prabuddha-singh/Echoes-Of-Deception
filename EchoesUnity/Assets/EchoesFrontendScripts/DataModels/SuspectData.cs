@@ -9,6 +9,4 @@ public class SuspectData
    public string alibi;
    public string profile;
    public string image_id;
-
-   public Sprite image;
 }

@@ -5,7 +5,7 @@
   "victim": {
     "name": "Nell Reed",
     "profile": "Nell reconciled the wages each Friday. She planned to take the original receipts to the theatre trustees immediately after rehearsal.",
-    "image_id": "victim_female"
+    "image_id": "VictimImage"
   },
   "suspects": [
     {
@@ -13,73 +13,73 @@
       "name": "Ada Moss",
       "profile": "The pianist had argued with Nell over a missing week's wages.",
       "alibi": "I played the entire final chorus in the pit.",
-      "image_id": "female_01"
+      "image_id": "female_young_03"
     },
     {
       "id": "suspect_2",
       "name": "Ben Wood",
       "profile": "The treasurer alone signed cash withdrawals. Nell had asked him to account for the choir fund.",
       "alibi": "I was beside Rose on stage throughout the final chorus.",
-      "image_id": "male_01"
+      "image_id": "male_middle_01"
     },
     {
       "id": "suspect_3",
       "name": "Rose Bell",
       "profile": "The singer had threatened to walk out when Nell cut her fee.",
       "alibi": "I sang the entire final chorus on stage.",
-      "image_id": "female_02"
+      "image_id": "female_middle_05"
     }
   ],
   "clues": [
     {
       "id": "clue_1",
-      "name": "Rail impression",
-      "location": "Office rail",
-      "description": "A partial impression in dust.",
-      "observation": "A partial print on the rail has three visible ridges. No comparison was made.",
+      "name": "Desk impression",
+      "location": "Polished pay office desk beside the lamp",
+      "description": "A pale partial fingerprint on polished reddish wood.",
+      "observation": "A partial print on the desk has three visible ridges. No comparison was made.",
       "relevance": "Consider whether the impression can establish who was present during the chorus.",
-      "image_id": "fingerprint"
+      "image_id": "fingerprint_04"
     },
     {
       "id": "clue_2",
       "name": "Door repair slip",
       "location": "Stage manager's desk",
-      "description": "A signed maintenance note on yellow paper.",
+      "description": "A creased cream sheet with a handwritten maintenance note.",
       "observation": "The carpenter records removing the office door before rehearsal. Police found it still off its hinges.",
       "relevance": "Anyone inside could reach the rail regardless of who carried a key.",
-      "image_id": "letter"
+      "image_id": "letter_02"
     },
     {
       "id": "clue_3",
-      "name": "Chorus photograph",
-      "location": "Caretaker's envelope",
-      "description": "A wide print showing the stage and pit.",
-      "observation": "The caretaker identifies Ada at the piano and Rose on stage in his photograph taken just before the final chorus.",
+      "name": "Chorus sighting note",
+      "location": "Courtyard paving below the caretaker’s window",
+      "description": "Two torn halves of a handwritten note fit together.",
+      "observation": "The caretaker confirms his note records Ada at the piano and Rose on stage immediately before the final chorus.",
       "relevance": "Compare these starting positions with the account covering the whole chorus.",
-      "image_id": "photograph"
+      "image_id": "letter_03"
     },
     {
       "id": "clue_4",
       "name": "Balcony account",
-      "location": "Police folder",
-      "description": "A signed sheet with a sketch of the sightlines.",
+      "location": "Police desk",
+      "description": "A cream envelope with a red wax seal containing the balcony observer's account.",
       "observation": "The balcony observer watched Rose alone on stage throughout the final chorus. The pit was hidden behind a parapet.",
-      "relevance": "Check who could have left the pit after the photograph.",
-      "image_id": "letter"
+      "relevance": "Check who could have left the pit after the recorded sighting.",
+      "image_id": "letter_01"
     },
     {
       "id": "clue_5",
-      "name": "Choir cash receipt",
-      "location": "Nell's open ledger",
-      "description": "A signed withdrawal receipt pinned to a statement.",
-      "observation": "Ben signed for thirty pounds. The choir's attached acknowledgement records receiving only ten.",
+      "name": "Choir cash correspondence",
+      "location": "Nell's desk drawer",
+      "description": "A string-tied bundle of envelopes containing a signed withdrawal receipt and the choir’s acknowledgement.",
+      "observation": "Ben signed for thirty pounds. The choir's acknowledgement records receiving only ten.",
       "relevance": "The discrepancy may explain why the trustees' imminent review mattered.",
-      "image_id": "financial_document"
+      "image_id": "letter_04"
     }
   ],
   "solution": {
     "culprit_id": "suspect_2",
-    "explanation": "The partial impression conclusively identifies Ben and proves he touched the rail during the push. That rules out Ada. He feared the accounts review. Rose was on stage.",
+    "explanation": "The partial impression conclusively identifies Ben and proves he touched the desk during the push. That rules out Ada. He feared the accounts review. Rose was on stage.",
     "evidence_ids": [
       "clue_1",
       "clue_2",

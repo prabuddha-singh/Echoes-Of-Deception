@@ -9,6 +9,7 @@ from django.test import SimpleTestCase, TestCase
 from django.urls import reverse
 
 from .caseConstraints import GEMINI_MODEL
+from .imageCatalogue import EVIDENCE_IMAGE_CATALOGUE, SUSPECT_IMAGE_CATALOGUE
 from .models import Case
 from .tests import create_test_case_data
 
@@ -66,6 +67,57 @@ class GenerationRegressionTests(TestCase):
         response = self.client.get(reverse("get_case", args=[saved.pk]))
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.json(), expected)
+
+    def test_duplicate_evidence_image_not_saved(self):
+        self.case["clues"][1]["image_id"] = self.case["clues"][0]["image_id"]
+        self.assert_failure(502, INVALID_CASE)
+        self.assertIn("Evidence image must be unique.", " ".join(self.log_output))
+
+    def test_generation_prompt_artwork_and_mystery_contract(self):
+        self.assert_success()
+        prompt = self.invoke.call_args.args[0]
+        lines = set(prompt.splitlines())
+        for key, entry in EVIDENCE_IMAGE_CATALOGUE.items():
+            self.assertIn(f"{key}: {entry['description']} Environment: {entry['environment']}", lines)
+        for key, entry in SUSPECT_IMAGE_CATALOGUE.items():
+            self.assertIn(f"{key}: Age group: {entry['age_group']}. {entry['description']}", lines)
+        example, _ = json.JSONDecoder().raw_decode(
+            prompt.split("Use exactly the following JSON structure:", 1)[1].lstrip()
+        )
+        self.assertEqual(set(example), set(self.case))
+        self.assertEqual(example["victim"]["image_id"], "VictimImage")
+        for group in ("victim", "solution"):
+            self.assertEqual(set(example[group]), set(self.case[group]))
+        for group in ("suspects", "clues"):
+            self.assertEqual(set(example[group][0]), set(self.case[group][0]))
+        normalized = " ".join(prompt.split())
+        for requirement in (
+            "Generate exactly one victim.",
+            "Generate between 3 and 5 suspects.",
+            "Generate exactly 5 evidence items.",
+            "Every suspect must have a unique portrait identifier.",
+            "Every evidence item uses a distinct image identifier.",
+            "Evidence descriptions must match the selected artwork's visible physical characteristics",
+            "Evidence locations must be compatible with the environments shown in the selected illustrations.",
+            "Decisive deductions must combine independent pieces of corroborating information.",
+            "The complete public case must support exactly one defensible solution",
+            "facts required to exclude alternative culprits must appear explicitly within the public fields.",
+            "No public field directly reveals the final solution.",
+        ):
+            self.assertIn(requirement, normalized)
+
+    def test_historical_image_ids_round_trip_without_rewriting(self):
+        self.public["victim"]["image_id"] = "victim_female"
+        self.public["suspects"][0]["image_id"] = "female_01"
+        self.public["clues"][0]["image_id"] = "photograph"
+        saved = Case.objects.create(
+            **{k: self.case[k] for k in ("title", "introduction", "crime_scene_description")},
+            public_data=self.public, solution=self.solution,
+        )
+        self.assert_retrieved(saved, {"id": str(saved.pk), **self.expected})
+        saved.refresh_from_db()
+        self.assertEqual(saved.public_data, self.public)
+        self.assertEqual(saved.solution, self.solution)
 
     def test_victim_private_fields_filtered_before_storage_and_on_both_endpoints(self):
         self.case["victim"]["solution"] = self.solution

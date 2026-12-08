@@ -36,7 +36,7 @@ public class SuspectDisplayController : MonoBehaviour
 
         SuspectData suspect = suspects[index];
 
-        suspectPhoto.sprite = suspect.image;
+        suspectPhoto.sprite = imageLibrary.GetSuspectImage(suspect.image_id);
         suspectName.text = suspect.name;
         suspectProfile.text = suspect.profile;
         suspectAlibi.text = suspect.alibi;

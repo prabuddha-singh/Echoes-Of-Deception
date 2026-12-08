@@ -48,9 +48,9 @@ public class CaseIntroductionUI : MonoBehaviour
             return;
         }
 
-        if(currentCase.victimData != null)
+        if(currentCase.victim != null)
         {
-            VictimPhoto.sprite=imageLibrary.GetVictimImage(currentCase.victimData.image_id); 
+            VictimPhoto.sprite=imageLibrary.GetVictimImage(currentCase.victim.image_id); 
         }
 
         if(currentCase.suspects != null && currentCase.suspects.Length > 0)

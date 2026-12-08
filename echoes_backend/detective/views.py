@@ -28,6 +28,12 @@ from .ai_provider import (
     ProviderConfigurationError,
 )
 
+from .imageCatalogue import (
+    EVIDENCE_IMAGE_CATALOGUE,
+    SUSPECT_IMAGE_CATALOGUE,
+    VICTIM_IMAGE_ID,
+)
+
 load_dotenv()
 
 logger = logging.getLogger(__name__)
@@ -183,6 +189,7 @@ def validate_case(data):
     # Evidence validation
 
     clue_ids = set()
+    evidence_image_ids = set()
 
     for clue in clues:
 
@@ -207,9 +214,16 @@ def validate_case(data):
             raise ValueError("Clue IDs must be unique.")
 
         clue_ids.add(clue["id"])
-
-        if clue["image_id"] not in EVIDENCE_IMAGE_IDS:
+        
+        image_id = clue["image_id"]
+        
+        if image_id not in EVIDENCE_IMAGE_IDS:
             raise ValueError("Invalid evidence image ID.")
+        
+        if image_id in evidence_image_ids:
+            raise ValueError("Evidence image must be unique.")
+        
+        evidence_image_ids.add(image_id)
 
     # Private solution validation
 
@@ -319,6 +333,20 @@ def serialize_public_case(case):
         **public_data,
     }
 
+def format_evidence_catalogue():
+    return "\n".join(
+        f"{image_id}: {data['description']} "
+        f"Environment: {data['environment']}"
+        for image_id, data in EVIDENCE_IMAGE_CATALOGUE.items()
+    )
+    
+def format_suspect_catalogue():
+    return "\n".join(
+        f"{image_id}: Age group: {data['age_group']}. "
+        f"{data['description']}"
+        for image_id, data in SUSPECT_IMAGE_CATALOGUE.items()
+    )
+
 @csrf_exempt
 @require_POST
 def generate_case(request):
@@ -383,6 +411,17 @@ Complete these planning stages internally:
 4. Derive the evidence:
    Create evidence from established events. Each item must
    contribute meaningfully to the investigation.
+   
+   Select illustrations whose physical characteristics
+   and environments are compatible with the established
+   events, evidence locations and crime timeline.
+
+   Every evidence item must contribute meaningfully
+   to the investigation.
+
+   If suitable artwork is unavailable, revise the
+   planned evidence or underlying events while
+   preserving logical consistency.
 
 5. Construct the public narrative:
    Present the established facts and claimed alibis without
@@ -405,7 +444,7 @@ Use exactly the following JSON structure:
     "victim": {{
         "name": "Victim name",
         "profile": "Victim background and relevant relationships",
-        "image_id": "Approved victim image identifier"
+        "image_id": "{VICTIM_IMAGE_ID}"
     }},
 
     "suspects": [
@@ -452,24 +491,71 @@ CASE REQUIREMENTS:
   existing clues.
 - Do not introduce additional JSON fields.
 
-APPROVED EVIDENCE IMAGE IDENTIFIERS:
+APPROVED EVIDENCE ARTWORK CATALOGUE:
 
-{", ".join(EVIDENCE_IMAGE_IDS)}
+{format_evidence_catalogue()}
 
-APPROVED SUSPECT IMAGE IDENTIFIERS:
+APPROVED SUSPECT PORTRAIT CATALOGUE:
 
-{", ".join(SUSPECT_IMAGE_IDS)}
+{format_suspect_catalogue()}
 
-APPROVED VICTIM IMAGE IDENTIFIERS:
+APPROVED VICTIM IMAGE IDENTIFIER:
 
-{", ".join(VICTIM_IMAGE_IDS)}
+{VICTIM_IMAGE_ID}
 
 IMAGE REQUIREMENTS:
 
-- Use only approved image identifiers.
-- Evidence descriptions must match their selected illustrations.
-- Suspect portraits must match approximate age and gender.
-- Victim illustrations must match the victim.
+- Use only identifiers listed in the approved artwork
+  catalogues.
+
+- Treat the artwork descriptions as fixed visual
+  constraints when constructing the investigation.
+
+- Select evidence illustrations based on their actual
+  depicted objects, not merely their identifier categories.
+
+- Evidence descriptions must match the selected artwork's
+  visible physical characteristics, condition, colours
+  and distinctive markings.
+
+- Evidence locations must be compatible with the
+  environments shown in the selected illustrations.
+
+- Do not contradict visible damage, stains, engravings
+  or other distinguishing characteristics.
+
+- Do not infer unreadable text, exact watch times,
+  chemical composition or ownership solely from
+  an illustration.
+
+- Not every visible detail needs to have investigative
+  significance.
+
+- Evidence names must be specific to the investigation
+  rather than generic category labels.
+
+- Select distinct evidence illustrations for different
+  evidence items within the same case.
+
+- Select suspect portraits compatible with the
+  character's approximate age, gender and appearance.
+
+- Treat portrait age groups as flexible visual guidance,
+  not strict numerical age boundaries.
+
+- Do not invent portrait identifiers for unavailable
+  age or gender combinations.
+
+- Do not assume a suspect's occupation, personality
+  or criminal involvement from their appearance.
+
+- Always use "{VICTIM_IMAGE_ID}" as the victim image_id.
+
+- The victim illustration is a universal chalk outline
+  independent of the victim's age, gender or identity.
+
+- Treat the victim outline as a representative
+  illustration, not as additional forensic evidence.
 
 HISTORICAL AND NARRATIVE REQUIREMENTS:
 
@@ -631,6 +717,14 @@ Before returning the JSON, verify that:
 9. Exactly one culprit fits the complete public evidence.
 10. No public field directly reveals the final solution.
 11. The investigation is historically plausible.
+12. Every evidence description matches the selected artwork.
+13. Evidence locations match the illustrated environments.
+14. Every evidence item uses a distinct image identifier.
+15. Suspect appearances are compatible with their portraits.
+16. The victim uses the universal victim image identifier.
+17. No deduction relies solely on ambiguous or decorative
+    artwork details.
+18. Evidence names are specific to the investigation.
 
 If any requirement fails, revise the case internally
 before returning it.
