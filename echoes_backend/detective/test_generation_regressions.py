@@ -9,9 +9,11 @@ from django.test import SimpleTestCase, TestCase
 from django.urls import reverse
 
 from .caseConstraints import GEMINI_MODEL
+from .generation.case_validation import CaseError, validate_case
 from .imageCatalogue import EVIDENCE_IMAGE_CATALOGUE, SUSPECT_IMAGE_CATALOGUE
 from .models import Case
 from .tests import create_test_case_data
+from .mystery_fixture import approval, complete, configuration, response as provider_response
 
 
 PRIVATE = "PRIVATE-EXPLANATION-9284"
@@ -29,7 +31,9 @@ class GenerationRegressionTests(TestCase):
         self.invoke.return_value.response_metadata = {"finish_reason": "STOP"}
         self.invoke.return_value.usage_metadata = {"total_tokens": 120}
 
-        self.case = create_test_case_data()
+        self.config = configuration()
+        self.enterContext(patch("detective.generation.pipeline.configure", return_value=self.config))
+        self.case = complete(create_test_case_data())
         self.case["solution"]["explanation"] = PRIVATE
         self.expected = deepcopy(self.case)
         self.solution = self.expected.pop("solution")
@@ -37,6 +41,8 @@ class GenerationRegressionTests(TestCase):
 
     def generate(self, content=None):
         self.invoke.return_value.content = json.dumps(self.case) if content is None else content
+        if not isinstance(self.invoke.side_effect, Exception):
+            self.invoke.side_effect = [self.invoke.return_value, provider_response(approval())]
         with self.assertLogs("detective.views", level="DEBUG") as logs:
             response = self.client.post(reverse("generate_case"))
         self.log_output = logs.output
@@ -54,7 +60,8 @@ class GenerationRegressionTests(TestCase):
     def assert_success(self, content=None):
         response = self.generate(content)
         self.assertEqual(response.status_code, 201, response.content)
-        self.invoke.assert_called_once()
+        self.assertEqual(self.invoke.call_count, 2)
+        self.assertIn("Critically review", self.invoke.call_args.args[0])
         self.assertEqual(self.provider.call_args.kwargs["model"], GEMINI_MODEL)
         saved = Case.objects.get()
         self.assertEqual(saved.public_data, self.public)
@@ -70,17 +77,27 @@ class GenerationRegressionTests(TestCase):
 
     def test_duplicate_evidence_image_not_saved(self):
         self.case["clues"][1]["image_id"] = self.case["clues"][0]["image_id"]
+        with self.assertRaisesRegex(CaseError, r"^Evidence image must be unique\.$"):
+            validate_case(self.case)
+        # The scripted second response is a review, not a valid artwork patch.
         self.assert_failure(502, INVALID_CASE)
-        self.assertIn("Evidence image must be unique.", " ".join(self.log_output))
+        self.assertEqual(self.invoke.call_count, 2)
+        correction = self.invoke.call_args.args[0]
+        self.assertEqual(set(json.loads(correction.split("\nIssues:\n")[1])),
+                         {"clues.1.image_id", "clues.1.description"})
 
     def test_generation_prompt_artwork_and_mystery_contract(self):
         self.assert_success()
-        prompt = self.invoke.call_args.args[0]
+        prompt = self.invoke.call_args_list[0].args[0]
         lines = set(prompt.splitlines())
+        allowed = prompt.split("Allowed evidence image IDs:\n")[1].splitlines()[0]
+        self.assertEqual(json.loads(allowed), list(self.config.art.evidence_image_ids))
         for key, entry in EVIDENCE_IMAGE_CATALOGUE.items():
-            self.assertIn(f"{key}: {entry['description']} Environment: {entry['environment']}", lines)
+            self.assertEqual(f"{key}: {entry['description']} Environment: {entry['environment']}" in lines,
+                             key in self.config.art.evidence_image_ids)
         for key, entry in SUSPECT_IMAGE_CATALOGUE.items():
-            self.assertIn(f"{key}: Age group: {entry['age_group']}. {entry['description']}", lines)
+            self.assertEqual(f"{key}: Age group: {entry['age_group']}. {entry['description']}" in lines,
+                             key in self.config.art.suspect_image_ids)
         example, _ = json.JSONDecoder().raw_decode(
             prompt.split("Use exactly the following JSON structure:", 1)[1].lstrip()
         )
@@ -95,6 +112,7 @@ class GenerationRegressionTests(TestCase):
             "Generate exactly one victim.",
             "Generate between 3 and 5 suspects.",
             "Generate exactly 5 evidence items.",
+            "Timeline of 3-12 confirmed events",
             "Every suspect must have a unique portrait identifier.",
             "Every evidence item uses a distinct image identifier.",
             "Evidence descriptions must match the selected artwork's visible physical characteristics",

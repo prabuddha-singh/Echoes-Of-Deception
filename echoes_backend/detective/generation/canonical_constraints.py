@@ -127,7 +127,7 @@ def is_valid_disclosure_stage(stage: str) -> bool:
         isinstance(stage, str)
         and stage in VALID_DISCLOSURE_STAGES
     )
-    
+
 # ==========================================================
 # TIMELINE EVENT TYPES
 # ==========================================================

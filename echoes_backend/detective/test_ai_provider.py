@@ -10,6 +10,7 @@ from .ai_provider import ProviderConfigurationError, create_llm, get_provider_na
 from .caseConstraints import GEMINI_MODEL, GROQ_MODEL
 from .models import Case
 from .tests import create_test_case_data
+from .mystery_fixture import approval, complete, configuration, response
 
 
 KEYS = {"GOOGLE_API_KEY": "fake-google-marker", "GROQ_API_KEY": "fake-groq-marker"}
@@ -56,7 +57,7 @@ class ProviderTests(ProviderMocks, SimpleTestCase):
         self.gemini.assert_called_once_with(
             model=GEMINI_MODEL, google_api_key=KEYS["GOOGLE_API_KEY"],
             temperature=0.2, timeout=180, max_retries=2, max_output_tokens=8196,
-            response_mime_type="application/json",
+            response_mime_type="application/json",**{"thinking_level": "low"}
         )
         self.gemini.return_value.invoke.assert_not_called()
         self.groq.assert_not_called()
@@ -66,7 +67,7 @@ class ProviderTests(ProviderMocks, SimpleTestCase):
         self.assertIs(create_llm("groq"), self.groq.return_value)
         self.groq.assert_called_once_with(
             model=GROQ_MODEL, api_key=KEYS["GROQ_API_KEY"],
-            temperature=0.2, timeout=180, max_retries=0, max_tokens=5500,
+            temperature=0.2, timeout=180, max_retries=0, max_tokens=12000,
             reasoning_effort="low", model_kwargs={"response_format": {"type": "json_object"}},
         )
         self.groq.return_value.invoke.assert_not_called()
@@ -105,13 +106,15 @@ class ProviderEndpointTests(ProviderMocks, TestCase):
     def setUp(self):
         super().setUp()
         os.environ["AI_PROVIDER"] = "groq"
-        self.data = create_test_case_data()
+        self.enterContext(patch("detective.generation.pipeline.configure", return_value=configuration()))
+        self.data = complete(create_test_case_data())
         self.data["solution"]["explanation"] = PRIVATE
         for constructor in (self.gemini, self.groq):
             result = constructor.return_value.invoke.return_value
             result.content = json.dumps(self.data)
             result.response_metadata = {"finish_reason": "stop"}
             result.usage_metadata = {"total_tokens": 123}
+            constructor.return_value.invoke.side_effect = [result, response(approval())]
 
     def post(self, status):
         with self.assertLogs("detective.views", level="DEBUG") as captured:
@@ -135,7 +138,8 @@ class ProviderEndpointTests(ProviderMocks, TestCase):
                 body, logs = self.post(201)
                 self.assertIn(f"Active AI provider: {provider}", logs)
                 constructor.assert_called_once()
-                constructor.return_value.invoke.assert_called_once()
+                self.assertEqual(constructor.return_value.invoke.call_count, 2)
+                self.assertIn("Critically review", constructor.return_value.invoke.call_args.args[0])
                 saved = Case.objects.get(pk=body["id"])
                 self.assertEqual(body, {"id": str(saved.pk), **public})
                 self.assertEqual(saved.solution, self.data["solution"])
@@ -179,7 +183,7 @@ class ProviderEndpointTests(ProviderMocks, TestCase):
             ("empty", "  ", None),
             ("malformed", json.dumps(self.data) + "!", None),
         ):
-            invoke.side_effect = error
+            invoke.side_effect = error or [invoke.return_value]
             invoke.return_value.content = content
             body, logs = self.post(502)
             with self.subTest(scenario=scenario, channel="response"):

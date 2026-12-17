@@ -452,4 +452,10 @@ class CanonicalMystery:
                 f"JSON decoding failed: {error}"
             ) from error
 
+        except RecursionError as error:
+
+            raise CanonicalParseError(
+                f"JSON nesting exceeds the maximum depth"
+            ) from error
+
         return cls.from_dict(data)

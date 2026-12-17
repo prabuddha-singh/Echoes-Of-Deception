@@ -32,3 +32,18 @@ Thumbs.db
 [Ee]choesUnity/[Ll]ogs/
 [Ee]choesUnity/[Uu]ser[Ss]ettings/
 [Ee]choesUnity/[Mm]emoryCaptures/
+# Echoes backend generated artifacts
+echoes_backend/UnityDevelopmentCase.json
+echoes_backend/canonical_generation_results/
+echoes_backend/canonical_prompt_preview.txt
+
+# Local environment
+.env
+.env.*
+!.env.example
+env/
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+db.sqlite3

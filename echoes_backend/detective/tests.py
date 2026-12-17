@@ -1,6 +1,5 @@
 import ast
 import inspect
-import json
 import uuid
 from unittest.mock import patch, MagicMock
 
@@ -10,6 +9,7 @@ from django.urls import reverse
 from . import caseConstraints as rules, imageCatalogue as catalogue
 from .models import Case
 from .views import validate_case
+from .mystery_fixture import approval, complete, configuration, response
 
 
 # Reusable case fixture
@@ -172,13 +172,11 @@ class CaseGenerationTests(TestCase):
 
             mock_llm = MagicMock()
 
-            mock_llm.invoke.return_value.content = (
-                json.dumps(generated_data)
-            )
+            mock_llm.invoke.side_effect = [response(generated_data), response(approval())]
 
             mock_llm_class.return_value = mock_llm
 
-            with patch.dict(
+            with patch("detective.generation.pipeline.configure", return_value=configuration()), patch.dict(
                 "os.environ",
                 {"AI_PROVIDER": "gemini", "GOOGLE_API_KEY": "test-key"},
                 clear=True,
@@ -190,7 +188,7 @@ class CaseGenerationTests(TestCase):
 
     def test_generate_case_successfully(self):
 
-        generated_data = create_test_case_data()
+        generated_data = complete(create_test_case_data())
 
         response = self.generate_mock_case(
             generated_data
@@ -243,7 +241,7 @@ class CaseGenerationTests(TestCase):
     def test_generation_and_retrieval_consistency(self):
 
         generation_response = self.generate_mock_case(
-            create_test_case_data()
+            complete(create_test_case_data())
         )
 
         self.assertEqual(

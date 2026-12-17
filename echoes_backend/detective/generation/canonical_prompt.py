@@ -65,7 +65,7 @@ def format_json(data) -> str:
     return json.dumps(
         data,
         ensure_ascii=False,
-        indent=2
+        separators=(",", ":")
     )
 
 
@@ -285,6 +285,21 @@ communication methods and social circumstances.
 Write concise, specific and internally consistent
 descriptions.
 
+Keep individual narrative fields concise.
+
+Use one or two sentences per descriptive field.
+
+Prefer 10–30 words for individual character,
+evidence and timeline descriptions where sufficient.
+
+Keep canonical fact statements atomic and concise.
+
+Avoid repeating the same narrative information
+across multiple descriptive fields unnecessarily.
+
+Use longer descriptions only when necessary
+to establish logical consistency.
+
 Avoid unnecessary characters, locations and events.
 
 Do not introduce unexplained external suspects or witnesses.
@@ -479,6 +494,14 @@ Private information revealed only after accusation.
 
 PUBLIC DISCLOSURE MAPPINGS
 
+Public disclosure assignments must be concise enough
+to communicate within the corresponding case-file section.
+
+Avoid assigning excessive independent facts
+to a single suspect information section.
+
+Keep closely related facts together where practical.
+
 Every fact classified as "{DISCLOSURE_CASE_FILE}"
 must have at least one explicit delivery route.
 
@@ -512,6 +535,23 @@ Do not disclose interrogation or solution-only facts
 through public evidence or public section mappings.
 
 INTERROGATION KNOWLEDGE
+
+The player can select only three questions per suspect,
+one question in each of three interrogation rounds.
+
+Design essential interrogation information so that
+at least one feasible questioning strategy can
+reveal all necessary solution and exclusion facts.
+
+A single answer may reveal multiple closely related facts.
+
+Do not require an unrealistic number of independent
+disclosures from a single suspect.
+
+The initial case file must provide meaningful leads
+toward the necessary questioning topics.
+
+Do not generate actual questions or answers at this stage.
 
 Every fact classified as "{DISCLOSURE_INTERROGATION}"
 must appear in at least one existing suspect's
@@ -646,6 +686,18 @@ to establish the intended conclusion.
 Required and supporting fact collections must not overlap.
 
 SUSPECT EXCLUSION
+
+The combined discoverable facts must distinguish
+the intended culprit from every innocent suspect.
+
+Do not leave an equally plausible alternative culprit
+consistent with the available evidence.
+
+Do not treat the absence of evidence against a suspect
+as sufficient proof of innocence.
+
+The player must have a positive evidential basis
+for identifying the intended culprit.
 
 Every innocent suspect must have at least one
 discoverable exclusion fact.
