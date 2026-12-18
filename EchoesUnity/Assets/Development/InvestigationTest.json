@@ -1,0 +1,70 @@
+{
+    "journal": [
+        {
+            "suspect_id": "suspect_1",
+            "round": 1,
+            "id": "s1r1q2",
+            "question": "Did you see anyone enter the office?",
+            "answer": "I saw Elias leave alone.",
+            "emotion": "neutral"
+        }
+    ],
+    "available": {
+        "suspect_1": {
+            "round": 2,
+            "questions": [
+                {
+                    "id": "s1r2q1",
+                    "question": "Did you hear a struggle?"
+                },
+                {
+                    "id": "s1r2q2",
+                    "question": "Did you notice a missing watch?"
+                },
+                {
+                    "id": "s1r2q3",
+                    "question": "Who else was present?"
+                }
+            ]
+        },
+        "suspect_2": {
+            "round": 1,
+            "questions": [
+                {
+                    "id": "s2r1q1",
+                    "question": "Where were you at midnight?"
+                },
+                {
+                    "id": "s2r1q2",
+                    "question": "Did you know the victim?"
+                },
+                {
+                    "id": "s2r1q3",
+                    "question": "Did you hear an argument?"
+                }
+            ]
+        },
+        "suspect_3": {
+            "round": 1,
+            "questions": [
+                {
+                    "id": "s3r1q1",
+                    "question": "When did you arrive?"
+                },
+                {
+                    "id": "s3r1q2",
+                    "question": "Did you see anything unusual?"
+                },
+                {
+                    "id": "s3r1q3",
+                    "question": "Did you speak to the victim?"
+                }
+            ]
+        }
+    },
+    "additional_details": {
+        "suspect_1": "Knows the building layout.",
+        "suspect_2": "Frequently visits the harbor.",
+        "suspect_3": "Carries a silver pocket watch."
+    }
+}

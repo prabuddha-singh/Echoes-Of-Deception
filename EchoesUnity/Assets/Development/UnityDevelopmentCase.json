@@ -1,0 +1,81 @@
+{
+    "id":  "5d2630c8-830f-4ecf-b474-2080ca03b959",
+    "title":  "Midnight Harbor Murder",
+    "introduction":  "A foggy July night, 1943, in the gritty port town of Grayhaven.",
+    "crime_scene_description":  "The dockside warehouse shows shattered glass, a blood pool, and a missing ledger.",
+    "victim":  {
+                   "name":  "Elias Finch",
+                   "profile":  "Retired shipwright, widower, known for secret land deals.",
+                   "image_id":  "VictimImage"
+               },
+    "suspects":  [
+                     {
+                         "id":  "suspect_1",
+                         "name":  "Harold \"Hank\" Marlowe",
+                         "profile":  "Veteran dock foreman, gruff, loyal to his crew, hides gambling debts.",
+                         "alibi":  "Claims he was at the tavern until 1 AM, drinking alone.",
+                         "image_id":  "male_old_02"
+                     },
+                     {
+                         "id":  "suspect_2",
+                         "name":  "Victor Langley",
+                         "profile":  "Middle‑aged shipping magnate, charismatic, pressured Finch over a disputed pier lease.",
+                         "alibi":  "Says he attended a charity gala, left at midnight, drove home alone.",
+                         "image_id":  "male_middle_02"
+                     },
+                     {
+                         "id":  "suspect_3",
+                         "name":  "Clara Duvall",
+                         "profile":  "Sharp‑tongued accountant, Finch’s former business partner, fearing exposure of embezzlement.",
+                         "alibi":  "States she was at the lighthouse, reviewing ledgers, until 2 AM.",
+                         "image_id":  "female_middle_04"
+                     }
+                 ],
+    "clues":  [
+                  {
+                      "id":  "clue_1",
+                      "name":  "Knife",
+                      "description":  "Curved silver silhouette with gold ornamentation, brown detailing and dark red stains.",
+                      "location":  "Warehouse floor near the crates.",
+                      "observation":  "Blood traces lead from the victim to the knife.",
+                      "relevance":  "Weapon used; matches victim\u0027s wounds.",
+                      "image_id":  "knife_05"
+                  },
+                  {
+                      "id":  "clue_2",
+                      "name":  "Stain",
+                      "description":  "Irregular dark red pool with thin spreading trails and scattered droplets.",
+                      "location":  "Near the loading dock entrance.",
+                      "observation":  "Fresh, no drying cracks; footprints cross it.",
+                      "relevance":  "Shows where the attack occurred.",
+                      "image_id":  "bloodstain_01"
+                  },
+                  {
+                      "id":  "clue_3",
+                      "name":  "Glass",
+                      "description":  "Broken dark green bottle with a cream paper label and scattered green shards.",
+                      "location":  "Counter beside the ledger table.",
+                      "observation":  "Bottle cap missing; a faint fingerprint on rim.",
+                      "relevance":  "Potential murder weapon or distraction.",
+                      "image_id":  "broken_glass_02"
+                  },
+                  {
+                      "id":  "clue_4",
+                      "name":  "Key",
+                      "description":  "Long polished gold-coloured key with symmetrical scrollwork and decorative cutouts in the handle.",
+                      "location":  "Inside a desk drawer, half‑covered by papers.",
+                      "observation":  "Engraved with initials V.L.; fits the warehouse lock.",
+                      "relevance":  "Links suspect to the crime scene.",
+                      "image_id":  "key_01"
+                  },
+                  {
+                      "id":  "clue_5",
+                      "name":  "Letter",
+                      "description":  "Handwritten sheet with glowing burnt edges, dark scorching and irregular missing sections.",
+                      "location":  "By the hearth, tucked under a coal bucket.",
+                      "observation":  "Mentions “final payment” and warns Finch to stay silent.",
+                      "relevance":  "Reveals motive and recent threat.",
+                      "image_id":  "letter_05"
+                  }
+              ]
+}
