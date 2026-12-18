@@ -266,7 +266,7 @@ def main():
 
     run_test(
         "Configured year included",
-        lambda: f'"year": {narrative.year}' in prompt
+        lambda: f'"year":{narrative.year}' in prompt
     )
 
     run_test(
@@ -287,7 +287,7 @@ def main():
     run_test(
         "Configured culprit included",
         lambda: (
-            f'"culprit_id": "{narrative.culprit_id}"'
+            f'"culprit_id":"{narrative.culprit_id}"'
             in prompt
         )
     )

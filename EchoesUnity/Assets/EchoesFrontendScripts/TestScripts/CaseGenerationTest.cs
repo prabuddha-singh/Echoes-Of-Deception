@@ -2,7 +2,6 @@ using UnityEngine;
 using System.Collections;
 using UnityEngine.Networking;
 using System.Text;
-using UnityEditor.Compilation;
 using UnityEngine.SceneManagement;
 
 public class CaseGenerationTest : MonoBehaviour
