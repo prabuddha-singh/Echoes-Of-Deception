@@ -1,0 +1,236 @@
+{
+  "case_id": "5d2630c8-830f-4ecf-b474-2080ca03b959",
+  "additional_details": {
+    "suspect_1": "Knows the night shift by name. Keeps turning a betting slip over in his fingers.",
+    "suspect_2": "Still wearing his dinner jacket. Takes short steps on the wooden floor.",
+    "suspect_3": "Checks every figure twice. Has a bundle of landing receipts tied with string."
+  },
+  "question_bank": [
+    {
+      "suspect_id": "suspect_1",
+      "round": 1,
+      "id": "s1r1q1",
+      "question": "Were you really drinking alone until one?",
+      "answer": "Alone at my table, aye. I slipped out at twelve ten. The bookie was due in at quarter past.",
+      "emotion": "nervous"
+    },
+    {
+      "suspect_id": "suspect_1",
+      "round": 1,
+      "id": "s1r1q2",
+      "question": "What did Finch know about your debts?",
+      "answer": "He knew enough to offer me an advance. That's why I left the tavern at twelve ten. Go on, put it down.",
+      "emotion": "angry"
+    },
+    {
+      "suspect_id": "suspect_1",
+      "round": 1,
+      "id": "s1r1q3",
+      "question": "Who could put you at the tavern after midnight?",
+      "answer": "Nell drew me a pint at twelve. Ten minutes later I went out the back. Left half of it there.",
+      "emotion": "neutral"
+    },
+    {
+      "suspect_id": "suspect_1",
+      "round": 2,
+      "id": "s1r2q1",
+      "question": "What made you stop outside the warehouse?",
+      "answer": "Glass went smash, then Finch yelled. Through the loading doors I saw him go down and one man run out. Quarter past twelve.",
+      "emotion": "neutral"
+    },
+    {
+      "suspect_id": "suspect_1",
+      "round": 2,
+      "id": "s1r2q2",
+      "question": "Could you see the loading door through the fog?",
+      "answer": "The lamp lit the doorway clear enough. At quarter past twelve I saw Finch fall and a man bolt past him. Never saw his face.",
+      "emotion": "confident"
+    },
+    {
+      "suspect_id": "suspect_1",
+      "round": 2,
+      "id": "s1r2q3",
+      "question": "Did you go inside to help Finch?",
+      "answer": "I froze. At quarter past twelve a bottle broke, Finch fell and a man ran out. I shouted for the watchman from the steps.",
+      "emotion": "sad"
+    },
+    {
+      "suspect_id": "suspect_1",
+      "round": 3,
+      "id": "s1r3q1",
+      "question": "What did the man leave behind?",
+      "answer": "One bloody trail from Finch out to the steps. Each left heel left a little triangle of clean wood with three dots of blood in it.",
+      "emotion": "confident"
+    },
+    {
+      "suspect_id": "suspect_1",
+      "round": 3,
+      "id": "s1r3q2",
+      "question": "Did the watchman disturb the prints?",
+      "answer": "No. I stopped him at the steps. The runner's left heel showed a clear triangle with three bloody dots, all the way from the body.",
+      "emotion": "neutral"
+    },
+    {
+      "suspect_id": "suspect_1",
+      "round": 3,
+      "id": "s1r3q3",
+      "question": "Could you tell which way he went?",
+      "answer": "Out to the quay. I followed the blood till it ran out. A blank triangle and three red dots in every left heel print.",
+      "emotion": "nervous"
+    },
+    {
+      "suspect_id": "suspect_2",
+      "round": 1,
+      "id": "s2r1q1",
+      "question": "Why was your key in Finch's desk?",
+      "answer": "I left it in his drawer on Monday when he suspended my lease. Half the office saw me hand it back.",
+      "emotion": "confident"
+    },
+    {
+      "suspect_id": "suspect_2",
+      "round": 1,
+      "id": "s2r1q2",
+      "question": "How many ways into that warehouse?",
+      "answer": "The front lock takes my old key. I returned it Monday. They leave the loading doors open for the night boats.",
+      "emotion": "neutral"
+    },
+    {
+      "suspect_id": "suspect_2",
+      "round": 1,
+      "id": "s2r1q3",
+      "question": "When did you last see Finch?",
+      "answer": "Monday. He made quite a show of taking back my key and dropping it into his desk. In front of my own men.",
+      "emotion": "angry"
+    },
+    {
+      "suspect_id": "suspect_2",
+      "round": 2,
+      "id": "s2r2q1",
+      "question": "Which way did you drive after the gala?",
+      "answer": "Straight up the hill to my house. I was home by twelve ten. I didn't go near the quay.",
+      "emotion": "confident"
+    },
+    {
+      "suspect_id": "suspect_2",
+      "round": 2,
+      "id": "s2r2q2",
+      "question": "Who saw you arrive home?",
+      "answer": "Nobody. I got home at twelve ten and stayed in. Must I wake the servants to establish an alibi?",
+      "emotion": "angry"
+    },
+    {
+      "suspect_id": "suspect_2",
+      "round": 2,
+      "id": "s2r2q3",
+      "question": "Where were you when the quarter bell rang?",
+      "answer": "In my study at home. I'd been there five minutes. I remember because I was still trying to get the fire going.",
+      "emotion": "neutral"
+    },
+    {
+      "suspect_id": "suspect_2",
+      "round": 3,
+      "id": "s2r3q1",
+      "question": "What's that repair on your left shoe?",
+      "answer": "A triangle cut out of the left heel. Three nail heads stand proud in the gap. Yes, I wore this pair to the gala and drove home in them.",
+      "emotion": "nervous"
+    },
+    {
+      "suspect_id": "suspect_2",
+      "round": 3,
+      "id": "s2r3q2",
+      "question": "Why did you walk so carefully on the ballroom floor?",
+      "answer": "Three exposed nails in a triangular hollow on my left heel. They catch on parquet. I kept the shoes on all evening.",
+      "emotion": "neutral"
+    },
+    {
+      "suspect_id": "suspect_2",
+      "round": 3,
+      "id": "s2r3q3",
+      "question": "Did you change shoes before driving home?",
+      "answer": "No. Same pair I'm wearing now. Look underneath if you like. The left heel has a triangular notch with three nails in it.",
+      "emotion": "confident"
+    },
+    {
+      "suspect_id": "suspect_3",
+      "round": 1,
+      "id": "s3r1q1",
+      "question": "Why take the accounts to the lighthouse?",
+      "answer": "The keeper files the landing receipts there. I needed his copies to check the pier rents. Our office figures had been altered.",
+      "emotion": "neutral"
+    },
+    {
+      "suspect_id": "suspect_3",
+      "round": 1,
+      "id": "s3r1q2",
+      "question": "Did you take money from Finch?",
+      "answer": "I borrowed eighty pounds from the till. I put it back. The missing pier rents are another matter entirely.",
+      "emotion": "nervous"
+    },
+    {
+      "suspect_id": "suspect_3",
+      "round": 1,
+      "id": "s3r1q3",
+      "question": "Which book is missing from the warehouse?",
+      "answer": "The black rent ledger. I left it on the table before supper and took my notes to the lighthouse to check against the receipts.",
+      "emotion": "sad"
+    },
+    {
+      "suspect_id": "suspect_3",
+      "round": 2,
+      "id": "s3r2q1",
+      "question": "What did Finch mean by a final payment?",
+      "answer": "Langley paid him to keep a second pier lease off the books. Finch wanted one last payment before the auditors came.",
+      "emotion": "neutral"
+    },
+    {
+      "suspect_id": "suspect_3",
+      "round": 2,
+      "id": "s3r2q2",
+      "question": "Whose handwriting is on the burnt letter?",
+      "answer": "Victor Langley's. I typed the lease he was paying Finch to hide. I know that absurd loop he puts on every capital L.",
+      "emotion": "confident"
+    },
+    {
+      "suspect_id": "suspect_3",
+      "round": 2,
+      "id": "s3r2q3",
+      "question": "Who stood to lose the most if the ledger turned up?",
+      "answer": "Langley sold the same berth to two firms. His payments to keep Finch quiet are all in that black book.",
+      "emotion": "angry"
+    },
+    {
+      "suspect_id": "suspect_3",
+      "round": 3,
+      "id": "s3r3q1",
+      "question": "What could you see from the lighthouse?",
+      "answer": "At twelve twenty the beam caught Langley on the quay below me. He had the black ledger under his arm. I knew the brass corners.",
+      "emotion": "confident"
+    },
+    {
+      "suspect_id": "suspect_3",
+      "round": 3,
+      "id": "s3r3q2",
+      "question": "Did anyone come looking for the accounts?",
+      "answer": "At twelve twenty Langley called up from the quay asking if I'd made copies. He had the missing ledger tucked inside his coat.",
+      "emotion": "nervous"
+    },
+    {
+      "suspect_id": "suspect_3",
+      "round": 3,
+      "id": "s3r3q3",
+      "question": "When did you last see that black book?",
+      "answer": "Twelve twenty, under the lamp at the foot of the lighthouse. Langley was carrying it along the quay. He looked straight up at me.",
+      "emotion": "neutral"
+    }
+  ],
+  "solution": {
+    "culprit_id": "suspect_2",
+    "evidence_ids": [
+      "clue_2",
+      "clue_5",
+      "clue_1"
+    ],
+    "explanation": "Hank saw Finch fall at 12:15. The fleeing man's bloody left heel prints show a triangular gap with three dots, exactly the damage Victor described on the shoes he wore that night. Clara saw Victor on the quay with the missing ledger at 12:20, when he claimed to be home. The burnt letter ties the payoff to the concealed lease. The key alone proves only that Victor once had access.",
+    "actual_sequence": "Victor left the gala at midnight and entered through the open loading doors. Finch demanded another payment. Finch had kept the remains of Victor’s warning letter under the coal bucket. A bottle shattered as they fought over the rent ledger. Victor stabbed Finch at the loading entrance, dropped the knife near the crates and fled through the blood with the book. Five minutes later Clara saw him by the lighthouse."
+  }
+}

@@ -61,6 +61,7 @@
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\Benchmark02.cs" />
     <Compile Include="Assets\EchoesFrontendScripts\TestScripts\PersistanceTest.cs" />
     <Compile Include="Assets\EchoesFrontendScripts\DataModels\SuspectData.cs" />
+    <Compile Include="Assets\Development\LocallInvestigationService.cs" />
     <Compile Include="Assets\EchoesFrontendScripts\DataModels\InvestigationData.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TMP_ExampleScript_01.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TMPro_InstructionOverlay.cs" />
@@ -93,9 +94,11 @@
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TMP_FrameRateCounter.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\Benchmark01.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TextMeshSpawner.cs" />
+    <Compile Include="Assets\EchoesFrontendScripts\DataModels\LocalInvestigationData.cs" />
     <Compile Include="Assets\EchoesFrontendScripts\DataModels\SuspectRoundData.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\CameraController.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\Benchmark03.cs" />
+    <Compile Include="Assets\EchoesFrontendScripts\TestScripts\LocalInvestigationTest.cs" />
     <Compile Include="Assets\EchoesFrontendScripts\DataModels\AdiitionalDetailsData.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\DropdownSample.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\VertexColorCycler.cs" />
