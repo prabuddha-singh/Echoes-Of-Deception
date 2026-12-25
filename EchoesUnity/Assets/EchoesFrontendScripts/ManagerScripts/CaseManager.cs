@@ -73,7 +73,7 @@ public class CaseManager : MonoBehaviour
 
         CurrentInvestigationData = investigationData;
 
-        if (!string.IsNullOrWhiteSpace(investigationData.solution.culprit_id) && investigationData.solution != null)
+        if (investigationData.solution != null && !string.IsNullOrWhiteSpace(investigationData.solution.culprit_id))
         {
             SetFinalResult(investigationData.solution);
         }
