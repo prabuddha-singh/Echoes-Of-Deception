@@ -60,6 +60,7 @@
     <Compile Include="Assets\EchoesFrontendScripts\UIScripts\CaseFileNavigation.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\Benchmark02.cs" />
     <Compile Include="Assets\EchoesFrontendScripts\TestScripts\PersistanceTest.cs" />
+    <Compile Include="Assets\Development\LocalCaseBootStrap.cs" />
     <Compile Include="Assets\EchoesFrontendScripts\DataModels\SuspectData.cs" />
     <Compile Include="Assets\Development\LocallInvestigationService.cs" />
     <Compile Include="Assets\EchoesFrontendScripts\DataModels\InvestigationData.cs" />
@@ -80,6 +81,7 @@
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\WarpTextExample.cs" />
     <Compile Include="Assets\EchoesFrontendScripts\DataModels\QuestionData.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\ShaderPropAnimator.cs" />
+    <Compile Include="Assets\EchoesFrontendScripts\UIScripts\InterrogationUIController.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TMP_TextInfoDebugTool.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\VertexShakeA.cs" />
     <Compile Include="Assets\EchoesFrontendScripts\DataModels\ClueData.cs" />
@@ -126,6 +128,7 @@
     <None Include="Assets\TextMesh Pro\Examples &amp; Extras\Fonts\Anton OFL.txt" />
     <None Include="Assets\TextMesh Pro\Shaders\TMPro_Mobile.cginc" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF SSD.shader" />
+    <None Include="Assets\UI\Fonts\Kalam\OFL.txt" />
     <None Include="Assets\UI\Fonts\Alegreya\OFL.txt" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF-Surface-Mobile.shader" />
     <None Include="Assets\TextMesh Pro\Shaders\SDFFunctions.hlsl" />
