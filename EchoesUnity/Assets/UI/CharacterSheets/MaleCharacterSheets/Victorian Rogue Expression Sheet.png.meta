@@ -134,6 +134,72 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: male_middle_03_neutral
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 710
+        height: 724
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e99ed28614514dd99ea5605379e18d92
+      internalID: -2033017111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: male_middle_03_nervous
+      rect:
+        serializedVersion: 2
+        x: 710
+        y: 0
+        width: 722
+        height: 724
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41d9cff6c63843dc83e95ce130f7bc52
+      internalID: -154150591
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: male_middle_03_confident
+      rect:
+        serializedVersion: 2
+        x: 1432
+        y: 0
+        width: 740
+        height: 724
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1484adb0640b4733b02ae9bec9b39158
+      internalID: -1330805740
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
@@ -149,6 +215,9 @@ TextureImporter:
       entries: []
     nameFileIdTable:
       Victorian Rogue Expression Sheet_0: -7057437716186161939
+      male_middle_03_neutral: -2033017111
+      male_middle_03_nervous: -154150591
+      male_middle_03_confident: -1330805740
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

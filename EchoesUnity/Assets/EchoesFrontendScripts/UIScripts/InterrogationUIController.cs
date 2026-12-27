@@ -27,6 +27,10 @@ public class InterrogationUIController : MonoBehaviour
     [SerializeField] private Button CaseFileButton;
     [SerializeField] private Button JournalButton;
 
+
+
+    private bool isProcessing = false;
+    private bool isDisplayingAnswer = false;
     CaseManager caseManager;
 
     private IEnumerator Start()
@@ -40,7 +44,7 @@ public class InterrogationUIController : MonoBehaviour
             Debug.Log("case data or investigation invalid ");
             yield break;
         }
-
+        ContinueButton.onClick.AddListener(OnContinueClicked);
         DisplayCurrentSuspect();
     }
 
@@ -55,7 +59,7 @@ public class InterrogationUIController : MonoBehaviour
         }
 
         SuspectName.text = suspect.name;
-        Suspectportrait.sprite = imageLibrary.GetSuspectImage(suspect.image_id);
+        Suspectportrait.sprite = imageLibrary.GetInterrogationImage(suspect.image_id);
         AdditionalData.text = caseManager.CurrentInvestigationData.additional_details.GetDetails(suspect.id);
 
         DialogueText.text = suspect.alibi;
@@ -76,7 +80,7 @@ public class InterrogationUIController : MonoBehaviour
             return;
         }
 
-        if(QuestionButton.Length!=3 || QuestionText.Length!=3 || roundData.questions.Length != 3)
+        if (QuestionButton.Length != 3 || QuestionText.Length != 3 || roundData.questions.Length != 3)
         {
             Debug.Log("invalid question configuration");
             return;
@@ -84,12 +88,99 @@ public class InterrogationUIController : MonoBehaviour
 
         QuestionPanel.SetActive(true);
 
-       for(int i = 0; i < roundData.questions.Length; i++)
+        for (int i = 0; i < roundData.questions.Length; i++)
         {
-            QuestionText[i].text=roundData.questions[i].question;
-            QuestionButton[i].interactable=false;
+            QuestionData question = roundData.questions[i];
+            QuestionText[i].text = roundData.questions[i].question;
+            QuestionButton[i].onClick.RemoveAllListeners();
+            QuestionButton[i].onClick.AddListener(() => OnQuestionAnswered(question.id));
+            QuestionButton[i].interactable = true;
         }
 
-        Debug.Log("Displaying round: "+roundData.round);
+        Debug.Log("Displaying round: " + roundData.round);
+    }
+
+    private void OnContinueClicked()
+    {
+        if (isProcessing || !isDisplayingAnswer) return;
+        isDisplayingAnswer = false;
+        ContinueButton.gameObject.SetActive(false);
+
+        if (caseManager.isCurrentSuspectComplete())
+        {
+            OnSuspectCompleted();
+            return;
+        }
+
+        DisplayQuestions(caseManager.Currentsuspect.id);
+    }
+
+    private void OnSuspectCompleted()
+    {
+        ContinueButton.gameObject.SetActive(false);
+        QuestionPanel.SetActive(false);
+    }
+
+    private void OnQuestionAnswered(string QuestionID)
+    {
+        if (isProcessing || isDisplayingAnswer)
+        {
+            return;
+        }
+
+        isProcessing = true;
+        QuestionPanel.SetActive(false);
+
+#if UNITY_EDITOR
+        LocalInvestigationService service = LocalInvestigationService.Instance;
+
+        if (service == null || !service.IsInitilaized)
+        {
+            QuestionPanel.SetActive(true);
+            Debug.LogError("No investigation service assigned in local editor");
+            isProcessing = false;
+            return;
+        }
+
+        JournalEntryData response = service.Interrogate(QuestionID);
+
+        if (response == null)
+        {
+            Debug.Log("Interrogation failed check local service script");
+            isProcessing = false;
+            QuestionPanel.SetActive(true);
+            return;
+        }
+
+        InvestigationData updatedState = service.GetInvestigation();
+
+        if (updatedState == null)
+        {
+            isProcessing = false;
+            Debug.Log("failed to retrieve interrogation state");
+            return;
+        }
+
+        caseManager.SetInvestigation(updatedState);
+
+        DisplayAnswer(response);
+
+#else
+        
+         Debug.LogError("Live interrogation is not active");
+         QuestionPanel.SetActive(true);
+
+
+#endif
+
+        isProcessing = false;
+    }
+
+    private void DisplayAnswer(JournalEntryData response)
+    {
+        isDisplayingAnswer = true;
+        DialogueText.text = response.answer;
+        Suspectportrait.sprite = imageLibrary.GetInterrogationImage(caseManager.Currentsuspect.image_id,response.emotion);
+        ContinueButton.gameObject.SetActive(true);
     }
 }

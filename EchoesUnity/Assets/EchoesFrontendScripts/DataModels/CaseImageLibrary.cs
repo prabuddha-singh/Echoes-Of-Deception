@@ -8,6 +8,16 @@ public class ImageEntry
     public Sprite image;
 }
 
+[Serializable]
+public class InterrogationImageEntry
+{
+    public string image_id;
+
+    public Sprite nervous;
+    public Sprite neutral;
+    public Sprite confident;
+}
+
 [CreateAssetMenu(fileName = "CaseImageLibrary", menuName = "Echoes of Deception/CaseImageLibrary")]
 public class CaseImageLibrary : ScriptableObject
 {
@@ -16,6 +26,10 @@ public class CaseImageLibrary : ScriptableObject
 
     [Header("Suspect Images")]
     [SerializeField] private ImageEntry[] suspectImages;
+
+    [Header("Interrogation Images")]
+    [SerializeField] private InterrogationImageEntry[] interrogationImages;
+    [SerializeField] private Sprite interrogationFallback;
 
     [Header("Evidence Images")]
     [SerializeField] private ImageEntry[] evidenceImages;
@@ -40,6 +54,39 @@ public class CaseImageLibrary : ScriptableObject
     public Sprite GetEvidenceImage(string imageId)
     {
         return FindImage(evidenceImages, imageId);
+    }
+
+    public Sprite GetInterrogationImage(string imageId, string emotion="nuetral")
+    {
+        if(interrogationImages != null && !string.IsNullOrWhiteSpace(imageId))
+        {
+            foreach(InterrogationImageEntry entry in interrogationImages)
+            {
+                if(entry == null || entry.image_id != imageId) continue;
+
+                Sprite selectedImage = null;
+
+                switch(emotion.Trim().ToLowerInvariant()){
+                    case "confident":
+                      selectedImage = entry.confident;
+                      break;
+                    case "nervous":
+                       selectedImage = entry.nervous;
+                       break;
+                    default:
+                       selectedImage = entry.neutral;
+                       break;
+                }
+
+                if(selectedImage != null) return selectedImage;
+                if(entry.neutral != null) return entry.neutral;
+
+                break;
+            }
+        }
+
+        Debug.Log("No matching images found for image id provided");
+        return interrogationFallback;
     }
 
     private Sprite FindImage(ImageEntry[] entries, string imageId)

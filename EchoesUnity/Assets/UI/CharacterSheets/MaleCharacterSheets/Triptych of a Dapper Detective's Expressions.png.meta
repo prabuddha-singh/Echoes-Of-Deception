@@ -134,6 +134,72 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: male_old_03_neutral
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 724
+        height: 724
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b92913f41a7f46d0a60cb166dccba07c
+      internalID: -200070727
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: male_old_03_nervous
+      rect:
+        serializedVersion: 2
+        x: 724
+        y: 0
+        width: 723
+        height: 724
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15786ecabb6347adbb44d77e8d0803f8
+      internalID: -898729963
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: male_old_03_confident
+      rect:
+        serializedVersion: 2
+        x: 1447
+        y: 0
+        width: 725
+        height: 724
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5f9ee06e0eb42a694e15b05c19acace
+      internalID: 116324789
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
@@ -149,6 +215,9 @@ TextureImporter:
       entries: []
     nameFileIdTable:
       Triptych of a Dapper Detective's Expressions_0: -8246038643564176200
+      male_old_03_neutral: -200070727
+      male_old_03_nervous: -898729963
+      male_old_03_confident: 116324789
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

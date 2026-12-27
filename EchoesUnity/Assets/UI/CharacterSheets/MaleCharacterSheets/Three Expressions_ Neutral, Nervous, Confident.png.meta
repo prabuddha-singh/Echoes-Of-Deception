@@ -159,6 +159,72 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: male_young_01_neutral
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 718
+        height: 724
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f9c9160ad584316bfe216e7abc6ec65
+      internalID: 1620155439
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: male_young_01_nervous
+      rect:
+        serializedVersion: 2
+        x: 718
+        y: 0
+        width: 728
+        height: 724
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ae9c27d7cdb4df29069d2f5171e1862
+      internalID: 2109925642
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: male_young_01_confident
+      rect:
+        serializedVersion: 2
+        x: 1446
+        y: 0
+        width: 726
+        height: 724
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23d41293429640a8821bed1540bfb608
+      internalID: -1827482589
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
@@ -175,6 +241,9 @@ TextureImporter:
     nameFileIdTable:
       Three Expressions_ Neutral, Nervous, Confident_0: 4882603234144436516
       Three Expressions_ Neutral, Nervous, Confident_1: -7050595253180292482
+      male_young_01_neutral: 1620155439
+      male_young_01_nervous: 2109925642
+      male_young_01_confident: -1827482589
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
