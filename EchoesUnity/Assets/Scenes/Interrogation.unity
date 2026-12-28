@@ -1361,6 +1361,8 @@ GameObject:
   m_Component:
   - component: {fileID: 1470488620}
   - component: {fileID: 1470488621}
+  - component: {fileID: 1470488622}
+  - component: {fileID: 1470488623}
   m_Layer: 0
   m_Name: InterrogationUIController
   m_TagString: Untagged
@@ -1412,6 +1414,52 @@ MonoBehaviour:
   - {fileID: 1431781564}
   CaseFileButton: {fileID: 1900000134}
   JournalButton: {fileID: 1900000144}
+  dialogueTypeWriter: {fileID: 1470488622}
+  journalUIController: {fileID: 1470488623}
+--- !u!114 &1470488622
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1470488619}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8f5f33719e6ef904795623d365d96118, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TypeWriterEffect
+  CharactersPerSecond: 40
+--- !u!114 &1470488623
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1470488619}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 163df5a3b00acb14aabde06ed110b086, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::JournalUIController
+  JournalCanvas: {fileID: 2010000005}
+  prevButton: {fileID: 2010000154}
+  nextButton: {fileID: 2010000164}
+  ContinueButton: {fileID: 2010000174}
+  ContinueButtonText: {fileID: 2010000183}
+  CloseButton: {fileID: 2010000194}
+  suspectName: {fileID: 2010000043}
+  pageNumber: {fileID: 2010000053}
+  QuestionTexts:
+  - {fileID: 2010000093}
+  - {fileID: 2010000113}
+  - {fileID: 2010000133}
+  AnswerTexts:
+  - {fileID: 2010000103}
+  - {fileID: 2010000123}
+  - {fileID: 2010000143}
+  journalScroll: {fileID: 2010000062}
+  journalTypewriter: {fileID: 2010000006}
+  statementDelay: 0.25
 --- !u!1 &1731046845
 GameObject:
   m_ObjectHideFlags: 0
@@ -2862,6 +2910,7 @@ GameObject:
   - component: {fileID: 2010000003}
   - component: {fileID: 2010000004}
   - component: {fileID: 2010000005}
+  - component: {fileID: 2010000006}
   m_Layer: 5
   m_Name: JournalCanvas
   m_TagString: Untagged
@@ -2965,6 +3014,19 @@ CanvasGroup:
   m_Interactable: 0
   m_BlocksRaycasts: 0
   m_IgnoreParentGroups: 0
+--- !u!114 &2010000006
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2010000000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8f5f33719e6ef904795623d365d96118, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TypeWriterEffect
+  CharactersPerSecond: 90
 --- !u!1 &2010000010
 GameObject:
   m_ObjectHideFlags: 0

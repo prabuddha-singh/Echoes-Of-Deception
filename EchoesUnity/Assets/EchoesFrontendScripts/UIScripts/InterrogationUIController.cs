@@ -27,6 +27,13 @@ public class InterrogationUIController : MonoBehaviour
     [SerializeField] private Button CaseFileButton;
     [SerializeField] private Button JournalButton;
 
+    [Header("Typing animation")]
+    [SerializeField] private TypeWriterEffect dialogueTypeWriter;
+
+    [Header("journal")]
+    [SerializeField] private JournalUIController journalUIController;
+
+
 
 
     private bool isProcessing = false;
@@ -103,6 +110,12 @@ public class InterrogationUIController : MonoBehaviour
     private void OnContinueClicked()
     {
         if (isProcessing || !isDisplayingAnswer) return;
+
+        if (dialogueTypeWriter.IsTyping)
+        {
+            dialogueTypeWriter.Skip();
+            return;
+        }
         isDisplayingAnswer = false;
         ContinueButton.gameObject.SetActive(false);
 
@@ -119,6 +132,7 @@ public class InterrogationUIController : MonoBehaviour
     {
         ContinueButton.gameObject.SetActive(false);
         QuestionPanel.SetActive(false);
+        journalUIController.OpenJournalAfterInterrogation();
     }
 
     private void OnQuestionAnswered(string QuestionID)
@@ -181,6 +195,7 @@ public class InterrogationUIController : MonoBehaviour
         isDisplayingAnswer = true;
         DialogueText.text = response.answer;
         Suspectportrait.sprite = imageLibrary.GetInterrogationImage(caseManager.Currentsuspect.image_id,response.emotion);
+        dialogueTypeWriter.Play(DialogueText,response.answer);
         ContinueButton.gameObject.SetActive(true);
     }
 }
