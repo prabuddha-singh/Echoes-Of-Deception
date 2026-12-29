@@ -43,24 +43,48 @@ public class JournalUIController : MonoBehaviour
 
     private CaseManager caseManager;
     private int currentPageIndex;
+    private bool isJournalManuallyOpen;
+    public event System.Action OnContinueRequested;
     public bool IsOpen { get; private set; }
 
     void Awake()
     {
         ContinueButton.onClick.AddListener(OnContinueClicked);
+        prevButton.onClick.AddListener(ShowPrevPage);
+        nextButton.onClick.AddListener(ShowNextPage);
         HideJournal();
+    }
+
+    void Start()
+    {
+        caseManager = CaseManager.Instance;
+    }
+
+    private void ShowPrevPage()
+    {
+        if(isJournalTyping || currentPageIndex <= 0) return;
+
+        currentPageIndex--;
+
+        DisplayPage(currentPageIndex,false);
+    }
+
+    private void ShowNextPage()
+    {
+        if(isJournalTyping || currentPageIndex >= GetCompletedPageCount() -1) return;
+        currentPageIndex++;
+        DisplayPage(currentPageIndex, false);
     }
 
     public void OpenJournalAfterInterrogation()
     {
-        caseManager = CaseManager.Instance;
 
         if (caseManager == null || !caseManager.hasInvestigation || !caseManager.isCurrentSuspectComplete()) return;
 
         currentPageIndex = System.Array.FindIndex(caseManager.CurrentCase.suspects, suspect => suspect.id == caseManager.Currentsuspect.id);
 
         if (currentPageIndex < 0) return;
-
+        isJournalManuallyOpen = false;
         ShowJournal();
         DisplayPage(currentPageIndex);
         CloseButton.gameObject.SetActive(false);
@@ -94,7 +118,7 @@ public class JournalUIController : MonoBehaviour
         pageNumber.text = $"{pageindex + 1}/{totalPages}";
         prevButton.gameObject.SetActive(false);
         nextButton.gameObject.SetActive(false);
-        ContinueButton.gameObject.SetActive(true);
+        ContinueButton.gameObject.SetActive(!isJournalManuallyOpen);
         Canvas.ForceUpdateCanvases();
         journalScroll.StopMovement();
         journalScroll.verticalNormalizedPosition = 1f;
@@ -140,7 +164,7 @@ public class JournalUIController : MonoBehaviour
         IsOpen = true;
     }
 
-    private void HideJournal()
+    public void HideJournal()
     {
         StopJournalAnimation();
         JournalCanvas.alpha = 0;
@@ -163,6 +187,7 @@ public class JournalUIController : MonoBehaviour
         int totalPages = GetCompletedPageCount();
         prevButton.gameObject.SetActive(currentPageIndex > 0);
         nextButton.gameObject.SetActive(currentPageIndex < totalPages - 1);
+        ContinueButton.gameObject.SetActive(!isJournalManuallyOpen);
         ContinueButtonText.text = totalPages == caseManager.CurrentCase.suspects.Length ? "FINISH INTERROGATION" : "CONTINUE";
     }
 
@@ -230,6 +255,8 @@ public class JournalUIController : MonoBehaviour
     }
     private void OnContinueClicked()
     {
+        if(isJournalManuallyOpen) return;
+
         if (isJournalTyping)
         {
             StopJournalAnimation();
@@ -237,6 +264,8 @@ public class JournalUIController : MonoBehaviour
             FinishJournalAnimation();
             return;
         }
+
+        OnContinueRequested?.Invoke();
     }
 
     private IEnumerator WaitBeforeNextStatement(System.Action nextAction)
@@ -246,5 +275,45 @@ public class JournalUIController : MonoBehaviour
         delayCoroutine = null;
 
         if (isJournalTyping) nextAction?.Invoke();
+    }
+
+    public void OpenJournalManually()
+    {
+        if(IsOpen ||caseManager== null || !caseManager.hasInvestigation)
+        {
+            return;
+        }
+
+        isJournalManuallyOpen = true;
+
+        ShowJournal();
+        CloseButton.gameObject.SetActive(true);
+        ContinueButton.gameObject.SetActive(false);
+
+        int totalPages = GetCompletedPageCount();
+
+        if(totalPages == 0)
+        {
+            suspectName.text = "NO RECORDED STATEMENTS";
+            pageNumber.text = "0 / 0";
+
+            foreach(TMP_Text question in QuestionTexts)
+            {
+                question.text = " ";
+            }
+
+            foreach(TMP_Text answer in AnswerTexts)
+            {
+                answer.text = " ";
+            }
+
+            prevButton.gameObject.SetActive(false);
+            nextButton.gameObject.SetActive(false);
+
+            return;
+        }
+
+        currentPageIndex = totalPages - 1;
+        DisplayPage(currentPageIndex,false);
     }
 }

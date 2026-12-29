@@ -95,4 +95,9 @@ public class CaseFileNavigation : MonoBehaviour
         panel.interactable = visible;
         panel.blocksRaycasts = visible;
     }
+
+    public void ContinueInvestigation()
+    {
+        UnityEngine.SceneManagement.SceneManager.LoadScene("Interrogation");
+    }
 }

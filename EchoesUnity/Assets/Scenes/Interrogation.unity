@@ -2081,10 +2081,10 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 28
-  m_fontSizeBase: 28
+  m_fontSize: 36
+  m_fontSizeBase: 36
   m_fontWeight: 400
-  m_enableAutoSizing: 1
+  m_enableAutoSizing: 0
   m_fontSizeMin: 24
   m_fontSizeMax: 28
   m_fontStyle: 0
@@ -2775,7 +2775,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1900000132}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1470488621}
+        m_TargetAssemblyTypeName: InterrogationUIController, Assembly-CSharp
+        m_MethodName: OpenCaseFile
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &1900000140
 GameObject:
   m_ObjectHideFlags: 0
@@ -2896,7 +2908,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1900000142}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1470488623}
+        m_TargetAssemblyTypeName: JournalUIController, Assembly-CSharp
+        m_MethodName: OpenJournalManually
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &2010000000
 GameObject:
   m_ObjectHideFlags: 0
@@ -5135,7 +5159,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 2010000193}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1470488623}
+        m_TargetAssemblyTypeName: JournalUIController, Assembly-CSharp
+        m_MethodName: HideJournal
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &2010000200
 GameObject:
   m_ObjectHideFlags: 0

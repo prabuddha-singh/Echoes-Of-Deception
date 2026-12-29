@@ -3,6 +3,8 @@ using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.SceneManagement;
+using System.Linq;
 
 public class InterrogationUIController : MonoBehaviour
 {
@@ -32,9 +34,6 @@ public class InterrogationUIController : MonoBehaviour
 
     [Header("journal")]
     [SerializeField] private JournalUIController journalUIController;
-
-
-
 
     private bool isProcessing = false;
     private bool isDisplayingAnswer = false;
@@ -68,6 +67,22 @@ public class InterrogationUIController : MonoBehaviour
         SuspectName.text = suspect.name;
         Suspectportrait.sprite = imageLibrary.GetInterrogationImage(suspect.image_id);
         AdditionalData.text = caseManager.CurrentInvestigationData.additional_details.GetDetails(suspect.id);
+
+        if (caseManager.isCurrentSuspectComplete())
+        {
+            caseManager.hasPendingAnswer=false;
+            isDisplayingAnswer = false;
+            QuestionPanel.SetActive(false);
+            ContinueButton.gameObject.SetActive(false);
+            OnSuspectCompleted();
+            return;
+        }
+
+        if (caseManager.hasPendingAnswer)
+        {
+            RestorePendingAnswer();
+            return;
+        }
 
         DialogueText.text = suspect.alibi;
         ContinueButton.gameObject.SetActive(false);
@@ -116,6 +131,8 @@ public class InterrogationUIController : MonoBehaviour
             dialogueTypeWriter.Skip();
             return;
         }
+
+        caseManager.hasPendingAnswer = false;
         isDisplayingAnswer = false;
         ContinueButton.gameObject.SetActive(false);
 
@@ -192,10 +209,55 @@ public class InterrogationUIController : MonoBehaviour
 
     private void DisplayAnswer(JournalEntryData response)
     {
+        caseManager.hasPendingAnswer = true;
         isDisplayingAnswer = true;
         DialogueText.text = response.answer;
         Suspectportrait.sprite = imageLibrary.GetInterrogationImage(caseManager.Currentsuspect.image_id,response.emotion);
         dialogueTypeWriter.Play(DialogueText,response.answer);
         ContinueButton.gameObject.SetActive(true);
+    }
+
+    public void OpenCaseFile()
+    {
+        if(dialogueTypeWriter.IsTyping) dialogueTypeWriter.Skip();
+        SceneManager.LoadScene("CaseIntroduction");
+    }
+
+    private void RestorePendingAnswer()
+    {
+        JournalEntryData lastentry = caseManager.CurrentInvestigationData.journal.LastOrDefault(entry => entry.suspect_id == caseManager.CurrentCase.id);
+        if(lastentry == null)
+        {
+            Debug.Log("no pending entry found");
+            caseManager.hasPendingAnswer = false;
+            DisplayCurrentSuspect();
+            return;
+        }
+        isDisplayingAnswer = true;
+        DialogueText.text = lastentry.answer;
+        QuestionPanel.SetActive(true);
+        DialogueText.maxVisibleCharacters = int.MaxValue;
+        Suspectportrait.sprite = imageLibrary.GetInterrogationImage(caseManager.Currentsuspect.image_id,lastentry.emotion);
+        ContinueButton.gameObject.SetActive(true);
+    }
+
+    private void AdvanceSuspect()
+    {
+        if(caseManager.IsLastSuspect())  return;
+
+        if(!caseManager.MoveToNextSuspect()) return;
+
+        journalUIController.HideJournal();
+        DisplayCurrentSuspect();
+    }
+
+    private void OnEnable()
+    {
+        journalUIController.OnContinueRequested += AdvanceSuspect;
+    }
+
+    private void OnDisable()
+    {
+        journalUIController.OnContinueRequested -= AdvanceSuspect;
     }
 }

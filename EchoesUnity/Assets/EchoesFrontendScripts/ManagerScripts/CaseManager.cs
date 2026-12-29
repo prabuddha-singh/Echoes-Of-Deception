@@ -18,6 +18,7 @@ public class CaseManager : MonoBehaviour
     public bool hasInvestigation => CurrentInvestigationData != null;
 
     public bool isCaseClosed => FinalResult != null && !string.IsNullOrWhiteSpace(FinalResult.culprit_id);
+    public bool hasPendingAnswer {get; set;}
 
     public SuspectData Currentsuspect
     {
@@ -48,6 +49,7 @@ public class CaseManager : MonoBehaviour
 
     public void setCase(CaseData caseData)
     {
+        hasPendingAnswer = false;
         if (caseData == null ||
             string.IsNullOrWhiteSpace(caseData.id) ||
             caseData.suspects == null ||
@@ -135,6 +137,7 @@ public class CaseManager : MonoBehaviour
 
     public void ClearCase()
     {
+        hasPendingAnswer = false;
         CurrentCase = null;
         CurrentInvestigationData = null;
         FinalResult = null;
