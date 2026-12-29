@@ -1,5 +1,4 @@
 #if UNITY_EDITOR
-
 using UnityEngine;
 
 public class LocalCaseBootStrap : MonoBehaviour
@@ -8,44 +7,32 @@ public class LocalCaseBootStrap : MonoBehaviour
 
     private void Start()
     {
-        if (CaseManager.Instance == null || LocalInvestigationService.Instance == null)
-        {
-            Debug.Log("no case found");
-            return;
-        }
-        if (CaseManager.Instance.hasCase || CaseManager.Instance.hasInvestigation)
-        {
-            Debug.Log("investigation data already exists");
-            return;
-        }
-        if (DevelopmentCase == null)
-        {
-            Debug.Log("No interrogationd data found in provided text asset");
-            return;
-        }
+        var manager = CaseManager.Instance;
+        if (manager == null || manager.hasCase || manager.hasInvestigation) return;
 
-        CaseData caseData = JsonUtility.FromJson<CaseData>(DevelopmentCase.text);
+        // Only a direct editor start may load the fixture, even after a failed live request.
+        var api = CaseAPIService.Instance;
+        if (api != null && api.LiveRequested) return;
 
-        if(caseData == null)
+        var local = LocalInvestigationService.Instance;
+        if (DevelopmentCase == null || local == null)
         {
-            Debug.Log("empty case data");
+            Debug.LogError("Local play requires the development case and investigation service.");
             return;
         }
 
-        CaseManager.Instance.setCase(caseData);
+        var data = JsonUtility.FromJson<CaseData>(DevelopmentCase.text);
+        if (data == null || !local.Initialize(data)) return;
 
-        bool initilized = LocalInvestigationService.Instance.Initialize(caseData);
-
-        if(!initilized) return;
-
-        InvestigationData investigation = LocalInvestigationService.Instance.GetInvestigation();
-
-        if(investigation == null) return;
-
-        CaseManager.Instance.SetInvestigation(investigation);
-
-        Debug.Log("Local gameplay initilized");
+        manager.setCase(data);
+        if (manager.CurrentCase != data) return;
+        var state = local.GetInvestigation();
+        if (state == null)
+        {
+            manager.ClearCase();
+            return;
+        }
+        manager.SetInvestigation(state);
     }
 }
-
 #endif

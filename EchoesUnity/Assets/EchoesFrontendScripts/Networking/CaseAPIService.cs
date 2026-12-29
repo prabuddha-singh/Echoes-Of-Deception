@@ -1,14 +1,10 @@
-using UnityEngine;
 using System;
+using System.Collections.Generic;
 using System.Net;
 using System.Net.Http;
-using System.Threading.Tasks;
-using UnityEngine.PlayerLoop;
-using UnityEditor.Tilemaps;
-using UnityEditor.PackageManager;
 using System.Text;
-using UnityEditor.PackageManager.Requests;
-using System.Runtime.CompilerServices;
+using System.Threading.Tasks;
+using UnityEngine;
 
 public class CaseAPIService : MonoBehaviour
 {
@@ -18,176 +14,228 @@ public class CaseAPIService : MonoBehaviour
     private HttpClient client;
     private CookieContainer container;
 
-    public bool hasSession => !string.IsNullOrWhiteSpace("sessionid");
-    public bool hasCSRFToken => !string.IsNullOrWhiteSpace("csrftoken");
-    void Awake()
+    public bool hasSession => !string.IsNullOrWhiteSpace(GetCookieValue("sessionid"));
+    public bool hasCSRFToken => !string.IsNullOrWhiteSpace(GetCookieValue("csrftoken"));
+
+    // Keep a successful generation across retrieval failures, in the session that owns it.
+    internal string PendingCaseId { get; private set; }
+    internal CaseData LiveCase { get; private set; }
+    internal bool LiveRequested { get; private set; }
+
+    private void Awake()
     {
-        if (Instance != this && Instance != null)
+        if (Instance != null && Instance != this)
         {
-            Destroy(Instance);
+            Destroy(this);
             return;
         }
 
         Instance = this;
         DontDestroyOnLoad(gameObject);
-
         InitializeClient();
     }
 
     public void InitializeClient()
     {
-        container = new CookieContainer();
+        if (client != null || Instance != this) return;
 
-        HttpClientHandler handler = new HttpClientHandler
+        container = new CookieContainer();
+        var handler = new HttpClientHandler
         {
             CookieContainer = container,
             UseCookies = true,
             AllowAutoRedirect = false
         };
+        client = new HttpClient(handler)
+        {
+            BaseAddress = new Uri(baseURL.TrimEnd('/') + "/"),
+            Timeout = TimeSpan.FromSeconds(480)
+        };
+    }
 
-        client = new HttpClient(handler);
-        client.BaseAddress = new Uri(baseURL);
-        client.Timeout = TimeSpan.FromSeconds(480);
+    private void OnDestroy()
+    {
+        if (Instance != this) return;
+        Instance = null;
+        client?.Dispose();
+        client = null;
+        container = null;
     }
 
     public async Task<bool> CheckHealthAsyc()
     {
         try
         {
-            using (HttpResponseMessage response = await client.GetAsync("health/"))
-            {
+            using (var response = await client.GetAsync("health/"))
                 return response.IsSuccessStatusCode;
-            }
         }
-        catch (HttpRequestException)
-        {
-            Debug.Log("Could not connect to backend");
-            return false;
-        }
-        catch (TaskCanceledException)
-        {
-            Debug.Log("Request timed out");
-            return false;
-        }
+        catch (HttpRequestException) { return false; }
+        catch (TaskCanceledException) { return false; }
     }
 
-    public async Task<CaseData> GetCaseAsync(string caseId)
-    {
-        if (!Guid.TryParse(caseId, out Guid validID))
-        {
-            Debug.Log("invalid case id");
-        }
-
-        using (HttpResponseMessage response = await client.GetAsync($"cases/{validID}/"))
-        {
-            if (!response.IsSuccessStatusCode)
-            {
-                throw new HttpRequestException($"Case Retrieval failed HTTP:{(int)response.StatusCode}");
-            }
-
-            string json = await response.Content.ReadAsStringAsync();
-
-            CaseData caseData = JsonUtility.FromJson<CaseData>(json);
-
-            if (caseData == null || !Guid.TryParse(caseData.id, out Guid receivedID) || validID != receivedID)
-            {
-                throw new InvalidOperationException("Invalid case response");
-            }
-
-            return caseData;
-        }
-    }
-
-    private string GetCookieValue(string cookieName)
+    private string GetCookieValue(string name)
     {
         if (container == null || client == null) return null;
-
-        CookieCollection cookies = container.GetCookies(client.BaseAddress);
-
-        Cookie cookie = cookies[cookieName];
-
-        return cookie?.Value;
+        return container.GetCookies(client.BaseAddress)[name]?.Value;
     }
 
-    private async Task<T> PostAsync<T>(string endpoint, string jsonBody, bool requireCsrf = true) where T : class
+    private static Guid CaseId(string value)
     {
-        using (HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Post, endpoint))
+        if (!Guid.TryParseExact(value, "D", out var id) || id == Guid.Empty)
+            throw new ArgumentException("Invalid case UUID.");
+        return id;
+    }
+
+    private static async Task<T> ReadAsync<T>(HttpResponseMessage response) where T : class
+    {
+        if (!response.IsSuccessStatusCode)
+            throw new HttpRequestException($"Case API returned HTTP {(int)response.StatusCode}.");
+
+        string json = await response.Content.ReadAsStringAsync();
+        return JsonUtility.FromJson<T>(json) ?? throw new InvalidOperationException("Empty response.");
+    }
+
+    private async Task<T> PostAsync<T>(string endpoint, string body, bool requireCsrf = true) where T : class
+    {
+        using (var request = new HttpRequestMessage(HttpMethod.Post, endpoint))
         {
-            request.Content = new StringContent(jsonBody, Encoding.UTF8, "application/json");
-
-
+            request.Content = new StringContent(body, Encoding.UTF8, "application/json");
             if (requireCsrf)
             {
-                string csrfToken = GetCookieValue("csrfToken");
-
-                if (string.IsNullOrWhiteSpace(csrfToken)) throw new InvalidOperationException("CSRF Token unavailable");
-
-                request.Headers.Add("X-CsrfToken", csrfToken);
+                string token = GetCookieValue("csrftoken");
+                if (!hasSession || string.IsNullOrWhiteSpace(token))
+                    throw new InvalidOperationException("Missing play session or CSRF token.");
+                request.Headers.Add("X-CSRFToken", token);
             }
-
-            using(HttpResponseMessage response = await client.SendAsync(request))
-            {
-                if (!response.IsSuccessStatusCode)
-                {
-                    throw new HttpRequestException($"POST Request failed HTTP:{(int)response.StatusCode}");
-                }
-
-                string json = await response.Content.ReadAsStringAsync();
-
-                T result = JsonUtility.FromJson<T>(json);
-
-                return result;
-            }
-
+            using (var response = await client.SendAsync(request))
+                return await ReadAsync<T>(response);
         }
     }
 
     public async Task<CaseData> GenerateCaseAsync()
     {
-        CaseData generatedCase = await PostAsync<CaseData>("cases/generate/","{}",false);
+        LiveRequested = true;
+        var data = await PostAsync<CaseData>("cases/generate/", "{}", false);
+        PendingCaseId = CaseId(data.id).ToString();
+        ValidateCase(data);
+        return data;
+    }
 
-        if(!Guid.TryParse(generatedCase.id, out _)||
-            generatedCase.suspects == null ||
-            generatedCase.clues == null)
+    public async Task<CaseData> GetCaseAsync(string caseId)
+    {
+        Guid id = CaseId(caseId);
+        using (var response = await client.GetAsync($"cases/{id}/"))
         {
-            throw new InvalidOperationException("Generated case contains invalid data");
+            var data = await ReadAsync<CaseData>(response);
+            if (CaseId(data.id) != id) throw new InvalidOperationException("Case ID mismatch.");
+            ValidateCase(data);
+            return data;
         }
+    }
 
-        return generatedCase;
+    private static void ValidateCase(CaseData data)
+    {
+        if (string.IsNullOrWhiteSpace(data.title) || string.IsNullOrWhiteSpace(data.introduction) ||
+            string.IsNullOrWhiteSpace(data.crime_scene_description) || string.IsNullOrWhiteSpace(data.victim?.name) ||
+            data.suspects == null || data.suspects.Length < 3 || data.suspects.Length > 5 ||
+            data.clues == null || data.clues.Length == 0)
+            throw new InvalidOperationException("Incomplete public case.");
+
+        for (int i = 0; i < data.suspects.Length; i++)
+        {
+            var suspect = data.suspects[i];
+            if (suspect?.id != $"suspect_{i + 1}" || string.IsNullOrWhiteSpace(suspect.name) ||
+                string.IsNullOrWhiteSpace(suspect.alibi) || string.IsNullOrWhiteSpace(suspect.profile))
+                throw new InvalidOperationException("Invalid suspect roster.");
+        }
+        foreach (var clue in data.clues)
+            if (string.IsNullOrWhiteSpace(clue?.id) || string.IsNullOrWhiteSpace(clue.name))
+                throw new InvalidOperationException("Invalid clue.");
     }
 
     public async Task<InvestigationData> GenerateInvestigationAsync(string caseID)
     {
-        if(!Guid.TryParse(caseID , out Guid validID))
+        Guid id = CaseId(caseID);
+        using (var response = await client.GetAsync($"cases/{id}/investigation/"))
         {
-            throw new ArgumentException("Invalid case id");
-        }
-
-        using(HttpResponseMessage response = await client.GetAsync($"cases/{validID}/investigation/"))
-        {
-            if (!response.IsSuccessStatusCode)
-            {
-                throw new HttpRequestException($"Investigation retrieval failed HTTP:{(int)response.StatusCode}");
-            }
-
-            string json = await response.Content.ReadAsStringAsync();
-
-            InvestigationData investigation = JsonUtility.FromJson<InvestigationData>(json);
-
-            if(investigation == null || investigation.journal == null || investigation.available == null)
-            {
-                throw new InvalidOperationException("Invalid investigation response");
-            }
-
-            return investigation;
+            var state = await ReadAsync<InvestigationData>(response);
+            if (state.journal == null || state.available == null || state.additional_details == null)
+                throw new InvalidOperationException("Incomplete investigation.");
+            return state;
         }
     }
-    public void Oestroy()
+
+    internal async Task<InvestigationData> GetPlayableStateAsync(CaseData data)
     {
-        if (Instance == this)
+        var state = await GenerateInvestigationAsync(data.id);
+        if (!hasSession || !hasCSRFToken || !string.IsNullOrWhiteSpace(state.solution?.culprit_id))
+            throw new InvalidOperationException("Investigation is not playable.");
+
+        var rounds = new Dictionary<string, int>();
+        var ids = new HashSet<string>();
+        foreach (var suspect in data.suspects)
+            rounds.Add(suspect.id, 0);
+
+        foreach (var entry in state.journal)
         {
-            client?.Dispose();
-            Instance = null;
+            if (string.IsNullOrWhiteSpace(entry?.suspect_id) || !rounds.TryGetValue(entry.suspect_id, out int done) ||
+                entry.round != done + 1 || entry.round > 3 || string.IsNullOrWhiteSpace(entry.id) ||
+                !ids.Add(entry.id) || string.IsNullOrWhiteSpace(entry.question) || string.IsNullOrWhiteSpace(entry.answer))
+                throw new InvalidOperationException("Invalid journal entry.");
+            rounds[entry.suspect_id] = entry.round;
         }
+
+        foreach (var suspect in data.suspects)
+        {
+            if (string.IsNullOrWhiteSpace(state.additional_details.GetDetails(suspect.id)))
+                throw new InvalidOperationException("Missing suspect details.");
+            int done = rounds[suspect.id];
+            var next = state.available.GetRound(suspect.id);
+            if (done == 3)
+            {
+                // JsonUtility can materialize an absent nested object with default fields.
+                if (next != null && next.round != 0) throw new InvalidOperationException("Unexpected round.");
+                continue;
+            }
+            if (next == null || next.round != done + 1 || next.questions?.Length != 3)
+                throw new InvalidOperationException("Invalid round.");
+            foreach (var option in next.questions)
+                if (string.IsNullOrWhiteSpace(option?.id) || string.IsNullOrWhiteSpace(option.question) || !ids.Add(option.id))
+                    throw new InvalidOperationException("Invalid question.");
+        }
+        return state;
+    }
+
+    internal void MarkLive(CaseData data)
+    {
+        LiveCase = data;
+        PendingCaseId = null;
+    }
+
+    [Serializable] private class QuestionSelection { public string question_id; }
+    [Serializable] private class Accusation { public string suspect_id; }
+
+    public async Task<JournalEntryData> InterrogateAsync(string caseId, string questionId)
+    {
+        if (string.IsNullOrWhiteSpace(questionId)) throw new ArgumentException("Missing question ID.");
+        string json = JsonUtility.ToJson(new QuestionSelection { question_id = questionId });
+        var entry = await PostAsync<JournalEntryData>($"cases/{CaseId(caseId)}/interrogate/", json);
+        if (entry.id != questionId || string.IsNullOrWhiteSpace(entry.suspect_id) ||
+            entry.round < 1 || entry.round > 3 || string.IsNullOrWhiteSpace(entry.answer) ||
+            string.IsNullOrWhiteSpace(entry.question))
+            throw new InvalidOperationException("Invalid interrogation response.");
+        return entry;
+    }
+
+    public async Task<SolutionData> AccuseAsync(string caseId, string suspectId)
+    {
+        if (string.IsNullOrWhiteSpace(suspectId)) throw new ArgumentException("Missing suspect ID.");
+        string json = JsonUtility.ToJson(new Accusation { suspect_id = suspectId });
+        var result = await PostAsync<SolutionData>($"cases/{CaseId(caseId)}/accuse/", json);
+        if (result.accused_id != suspectId || string.IsNullOrWhiteSpace(result.culprit_id) ||
+            result.evidence_ids == null || string.IsNullOrWhiteSpace(result.explanation) ||
+            string.IsNullOrWhiteSpace(result.actual_sequence) || result.correct != (result.culprit_id == suspectId))
+            throw new InvalidOperationException("Invalid accusation response.");
+        return result;
     }
 }

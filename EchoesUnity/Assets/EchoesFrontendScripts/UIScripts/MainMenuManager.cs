@@ -1,98 +1,65 @@
-
+using System;
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using UnityEngine.Networking;
 using UnityEngine.UI;
-using System.Collections;
-using System.Text;
 
 public class MainMenuManager : MonoBehaviour
 {
-    private const string API_URL ="http://127.0.0.1:8000/api/cases/generate/";
-
     [SerializeField] private Button newCaseButton;
+    private bool isGenerating;
 
-    private bool isGenerating = false;
-
-    public void StartGame()
+    public async void StartGame()
     {
-        if (isGenerating)
+        if (isGenerating) return;
+
+        var api = CaseAPIService.Instance;
+        var manager = CaseManager.Instance;
+        if (api == null || manager == null)
+        {
+            Debug.LogError("New Case requires CaseAPIService and CaseManager.");
             return;
+        }
 
-        StartCoroutine(GenerateCase());
-    }
-
-    private IEnumerator GenerateCase()
-    {
         isGenerating = true;
-
         if (newCaseButton != null) newCaseButton.interactable = false;
+        try
+        {
+            if (api.PendingCaseId == null)
+                await api.GenerateCaseAsync();
 
-        Debug.Log("Generating new case...");
+            if (!this || !api || !manager) return;
+            var data = await api.GetCaseAsync(api.PendingCaseId);
+            if (!this || !api || !manager) return;
+            var state = await api.GetPlayableStateAsync(data);
+            if (!this || !api || !manager) return;
 
-        using (UnityWebRequest request =new UnityWebRequest(API_URL, "POST")){
+            manager.setCase(data);
+            manager.SetInvestigation(state);
+            if (manager.CurrentCase != data || manager.CurrentInvestigationData != state)
+                throw new InvalidOperationException("Case initialization failed.");
 
-            byte[] body = Encoding.UTF8.GetBytes("{}");
-
-            request.uploadHandler = new UploadHandlerRaw(body);
-            request.downloadHandler = new DownloadHandlerBuffer();
-
-            request.SetRequestHeader("Content-Type", "application/json");
-
-            yield return request.SendWebRequest();
-
-            if (request.result == UnityWebRequest.Result.Success)
-            {
-                string response = request.downloadHandler.text;
-
-                CaseData generatedCase = JsonUtility.FromJson<CaseData>(response);
-
-                if (generatedCase == null ||string.IsNullOrEmpty(generatedCase.title))
-                {
-                    Debug.LogError("Invalid case data received.");
-                    isGenerating = false;
-
-                    if (newCaseButton != null)newCaseButton.interactable = true;
-
-                    yield break;
-                }
-
-                if (CaseManager.Instance == null)
-                {
-                    Debug.LogError("CaseManager instance not found!");
-                    isGenerating = false;
-
-                    if (newCaseButton != null)newCaseButton.interactable = true;
-
-                    yield break;
-                }
-
-                CaseManager.Instance.setCase(generatedCase);
-
-                Debug.Log("Case generated: " + generatedCase.title);
-
-                SceneManager.LoadScene("CaseIntroduction");
-            }
-            else
-            {
-                Debug.LogError("Case generation failed: " + request.error);
-                Debug.LogError("Server response: " + request.downloadHandler.text);
-
-                isGenerating = false;
-
-                if (newCaseButton != null) newCaseButton.interactable = true;
-            }
+            api.MarkLive(data);
+            SceneManager.LoadScene("CaseIntroduction");
+        }
+        catch (Exception error)
+        {
+            string message = api != null && api.PendingCaseId != null
+                ? "Case saved. Select New Case to retry retrieval in this session."
+                : "Generation could not be confirmed. No automatic retry.";
+            Debug.LogError($"{message} ({error.GetType().Name})");
+            isGenerating = false;
+            if (newCaseButton != null) newCaseButton.interactable = true;
         }
     }
 
     public void ContinueGame()
     {
-        Debug.Log("Continue");
+        if (!isGenerating) Debug.Log("Continue");
     }
 
     public void Help()
     {
-        Debug.Log("Help");
+        if (!isGenerating) Debug.Log("Help");
     }
 
     public void Quit()

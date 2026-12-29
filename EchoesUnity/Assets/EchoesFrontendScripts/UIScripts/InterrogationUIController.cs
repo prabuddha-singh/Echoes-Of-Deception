@@ -1,10 +1,11 @@
+using System;
 using System.Collections;
-using TMPro;
-using Unity.VisualScripting;
-using UnityEngine;
-using UnityEngine.UI;
-using UnityEngine.SceneManagement;
 using System.Linq;
+using System.Threading.Tasks;
+using TMPro;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public class InterrogationUIController : MonoBehaviour
 {
@@ -35,97 +36,121 @@ public class InterrogationUIController : MonoBehaviour
     [Header("journal")]
     [SerializeField] private JournalUIController journalUIController;
 
-    private bool isProcessing = false;
-    private bool isDisplayingAnswer = false;
-    CaseManager caseManager;
+    private bool isProcessing;
+    private bool isDisplayingAnswer;
+    private bool leavingScene;
+    private CaseManager caseManager;
+    private CaseAPIService liveApi;
+#if UNITY_EDITOR
+    private LocalInvestigationService local;
+#endif
+    private int pendingRound;
+    private string confirmedQuestion;
 
     private IEnumerator Start()
     {
+        // Let the editor bootstrap and JournalUIController.Start finish first.
         yield return null;
-
         caseManager = CaseManager.Instance;
-
         if (caseManager == null || !caseManager.hasCase || !caseManager.hasInvestigation)
         {
-            Debug.Log("case data or investigation invalid ");
+            Debug.LogError("No initialized investigation.");
             yield break;
         }
+
+        var api = CaseAPIService.Instance;
+        if (api != null && api.LiveCase == caseManager.CurrentCase)
+            liveApi = api;
+#if UNITY_EDITOR
+        else if ((api == null || !api.LiveRequested) && LocalInvestigationService.Instance != null &&
+                 LocalInvestigationService.Instance.IsInitilaized)
+            local = LocalInvestigationService.Instance;
+#endif
+        else
+        {
+            Debug.LogError("No matching investigation service.");
+            yield break;
+        }
+
         ContinueButton.onClick.AddListener(OnContinueClicked);
         DisplayCurrentSuspect();
     }
 
+    private void SetPortrait(string emotion = "neutral")
+    {
+        if (Suspectportrait == null) return;
+        var sprite = imageLibrary == null ? null :
+            imageLibrary.GetInterrogationImage(caseManager.Currentsuspect.image_id, emotion ?? "neutral");
+        Suspectportrait.sprite = sprite;
+        Suspectportrait.enabled = sprite != null;
+    }
+
     private void DisplayCurrentSuspect()
     {
-        SuspectData suspect = caseManager.Currentsuspect;
-
-        if (suspect == null)
-        {
-            Debug.Log("suspect data is empty");
-            return;
-        }
+        var suspect = caseManager.Currentsuspect;
+        if (suspect == null) return;
 
         SuspectName.text = suspect.name;
-        Suspectportrait.sprite = imageLibrary.GetInterrogationImage(suspect.image_id);
-        AdditionalData.text = caseManager.CurrentInvestigationData.additional_details.GetDetails(suspect.id);
+        SetPortrait();
+        AdditionalData.text = caseManager.CurrentInvestigationData.additional_details?.GetDetails(suspect.id) ?? "";
+        isDisplayingAnswer = false;
+        QuestionPanel.SetActive(false);
+        ContinueButton.gameObject.SetActive(false);
 
         if (caseManager.isCurrentSuspectComplete())
         {
-            caseManager.hasPendingAnswer=false;
-            isDisplayingAnswer = false;
-            QuestionPanel.SetActive(false);
-            ContinueButton.gameObject.SetActive(false);
+            caseManager.hasPendingAnswer = false;
             OnSuspectCompleted();
             return;
         }
 
         if (caseManager.hasPendingAnswer)
         {
-            RestorePendingAnswer();
-            return;
+            var entry = caseManager.CurrentInvestigationData.journal.LastOrDefault(
+                item => item != null && item.suspect_id == suspect.id);
+            if (entry != null)
+            {
+                DisplayAnswer(entry, false);
+                return;
+            }
+            caseManager.hasPendingAnswer = false;
         }
 
+        DialogueText.maxVisibleCharacters = int.MaxValue;
         DialogueText.text = suspect.alibi;
-        ContinueButton.gameObject.SetActive(false);
-
-        Debug.Log("displaying suspect: " + suspect.name);
         DisplayQuestions(suspect.id);
     }
 
-    private void DisplayQuestions(string SuspectID)
+    private void DisplayQuestions(string suspectId)
     {
-        SuspectRoundData roundData = caseManager.CurrentInvestigationData.available.GetRound(SuspectID);
-
-        if (roundData == null || roundData.questions == null)
+        var round = caseManager.CurrentInvestigationData.available?.GetRound(suspectId);
+        if (round?.questions?.Length != 3 || QuestionButton?.Length != 3 || QuestionText?.Length != 3)
         {
             QuestionPanel.SetActive(false);
-            Debug.Log("no question data found");
+            Debug.LogError("Expected three questions and three assigned buttons and labels.");
             return;
         }
 
-        if (QuestionButton.Length != 3 || QuestionText.Length != 3 || roundData.questions.Length != 3)
+        for (int i = 0; i < round.questions.Length; i++)
         {
-            Debug.Log("invalid question configuration");
-            return;
-        }
-
-        QuestionPanel.SetActive(true);
-
-        for (int i = 0; i < roundData.questions.Length; i++)
-        {
-            QuestionData question = roundData.questions[i];
-            QuestionText[i].text = roundData.questions[i].question;
+            var question = round.questions[i];
+            QuestionText[i].text = question.question;
             QuestionButton[i].onClick.RemoveAllListeners();
             QuestionButton[i].onClick.AddListener(() => OnQuestionAnswered(question.id));
             QuestionButton[i].interactable = true;
         }
-
-        Debug.Log("Displaying round: " + roundData.round);
+        QuestionPanel.SetActive(true);
     }
 
-    private void OnContinueClicked()
+    private async void OnContinueClicked()
     {
-        if (isProcessing || !isDisplayingAnswer) return;
-
+        if (isProcessing || leavingScene || journalUIController.IsOpen) return;
+        if (pendingRound != 0)
+        {
+            await ResolveLiveRoundAsync(null);
+            return;
+        }
+        if (!isDisplayingAnswer) return;
         if (dialogueTypeWriter.IsTyping)
         {
             dialogueTypeWriter.Skip();
@@ -135,14 +160,10 @@ public class InterrogationUIController : MonoBehaviour
         caseManager.hasPendingAnswer = false;
         isDisplayingAnswer = false;
         ContinueButton.gameObject.SetActive(false);
-
         if (caseManager.isCurrentSuspectComplete())
-        {
             OnSuspectCompleted();
-            return;
-        }
-
-        DisplayQuestions(caseManager.Currentsuspect.id);
+        else
+            DisplayQuestions(caseManager.Currentsuspect.id);
     }
 
     private void OnSuspectCompleted()
@@ -152,101 +173,138 @@ public class InterrogationUIController : MonoBehaviour
         journalUIController.OpenJournalAfterInterrogation();
     }
 
-    private void OnQuestionAnswered(string QuestionID)
+    private async void OnQuestionAnswered(string questionId)
     {
-        if (isProcessing || isDisplayingAnswer)
+        if (isProcessing || leavingScene || pendingRound != 0 || isDisplayingAnswer ||
+            journalUIController.IsOpen || caseManager.isCaseClosed) return;
+
+        var suspect = caseManager.Currentsuspect;
+        var round = caseManager.CurrentInvestigationData.available?.GetRound(suspect.id);
+        if (round?.questions == null || !round.questions.Any(q => q.id == questionId)) return;
+
+        if (liveApi != null)
         {
+            pendingRound = round.round;
+            await ResolveLiveRoundAsync(questionId);
             return;
         }
-
-        isProcessing = true;
-        QuestionPanel.SetActive(false);
 
 #if UNITY_EDITOR
-        LocalInvestigationService service = LocalInvestigationService.Instance;
-
-        if (service == null || !service.IsInitilaized)
+        if (local == null || !local.IsInitilaized) return;
+        isProcessing = true;
+        try
         {
-            QuestionPanel.SetActive(true);
-            Debug.LogError("No investigation service assigned in local editor");
-            isProcessing = false;
-            return;
+            var answer = local.Interrogate(questionId);
+            if (answer == null) return;
+            var state = local.GetInvestigation();
+            if (state == null) return;
+            caseManager.SetInvestigation(state);
+            DisplayAnswer(answer);
         }
-
-        JournalEntryData response = service.Interrogate(QuestionID);
-
-        if (response == null)
-        {
-            Debug.Log("Interrogation failed check local service script");
-            isProcessing = false;
-            QuestionPanel.SetActive(true);
-            return;
-        }
-
-        InvestigationData updatedState = service.GetInvestigation();
-
-        if (updatedState == null)
+        finally
         {
             isProcessing = false;
-            Debug.Log("failed to retrieve interrogation state");
-            return;
         }
-
-        caseManager.SetInvestigation(updatedState);
-
-        DisplayAnswer(response);
-
-#else
-        
-         Debug.LogError("Live interrogation is not active");
-         QuestionPanel.SetActive(true);
-
-
 #endif
-
-        isProcessing = false;
     }
 
-    private void DisplayAnswer(JournalEntryData response)
+    // A null selection retries only the read. Never replay a POST after a lost response.
+    private async Task ResolveLiveRoundAsync(string questionId)
     {
+        var data = caseManager.CurrentCase;
+        var suspect = caseManager.Currentsuspect;
+        isProcessing = true;
+        CaseFileButton.interactable = false;
+        JournalButton.interactable = false;
+        QuestionPanel.SetActive(false);
+        ContinueButton.gameObject.SetActive(false);
+        DialogueText.maxVisibleCharacters = int.MaxValue;
+        DialogueText.text = "Checking the investigation...";
+
+        try
+        {
+            if (questionId != null)
+            {
+                try
+                {
+                    var receipt = await liveApi.InterrogateAsync(data.id, questionId);
+                    confirmedQuestion = receipt.id;
+                }
+                catch (Exception error)
+                {
+                    Debug.LogWarning($"Checking question outcome ({error.GetType().Name}).");
+                }
+            }
+
+            if (!this || !caseManager || caseManager.CurrentCase != data) return;
+            var state = await liveApi.GetPlayableStateAsync(data);
+            if (!this || !caseManager || caseManager.CurrentCase != data ||
+                caseManager.Currentsuspect != suspect) return;
+
+            var recorded = state.journal.FirstOrDefault(entry =>
+                entry.suspect_id == suspect.id && entry.round == pendingRound);
+            if (confirmedQuestion != null && recorded?.id != confirmedQuestion)
+                throw new InvalidOperationException("Awaiting confirmed journal entry.");
+            if (recorded == null && state.available.GetRound(suspect.id)?.round != pendingRound)
+                throw new InvalidOperationException("Inconsistent investigation round.");
+
+            caseManager.SetInvestigation(state);
+            pendingRound = 0;
+            confirmedQuestion = null;
+            if (recorded != null)
+                DisplayAnswer(recorded);
+            else
+            {
+                DialogueText.text = "No answer was recorded. Choose a question.";
+                DisplayQuestions(suspect.id);
+            }
+        }
+        catch (Exception error)
+        {
+            if (!this || !caseManager || caseManager.CurrentCase != data) return;
+            Debug.LogWarning($"Investigation refresh failed ({error.GetType().Name}).");
+            DialogueText.text = "Unable to refresh the investigation. Press Continue to check again.";
+            ContinueButton.gameObject.SetActive(true);
+        }
+        finally
+        {
+            if (this)
+            {
+                isProcessing = false;
+                CaseFileButton.interactable = pendingRound == 0;
+                JournalButton.interactable = pendingRound == 0;
+            }
+        }
+    }
+
+    private void DisplayAnswer(JournalEntryData response, bool animate = true)
+    {
+        QuestionPanel.SetActive(false);
         caseManager.hasPendingAnswer = true;
         isDisplayingAnswer = true;
-        DialogueText.text = response.answer;
-        Suspectportrait.sprite = imageLibrary.GetInterrogationImage(caseManager.Currentsuspect.image_id,response.emotion);
-        dialogueTypeWriter.Play(DialogueText,response.answer);
+        SetPortrait(response.emotion);
+        if (animate)
+            dialogueTypeWriter.Play(DialogueText, response.answer);
+        else
+        {
+            DialogueText.text = response.answer;
+            DialogueText.maxVisibleCharacters = int.MaxValue;
+        }
         ContinueButton.gameObject.SetActive(true);
     }
 
     public void OpenCaseFile()
     {
-        if(dialogueTypeWriter.IsTyping) dialogueTypeWriter.Skip();
+        if (isProcessing || leavingScene || pendingRound != 0 || journalUIController.IsOpen) return;
+        leavingScene = true;
+        if (dialogueTypeWriter.IsTyping) dialogueTypeWriter.Skip();
         SceneManager.LoadScene("CaseIntroduction");
-    }
-
-    private void RestorePendingAnswer()
-    {
-        JournalEntryData lastentry = caseManager.CurrentInvestigationData.journal.LastOrDefault(entry => entry.suspect_id == caseManager.CurrentCase.id);
-        if(lastentry == null)
-        {
-            Debug.Log("no pending entry found");
-            caseManager.hasPendingAnswer = false;
-            DisplayCurrentSuspect();
-            return;
-        }
-        isDisplayingAnswer = true;
-        DialogueText.text = lastentry.answer;
-        QuestionPanel.SetActive(true);
-        DialogueText.maxVisibleCharacters = int.MaxValue;
-        Suspectportrait.sprite = imageLibrary.GetInterrogationImage(caseManager.Currentsuspect.image_id,lastentry.emotion);
-        ContinueButton.gameObject.SetActive(true);
     }
 
     private void AdvanceSuspect()
     {
-        if(caseManager.IsLastSuspect())  return;
-
-        if(!caseManager.MoveToNextSuspect()) return;
-
+        if (isProcessing || leavingScene || pendingRound != 0 || !journalUIController.IsOpen ||
+            caseManager.IsLastSuspect() || !caseManager.MoveToNextSuspect()) return;
         journalUIController.HideJournal();
         DisplayCurrentSuspect();
     }
