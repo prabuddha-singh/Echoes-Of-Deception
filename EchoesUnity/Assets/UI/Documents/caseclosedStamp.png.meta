@@ -1,0 +1,780 @@
+fileFormatVersion: 2
+guid: dc9d3043c3000bd4a80528bff5d897b5
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5104847686746290430
+    second: caseclosedStamp_0
+  - first:
+      213: -5513382294635224002
+    second: caseclosedStamp_1
+  - first:
+      213: 5818480014216271830
+    second: caseclosedStamp_2
+  - first:
+      213: -5806276628014376857
+    second: caseclosedStamp_3
+  - first:
+      213: 5600308921313952067
+    second: caseclosedStamp_4
+  - first:
+      213: 3167454652812096018
+    second: caseclosedStamp_5
+  - first:
+      213: -1694725299237000321
+    second: caseclosedStamp_6
+  - first:
+      213: 181105678920777786
+    second: caseclosedStamp_7
+  - first:
+      213: 1587324288662869114
+    second: caseclosedStamp_8
+  - first:
+      213: 8245816176281010633
+    second: caseclosedStamp_9
+  - first:
+      213: -949906036944050988
+    second: caseclosedStamp_10
+  - first:
+      213: 187042260786081545
+    second: caseclosedStamp_11
+  - first:
+      213: -2974968748863853488
+    second: caseclosedStamp_12
+  - first:
+      213: -7549327941362154762
+    second: caseclosedStamp_13
+  - first:
+      213: -6673591779044683957
+    second: caseclosedStamp_14
+  - first:
+      213: -825669275506962697
+    second: caseclosedStamp_15
+  - first:
+      213: -4989528799592995461
+    second: caseclosedStamp_16
+  - first:
+      213: 3559345158881452971
+    second: caseclosedStamp_17
+  - first:
+      213: -5816964020328127621
+    second: caseclosedStamp_18
+  - first:
+      213: 6342867580608150643
+    second: caseclosedStamp_19
+  - first:
+      213: 6306244824655030439
+    second: caseclosedStamp_20
+  - first:
+      213: -367641918529135695
+    second: caseclosedStamp_21
+  - first:
+      213: -4769206715809672860
+    second: caseclosedStamp_22
+  - first:
+      213: 8013428920312266309
+    second: caseclosedStamp_23
+  - first:
+      213: -961543466925055572
+    second: caseclosedStamp_24
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: caseclosedStamp_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 17
+        width: 2161
+        height: 680
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20743075310f729b0800000000000000
+      internalID: -5104847686746290430
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: caseclosedStamp_1
+      rect:
+        serializedVersion: 2
+        x: 394
+        y: 651
+        width: 7
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e34e651a3088c73b0800000000000000
+      internalID: -5513382294635224002
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: caseclosedStamp_2
+      rect:
+        serializedVersion: 2
+        x: 647
+        y: 644
+        width: 38
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d7121cceb46fb050800000000000000
+      internalID: 5818480014216271830
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: caseclosedStamp_3
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 693
+        width: 175
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 768dc877b26fb6fa0800000000000000
+      internalID: -5806276628014376857
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: caseclosedStamp_4
+      rect:
+        serializedVersion: 2
+        x: 1762
+        y: 691
+        width: 43
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3418e5fca4b48bd40800000000000000
+      internalID: 5600308921313952067
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: caseclosedStamp_5
+      rect:
+        serializedVersion: 2
+        x: 939
+        y: 659
+        width: 9
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 212f50f893f05fb20800000000000000
+      internalID: 3167454652812096018
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: caseclosedStamp_6
+      rect:
+        serializedVersion: 2
+        x: 253
+        y: 638
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7b6c13c1502b78e0800000000000000
+      internalID: -1694725299237000321
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: caseclosedStamp_7
+      rect:
+        serializedVersion: 2
+        x: 804
+        y: 638
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3001eac7aa638200800000000000000
+      internalID: 181105678920777786
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: caseclosedStamp_8
+      rect:
+        serializedVersion: 2
+        x: 821
+        y: 640
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a749911d70f470610800000000000000
+      internalID: 1587324288662869114
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: caseclosedStamp_9
+      rect:
+        serializedVersion: 2
+        x: 452
+        y: 630
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c14666cf160f6270800000000000000
+      internalID: 8245816176281010633
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: caseclosedStamp_10
+      rect:
+        serializedVersion: 2
+        x: 635
+        y: 628
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d463f10e7141d2f0800000000000000
+      internalID: -949906036944050988
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: caseclosedStamp_11
+      rect:
+        serializedVersion: 2
+        x: 1701
+        y: 630
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90fe328f1f1889200800000000000000
+      internalID: 187042260786081545
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: caseclosedStamp_12
+      rect:
+        serializedVersion: 2
+        x: 1729
+        y: 628
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05ce41a5fa9c6b6d0800000000000000
+      internalID: -2974968748863853488
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: caseclosedStamp_13
+      rect:
+        serializedVersion: 2
+        x: 1359
+        y: 617
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f28d224c366b3790800000000000000
+      internalID: -7549327941362154762
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: caseclosedStamp_14
+      rect:
+        serializedVersion: 2
+        x: 1365
+        y: 620
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4f031a92a3a263a0800000000000000
+      internalID: -6673591779044683957
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: caseclosedStamp_15
+      rect:
+        serializedVersion: 2
+        x: 1774
+        y: 610
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7fe04732b22aa84f0800000000000000
+      internalID: -825669275506962697
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: caseclosedStamp_16
+      rect:
+        serializedVersion: 2
+        x: 287
+        y: 604
+        width: 6
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b75adaf0ef1a1cab0800000000000000
+      internalID: -4989528799592995461
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: caseclosedStamp_17
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 97
+        width: 11
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba3a2245095556130800000000000000
+      internalID: 3559345158881452971
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: caseclosedStamp_18
+      rect:
+        serializedVersion: 2
+        x: 1351
+        y: 96
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b732d190b0ef54fa0800000000000000
+      internalID: -5816964020328127621
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: caseclosedStamp_19
+      rect:
+        serializedVersion: 2
+        x: 1325
+        y: 81
+        width: 12
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37c7d776574660850800000000000000
+      internalID: 6342867580608150643
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: caseclosedStamp_20
+      rect:
+        serializedVersion: 2
+        x: 1359
+        y: 81
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a865309148448750800000000000000
+      internalID: 6306244824655030439
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: caseclosedStamp_21
+      rect:
+        serializedVersion: 2
+        x: 1792
+        y: 78
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1bb17897f9fd5eaf0800000000000000
+      internalID: -367641918529135695
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: caseclosedStamp_22
+      rect:
+        serializedVersion: 2
+        x: 1721
+        y: 49
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 461d1c3a2cf50ddb0800000000000000
+      internalID: -4769206715809672860
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: caseclosedStamp_23
+      rect:
+        serializedVersion: 2
+        x: 1367
+        y: 41
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54efd04652b653f60800000000000000
+      internalID: 8013428920312266309
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: caseclosedStamp_24
+      rect:
+        serializedVersion: 2
+        x: 1532
+        y: 15
+        width: 11
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca1a5d1bf49e7a2f0800000000000000
+      internalID: -961543466925055572
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      caseclosedStamp_0: -5104847686746290430
+      caseclosedStamp_1: -5513382294635224002
+      caseclosedStamp_10: -949906036944050988
+      caseclosedStamp_11: 187042260786081545
+      caseclosedStamp_12: -2974968748863853488
+      caseclosedStamp_13: -7549327941362154762
+      caseclosedStamp_14: -6673591779044683957
+      caseclosedStamp_15: -825669275506962697
+      caseclosedStamp_16: -4989528799592995461
+      caseclosedStamp_17: 3559345158881452971
+      caseclosedStamp_18: -5816964020328127621
+      caseclosedStamp_19: 6342867580608150643
+      caseclosedStamp_2: 5818480014216271830
+      caseclosedStamp_20: 6306244824655030439
+      caseclosedStamp_21: -367641918529135695
+      caseclosedStamp_22: -4769206715809672860
+      caseclosedStamp_23: 8013428920312266309
+      caseclosedStamp_24: -961543466925055572
+      caseclosedStamp_3: -5806276628014376857
+      caseclosedStamp_4: 5600308921313952067
+      caseclosedStamp_5: 3167454652812096018
+      caseclosedStamp_6: -1694725299237000321
+      caseclosedStamp_7: 181105678920777786
+      caseclosedStamp_8: 1587324288662869114
+      caseclosedStamp_9: 8245816176281010633
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

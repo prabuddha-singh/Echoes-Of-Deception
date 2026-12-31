@@ -1,0 +1,520 @@
+fileFormatVersion: 2
+guid: 5d7f02cdeb5530c4eab60adabca36ded
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1669577075185570721
+    second: male_middle_01_sad_0
+  - first:
+      213: -1421662656564639002
+    second: male_middle_01_sad_1
+  - first:
+      213: 1843408813596727366
+    second: male_middle_01_sad_2
+  - first:
+      213: -5100077052144666873
+    second: male_middle_01_sad_3
+  - first:
+      213: 8941646947040163379
+    second: male_middle_01_sad_4
+  - first:
+      213: -5979969558957215468
+    second: male_middle_01_sad_5
+  - first:
+      213: 46808087436674746
+    second: male_middle_01_sad_6
+  - first:
+      213: -6989832544833098124
+    second: male_middle_01_sad_7
+  - first:
+      213: 230339291625990865
+    second: male_middle_01_sad_8
+  - first:
+      213: 6657768153856322038
+    second: male_middle_01_sad_9
+  - first:
+      213: 3873411570457895580
+    second: male_middle_01_sad_10
+  - first:
+      213: 6718062838801948728
+    second: male_middle_01_sad_11
+  - first:
+      213: -5925073208373127695
+    second: male_middle_01_sad_12
+  - first:
+      213: -4647138011843626332
+    second: male_middle_01_sad_13
+  - first:
+      213: 7058007231380814060
+    second: male_middle_01_sad_14
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: male_middle_01_sad_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1254
+        height: 1246
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5cad64fe7874d8e0800000000000000
+      internalID: -1669577075185570721
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: male_middle_01_sad_1
+      rect:
+        serializedVersion: 2
+        x: 20
+        y: 1222
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6eac60d985d354ce0800000000000000
+      internalID: -1421662656564639002
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: male_middle_01_sad_2
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1054
+        width: 5
+        height: 122
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 648d1469c8a159910800000000000000
+      internalID: 1843408813596727366
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: male_middle_01_sad_3
+      rect:
+        serializedVersion: 2
+        x: 12
+        y: 1127
+        width: 19
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 707bbc341f2e839b0800000000000000
+      internalID: -5100077052144666873
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: male_middle_01_sad_4
+      rect:
+        serializedVersion: 2
+        x: 1228
+        y: 1060
+        width: 11
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 336f841068c171c70800000000000000
+      internalID: 8941646947040163379
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: male_middle_01_sad_5
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 999
+        width: 31
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 411b4be8e51e20da0800000000000000
+      internalID: -5979969558957215468
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: male_middle_01_sad_6
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 854
+        width: 5
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab6474025bb46a000800000000000000
+      internalID: 46808087436674746
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: male_middle_01_sad_7
+      rect:
+        serializedVersion: 2
+        x: 20
+        y: 907
+        width: 11
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47e22cd85502ffe90800000000000000
+      internalID: -6989832544833098124
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: male_middle_01_sad_8
+      rect:
+        serializedVersion: 2
+        x: 13
+        y: 864
+        width: 18
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1daae278d54523300800000000000000
+      internalID: 230339291625990865
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: male_middle_01_sad_9
+      rect:
+        serializedVersion: 2
+        x: 1238
+        y: 835
+        width: 14
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f9a38f8cd4256c50800000000000000
+      internalID: 6657768153856322038
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: male_middle_01_sad_10
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 722
+        width: 5
+        height: 86
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c92e7061d4f11c530800000000000000
+      internalID: 3873411570457895580
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: male_middle_01_sad_11
+      rect:
+        serializedVersion: 2
+        x: 20
+        y: 763
+        width: 17
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 830ea8dde8a5b3d50800000000000000
+      internalID: 6718062838801948728
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: male_middle_01_sad_12
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 626
+        width: 15
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f55cb23f49e5cda0800000000000000
+      internalID: -5925073208373127695
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: male_middle_01_sad_13
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 586
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4aa78dd899c028fb0800000000000000
+      internalID: -4647138011843626332
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: male_middle_01_sad_14
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 463
+        width: 5
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce877989e2413f160800000000000000
+      internalID: 7058007231380814060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      male_middle_01_sad_0: -1669577075185570721
+      male_middle_01_sad_1: -1421662656564639002
+      male_middle_01_sad_10: 3873411570457895580
+      male_middle_01_sad_11: 6718062838801948728
+      male_middle_01_sad_12: -5925073208373127695
+      male_middle_01_sad_13: -4647138011843626332
+      male_middle_01_sad_14: 7058007231380814060
+      male_middle_01_sad_2: 1843408813596727366
+      male_middle_01_sad_3: -5100077052144666873
+      male_middle_01_sad_4: 8941646947040163379
+      male_middle_01_sad_5: -5979969558957215468
+      male_middle_01_sad_6: 46808087436674746
+      male_middle_01_sad_7: -6989832544833098124
+      male_middle_01_sad_8: 230339291625990865
+      male_middle_01_sad_9: 6657768153856322038
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
