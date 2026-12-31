@@ -279,6 +279,7 @@ public class JournalUIController : MonoBehaviour
 
     public void OpenJournalManually()
     {
+        caseManager = CaseManager.Instance;
         if(IsOpen ||caseManager== null || !caseManager.hasInvestigation)
         {
             return;

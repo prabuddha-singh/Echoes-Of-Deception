@@ -78,10 +78,12 @@
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TMP_TextSelector_B.cs" />
     <Compile Include="Assets\EchoesFrontendScripts\DataModels\JournalEntryData.cs" />
     <Compile Include="Assets\EchoesFrontendScripts\UIScripts\TypeWriterEffect.cs" />
+    <Compile Include="Assets\EchoesFrontendScripts\UIScripts\AccusationUIController.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\SkewTextExample.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\WarpTextExample.cs" />
     <Compile Include="Assets\EchoesFrontendScripts\DataModels\QuestionData.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\ShaderPropAnimator.cs" />
+    <Compile Include="Assets\EchoesFrontendScripts\UIScripts\SuspectCard.cs" />
     <Compile Include="Assets\EchoesFrontendScripts\UIScripts\InterrogationUIController.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TMP_TextInfoDebugTool.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\VertexShakeA.cs" />

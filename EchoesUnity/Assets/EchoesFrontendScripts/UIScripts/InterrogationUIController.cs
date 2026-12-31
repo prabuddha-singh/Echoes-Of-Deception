@@ -303,8 +303,12 @@ public class InterrogationUIController : MonoBehaviour
 
     private void AdvanceSuspect()
     {
-        if (isProcessing || leavingScene || pendingRound != 0 || !journalUIController.IsOpen ||
-            caseManager.IsLastSuspect() || !caseManager.MoveToNextSuspect()) return;
+        if (caseManager.IsLastSuspect())
+        {
+            SceneManager.LoadScene("AccusationScene");
+            return;
+        }
+        if (isProcessing || leavingScene || pendingRound != 0 || !journalUIController.IsOpen || !caseManager.MoveToNextSuspect()) return;
         journalUIController.HideJournal();
         DisplayCurrentSuspect();
     }

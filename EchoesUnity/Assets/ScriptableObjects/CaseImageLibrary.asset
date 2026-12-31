@@ -17,23 +17,23 @@ MonoBehaviour:
     image: {fileID: 8513202638634362610, guid: 4e9a9a2bd2eeeb0478250d59f8ff3b56, type: 3}
   suspectImages:
   - image_id: male_young_01
-    image: {fileID: 421943985, guid: 3e135b905e9865747a9e388579ea8742, type: 3}
+    image: {fileID: -3863377978609205780, guid: 90b10c1a022cf914fbbc8da9f526c655, type: 3}
   - image_id: male_young_02
-    image: {fileID: 740199368, guid: 3e135b905e9865747a9e388579ea8742, type: 3}
+    image: {fileID: -3300541031964625291, guid: ab7c87288d1f75f4d9d2d8f87ef5cacb, type: 3}
   - image_id: male_young_03
-    image: {fileID: -226313499, guid: 3e135b905e9865747a9e388579ea8742, type: 3}
+    image: {fileID: -2572801348633788874, guid: d309ac8e05fe6f7418e95b92e5347548, type: 3}
   - image_id: male_middle_01
-    image: {fileID: -1644236047, guid: 3e135b905e9865747a9e388579ea8742, type: 3}
+    image: {fileID: 5145495630186865492, guid: aedd1c2ffd7bde847829e89341cccb52, type: 3}
   - image_id: male_middle_02
-    image: {fileID: -302210631, guid: 3e135b905e9865747a9e388579ea8742, type: 3}
+    image: {fileID: 5929632838972876281, guid: 833e56c0aea61bd4c9068733ec637deb, type: 3}
   - image_id: male_middle_03
-    image: {fileID: 861861685, guid: 3e135b905e9865747a9e388579ea8742, type: 3}
+    image: {fileID: 8917242025954064047, guid: bf0630cb05a7de740805bfe2e5a904ce, type: 3}
   - image_id: male_middle_04
-    image: {fileID: 1327832690, guid: 3e135b905e9865747a9e388579ea8742, type: 3}
+    image: {fileID: 342702147, guid: c9ca838f905f6264f9eeba13cc13d344, type: 3}
   - image_id: male_old_01
-    image: {fileID: -377609527, guid: 3e135b905e9865747a9e388579ea8742, type: 3}
+    image: {fileID: -1292221432, guid: 1f95a747dd383d64682cd76e38c473b1, type: 3}
   - image_id: male_old_02
-    image: {fileID: -834488730, guid: 3e135b905e9865747a9e388579ea8742, type: 3}
+    image: {fileID: -5904770525363448007, guid: df6c86b327cd9a1428271c3d70224928, type: 3}
   - image_id: male_old_03
     image: {fileID: -152906196, guid: 3e135b905e9865747a9e388579ea8742, type: 3}
   - image_id: female_young_01
@@ -58,41 +58,41 @@ MonoBehaviour:
     image: {fileID: 2102551141, guid: 3e135b905e9865747a9e388579ea8742, type: 3}
   interrogationImages:
   - image_id: male_young_01
-    nervous: {fileID: 2109925642, guid: 972cdf8dbebe17f418ac1cacb4df7684, type: 3}
-    neutral: {fileID: 1620155439, guid: 972cdf8dbebe17f418ac1cacb4df7684, type: 3}
-    confident: {fileID: -1827482589, guid: 972cdf8dbebe17f418ac1cacb4df7684, type: 3}
+    nervous: {fileID: -7705264150960954159, guid: c4b0abac36ed7e84cabe2f1edc4ccda4, type: 3}
+    neutral: {fileID: -6347752303285702383, guid: ac20ef082ce0f2a45949c5e603a6cffe, type: 3}
+    confident: {fileID: 7155904593768706734, guid: 066d3d2a099705d4aa070338a005b48a, type: 3}
   - image_id: male_young_02
-    nervous: {fileID: -416702819, guid: 37e2c59f2d6cf3740ab89013835578e6, type: 3}
-    neutral: {fileID: -6571958784299258673, guid: 37e2c59f2d6cf3740ab89013835578e6, type: 3}
-    confident: {fileID: 1244191422, guid: 37e2c59f2d6cf3740ab89013835578e6, type: 3}
+    nervous: {fileID: 3907035677586543388, guid: 1f601a5a0fcf4ac4b9ac67eee1dbd218, type: 3}
+    neutral: {fileID: 8452080814234509437, guid: 05ac9b512e3ba674cb17aff7a45e9f0f, type: 3}
+    confident: {fileID: -4361123752445396264, guid: 7b72530a1af23ca478c90fec00ee280f, type: 3}
   - image_id: male_young_03
-    nervous: {fileID: -1939179870739062075, guid: 1cbf9ef4ac75e3845aa44ec9fb7e972c, type: 3}
-    neutral: {fileID: 5703957728124774545, guid: 1cbf9ef4ac75e3845aa44ec9fb7e972c, type: 3}
-    confident: {fileID: -4765726150139060410, guid: 1cbf9ef4ac75e3845aa44ec9fb7e972c, type: 3}
+    nervous: {fileID: -4813832036550120550, guid: 13576d51aaaae0e4e914f51e7fe87b58, type: 3}
+    neutral: {fileID: -8419570235340615825, guid: c105963f027c96341999648ddbf46a0e, type: 3}
+    confident: {fileID: 2368727314554370563, guid: 34767f4891203734298f04b0a1eb2d41, type: 3}
   - image_id: male_middle_01
-    nervous: {fileID: 1942669835, guid: 208e2a46e7c43174c9e62c764fd0ad49, type: 3}
-    neutral: {fileID: 218313750584804506, guid: 208e2a46e7c43174c9e62c764fd0ad49, type: 3}
-    confident: {fileID: 753977468, guid: 208e2a46e7c43174c9e62c764fd0ad49, type: 3}
+    nervous: {fileID: -2907566733049517711, guid: 0c2c75f149fcf934fa1f360eb3572b70, type: 3}
+    neutral: {fileID: 6586344806976849841, guid: 2195925fe9666f44494da2a9d8b15092, type: 3}
+    confident: {fileID: 1685646452736732706, guid: d69416acd7cb296458eff72cbd061dc7, type: 3}
   - image_id: male_middle_02
-    nervous: {fileID: -7382605718861406646, guid: 2f4faa512d4e3c24cbe9a65063d7f43b, type: 3}
-    neutral: {fileID: -353724352333905935, guid: 2f4faa512d4e3c24cbe9a65063d7f43b, type: 3}
-    confident: {fileID: 892580195519736393, guid: 2f4faa512d4e3c24cbe9a65063d7f43b, type: 3}
+    nervous: {fileID: 2612614598778277111, guid: 53784e556ef730c43a131fe745e81cb9, type: 3}
+    neutral: {fileID: -3940130240381674314, guid: 1da08672f7ef2f64fbcf8a8bfb413fc7, type: 3}
+    confident: {fileID: 4328239455487134597, guid: 90b2570d51d4b364f8f561257bd925ed, type: 3}
   - image_id: male_middle_03
-    nervous: {fileID: -154150591, guid: b8e5c4e5e344ecc4e8afa769b270d11e, type: 3}
-    neutral: {fileID: -2033017111, guid: b8e5c4e5e344ecc4e8afa769b270d11e, type: 3}
-    confident: {fileID: -1330805740, guid: b8e5c4e5e344ecc4e8afa769b270d11e, type: 3}
+    nervous: {fileID: -847957791452240978, guid: 6ccde69ced63b5940b26314df442fb4a, type: 3}
+    neutral: {fileID: 1268744029227708185, guid: d37fa016a93946147b6802021518ee94, type: 3}
+    confident: {fileID: 3461213393771911601, guid: 184261630d040da45b1e48e4979e9ac3, type: 3}
   - image_id: male_middle_04
-    nervous: {fileID: -705733319, guid: 2d0104d359e494643942c22cc3345ab4, type: 3}
-    neutral: {fileID: 2246521242714467870, guid: 2d0104d359e494643942c22cc3345ab4, type: 3}
-    confident: {fileID: -1197874016, guid: 2d0104d359e494643942c22cc3345ab4, type: 3}
+    nervous: {fileID: -3511166780405998089, guid: 0924fbc11c1e6bf4ea2240d1be16688f, type: 3}
+    neutral: {fileID: -607789343737230871, guid: 64412ac69290568419593ac680cc94eb, type: 3}
+    confident: {fileID: -5883561263660007178, guid: c9ca838f905f6264f9eeba13cc13d344, type: 3}
   - image_id: male_old_01
-    nervous: {fileID: 5062934545070736005, guid: e68d2630978802b4f943f7ac4ffda51a, type: 3}
-    neutral: {fileID: 493165891385322633, guid: e68d2630978802b4f943f7ac4ffda51a, type: 3}
-    confident: {fileID: -2934439844014096093, guid: e68d2630978802b4f943f7ac4ffda51a, type: 3}
+    nervous: {fileID: -5346043618572825485, guid: 0977ae0ec67a3044dae115d5a5839e5d, type: 3}
+    neutral: {fileID: 2731967047892884038, guid: b0aca2aa0ef10514ba225e4c229db2fb, type: 3}
+    confident: {fileID: 8339030869269045108, guid: 1f95a747dd383d64682cd76e38c473b1, type: 3}
   - image_id: male_old_02
-    nervous: {fileID: 1902912149, guid: 7a271fde289e37943abf885563a5e490, type: 3}
-    neutral: {fileID: -6128358384567828117, guid: 7a271fde289e37943abf885563a5e490, type: 3}
-    confident: {fileID: 25487564, guid: 7a271fde289e37943abf885563a5e490, type: 3}
+    nervous: {fileID: 8058512841082389944, guid: c00e7c04dea0fcf4fbea3ce9c5960664, type: 3}
+    neutral: {fileID: -2807532775702694950, guid: 501932955adf33d4f9c092b5f1c7f4c5, type: 3}
+    confident: {fileID: 4657292893178618669, guid: df6c86b327cd9a1428271c3d70224928, type: 3}
   - image_id: male_old_03
     nervous: {fileID: -898729963, guid: 8c7e642c07ab292499e481f6f914ecdf, type: 3}
     neutral: {fileID: -200070727, guid: 8c7e642c07ab292499e481f6f914ecdf, type: 3}
@@ -137,7 +137,7 @@ MonoBehaviour:
     nervous: {fileID: 1068276835588281624, guid: f1622a4b12bf23548b59e757f052c3a8, type: 3}
     neutral: {fileID: -5676080192647545172, guid: f1622a4b12bf23548b59e757f052c3a8, type: 3}
     confident: {fileID: -7399600318054852321, guid: f1622a4b12bf23548b59e757f052c3a8, type: 3}
-  interrogationFallback: {fileID: 5703957728124774545, guid: 1cbf9ef4ac75e3845aa44ec9fb7e972c, type: 3}
+  interrogationFallback: {fileID: -8419570235340615825, guid: c105963f027c96341999648ddbf46a0e, type: 3}
   evidenceImages:
   - image_id: knife_01
     image: {fileID: 6764707825347140516, guid: a462d894cd58fd44f8f6d9df772189a5, type: 3}

@@ -11,7 +11,7 @@
     "suspects":  [
                      {
                          "id":  "suspect_1",
-                         "name":  "Harold \"Hank\" Marlowe",
+                         "name":  "Harold  Marlowe",
                          "profile":  "Veteran dock foreman, gruff, loyal to his crew, hides gambling debts.",
                          "alibi":  "Claims he was at the tavern until 1 AM, drinking alone.",
                          "image_id":  "male_old_02"
