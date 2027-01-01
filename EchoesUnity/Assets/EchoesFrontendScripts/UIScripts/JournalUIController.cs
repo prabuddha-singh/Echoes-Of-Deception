@@ -52,6 +52,7 @@ public class JournalUIController : MonoBehaviour
         ContinueButton.onClick.AddListener(OnContinueClicked);
         prevButton.onClick.AddListener(ShowPrevPage);
         nextButton.onClick.AddListener(ShowNextPage);
+        CloseButton.onClick.AddListener(HideJournal);
         HideJournal();
     }
 
@@ -149,6 +150,7 @@ public class JournalUIController : MonoBehaviour
     private void StopJournalAnimation()
     {
         isJournalTyping = false;
+        if(journalTypewriter!=null)
         journalTypewriter.StopPlaying();
         if (delayCoroutine != null)
         {

@@ -295,6 +295,7 @@ public class InterrogationUIController : MonoBehaviour
 
     public void OpenCaseFile()
     {
+        caseManager.returnToAccusation = false;
         if (isProcessing || leavingScene || pendingRound != 0 || journalUIController.IsOpen) return;
         leavingScene = true;
         if (dialogueTypeWriter.IsTyping) dialogueTypeWriter.Skip();

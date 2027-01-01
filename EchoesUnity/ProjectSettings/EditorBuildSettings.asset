@@ -14,6 +14,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Interrogation.unity
     guid: ddd62791d08fd6544a5809715fe722f6
+  - enabled: 1
+    path: Assets/Scenes/AccusationScene.unity
+    guid: 289b0edcf993c344db45def00e4ca239
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0

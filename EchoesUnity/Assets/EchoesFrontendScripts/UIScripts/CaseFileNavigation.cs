@@ -24,6 +24,13 @@ public class CaseFileNavigation : MonoBehaviour
 
     private int TotalPages => 1 + EvidenceCount + SuspectCount;
 
+    private CaseManager caseManager;
+
+    void Awake()
+    {
+        caseManager = CaseManager.Instance;
+    }
+
     private void Start()
     {
         SetPage(0);
@@ -98,6 +105,13 @@ public class CaseFileNavigation : MonoBehaviour
 
     public void ContinueInvestigation()
     {
-        UnityEngine.SceneManagement.SceneManager.LoadScene("Interrogation");
+        if(caseManager.returnToAccusation)
+        {
+            UnityEngine.SceneManagement.SceneManager.LoadScene("AccusationScene");
+        }
+        else
+        {
+            UnityEngine.SceneManagement.SceneManager.LoadScene("Interrogation");
+        }
     }
 }

@@ -194,7 +194,7 @@ public class LocalInvestigationService : MonoBehaviour
             return null;
         }
 
-        if (FinalResult!= null && CaseManager.Instance.isCaseClosed)
+        if (FinalResult!= null || CaseManager.Instance.isCaseClosed)
         {
             Debug.LogWarning("Interrogation rejected: the case is closed.");
             return null;
@@ -258,9 +258,9 @@ public class LocalInvestigationService : MonoBehaviour
             Debug.Log("Investigation data not initialized");
             return null;
         }
-        if(FinalResult != null && CaseManager.Instance.isCaseClosed)
+        if(FinalResult != null || CaseManager.Instance.isCaseClosed)
         {
-            Debug.Log("case not over");
+            Debug.Log("case closed");
             return null;
         }
         if (string.IsNullOrWhiteSpace(suspectID))

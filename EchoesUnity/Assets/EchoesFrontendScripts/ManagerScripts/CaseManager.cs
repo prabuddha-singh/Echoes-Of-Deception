@@ -20,6 +20,9 @@ public class CaseManager : MonoBehaviour
     public bool isCaseClosed => FinalResult != null && !string.IsNullOrWhiteSpace(FinalResult.culprit_id);
     public bool hasPendingAnswer {get; set;}
 
+    public bool returnToAccusation {get; set;}
+
+
     public SuspectData Currentsuspect
     {
         get
@@ -49,6 +52,7 @@ public class CaseManager : MonoBehaviour
 
     public void setCase(CaseData caseData)
     {
+        returnToAccusation = false;
         hasPendingAnswer = false;
         if (caseData == null ||
             string.IsNullOrWhiteSpace(caseData.id) ||
@@ -83,7 +87,7 @@ public class CaseManager : MonoBehaviour
 
     public void SetFinalResult(SolutionData result)
     {
-        if (!hasCase || string.IsNullOrWhiteSpace(result.accused_id) || string.IsNullOrWhiteSpace(result.culprit_id))
+        if (!hasCase ||result == null || string.IsNullOrWhiteSpace(result.accused_id) || string.IsNullOrWhiteSpace(result.culprit_id))
         {
             Debug.Log("Result data missing");
             return;

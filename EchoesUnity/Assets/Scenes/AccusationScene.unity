@@ -973,6 +973,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4112130358732531882, guid: bae7d5619736fcd44b18715cf759930e, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5922148130389935186, guid: bae7d5619736fcd44b18715cf759930e, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -1150,6 +1154,72 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+--- !u!114 &718719199 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8173564783085948918, guid: bae7d5619736fcd44b18715cf759930e, type: 3}
+  m_PrefabInstance: {fileID: 718719196}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+--- !u!114 &718719200 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1086063620756734674, guid: bae7d5619736fcd44b18715cf759930e, type: 3}
+  m_PrefabInstance: {fileID: 718719196}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+--- !u!114 &718719201 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3025273988177875360, guid: bae7d5619736fcd44b18715cf759930e, type: 3}
+  m_PrefabInstance: {fileID: 718719196}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+--- !u!114 &718719202 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4267808756087083118, guid: bae7d5619736fcd44b18715cf759930e, type: 3}
+  m_PrefabInstance: {fileID: 718719196}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+--- !u!114 &718719203 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2000872075910308466, guid: bae7d5619736fcd44b18715cf759930e, type: 3}
+  m_PrefabInstance: {fileID: 718719196}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+--- !u!114 &718719204 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3720570043551205578, guid: bae7d5619736fcd44b18715cf759930e, type: 3}
+  m_PrefabInstance: {fileID: 718719196}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!114 &736390013 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 4938798665210910141, guid: bae7d5619736fcd44b18715cf759930e, type: 3}
@@ -2092,8 +2162,14 @@ MonoBehaviour:
   CloseButton: {fileID: 718719198}
   suspectName: {fileID: 211086521}
   pageNumber: {fileID: 1385888389}
-  QuestionTexts: []
-  AnswerTexts: []
+  QuestionTexts:
+  - {fileID: 718719204}
+  - {fileID: 718719203}
+  - {fileID: 718719202}
+  AnswerTexts:
+  - {fileID: 718719201}
+  - {fileID: 718719200}
+  - {fileID: 718719199}
   journalScroll: {fileID: 1890704523}
   journalTypewriter: {fileID: 0}
   statementDelay: 0.25
@@ -2887,9 +2963,9 @@ SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
   - {fileID: 2006450232}
-  - {fileID: 718719196}
   - {fileID: 1955886979}
   - {fileID: 2135543191}
+  - {fileID: 718719196}
   - {fileID: 1042640965}
   - {fileID: 1841727802}
   - {fileID: 328912059}
